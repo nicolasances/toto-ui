@@ -19,7 +19,7 @@ Why: if the brand color changes, you change one primitive or one mapping, not ev
 ## Outputs
 A build step turns the JSON into:
 
-1. **`toto-ds/styles.css`**: CSS custom properties, prefixed `--tds-`:
+1. **`toto-design/styles.css`**: CSS custom properties, prefixed `--tds-`:
    ```css
    :root {
      --tds-color-background: #00acc1;
@@ -27,7 +27,7 @@ A build step turns the JSON into:
      --tds-space-2: 8px;
    }
    ```
-2. **`toto-ds/tailwind-preset`**: maps Tailwind utilities to the same variables, so `bg-background` becomes `var(--tds-color-background)`. The preset only contains tokens, so app code (and agents) can't pick values outside the system.
+2. **`toto-design/tailwind-preset`**: maps Tailwind utilities to the same variables, so `bg-background` becomes `var(--tds-color-background)`. The preset only contains tokens, so app code (and agents) can't pick values outside the system.
 
 Style Dictionary is the likely tool for this build step. Its DTCG support and the Tailwind version to target (3 vs 4) still need checking before we commit.
 

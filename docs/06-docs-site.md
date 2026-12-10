@@ -20,7 +20,7 @@ The custom site renders the **same tokens JSON and component manifests that agen
 | Layout | `AppShell` and the layout primitives, shown in a phone-sized frame. |
 | Drift | Latest audit report for the Toto apps. |
 
-The site is built with `toto-ds` itself, so it's also a working example of the design system.
+The site is built with `toto-design` itself, so it's also a working example of the design system.
 
 ## Hosting
 Deployed like the other Toto apps. To be decided when we get there.

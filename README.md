@@ -8,9 +8,9 @@ The design system for the Toto PWA portfolio: one look, one set of components, s
 
 | Part | What it is |
 |------|------------|
-| `packages/toto-ds` | Design tokens and UI components (React, plain CSS). |
-| `packages/toto-ds-audit` | CLI that scans a repo for colors, sizes and spacing, and reports drift from the tokens. |
-| `packages/toto-react` | The existing shared library (API clients, voice, chat). Moves in here and builds on `toto-ds`. |
+| `packages/toto-design` | Design tokens and UI components (React, plain CSS). |
+| `packages/toto-design-audit` | CLI that scans a repo for colors, sizes and spacing, and reports drift from the tokens. |
+| `packages/toto-react` | The existing shared library (API clients, voice, chat). Moves in here and builds on `toto-design`. |
 | `apps/ds-site` | Next.js site to browse the tokens and components. |
 
 ## Docs

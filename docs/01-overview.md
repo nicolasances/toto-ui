@@ -10,7 +10,7 @@ All the Toto apps are React / Next.js PWAs. Each one builds its own UI:
 - Coding agents have no reference for "how a Toto app looks", so they improvise: new colors, new spacing, new one-off components.
 
 ## The idea
-Build one design system, **`toto-ds`**, and make it the source of truth for the look of every Toto app.
+Build one design system, **`toto-design`**, and make it the source of truth for the look of every Toto app.
 
 It has three capabilities:
 

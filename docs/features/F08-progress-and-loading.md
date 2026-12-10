@@ -1,0 +1,52 @@
+# F08 – Progress and loading
+
+## 1. Purpose & Scope
+Deliver `ProgressBar` and `Loader` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
+
+Sources today in `tome`: `ProgressBar` (drawn with d3), `SessionProgressBar`, `TopicProgressBar`, shadcn's `progress`, and `Loading` (`LoadingBar`, an animated bar with a label).
+
+**Out of scope**:
+- Domain progress widgets in `tome` (`SegmentedBar`, `WeekPracticesBar`, `WeekPracticesCircle`, `MemLevel`)
+- Charts (not in v1)
+- Full-screen splash screens
+
+## 2. Key Interfaces
+
+| Interface type | Name | Description |
+|----------------|------|-------------|
+| Component | `ProgressBar` | Shows progress of a known amount (current of max). |
+| Component | `Loader` | Shows indeterminate loading, with an optional label. |
+| Manifests | `ProgressBar`, `Loader` | |
+| Site pages | ProgressBar, Loader | Generated (F04 pipeline). |
+
+### Interface: `ProgressBar`
+**Description:** Takes a current value and a maximum. Sizes `s` and `m` (as `tome` has today). Option to show or hide the number. Animates when the value changes. Accessible as a progress indicator, with its value announced.
+
+### Interface: `Loader`
+**Description:** Indeterminate loading indicator with an optional label ("Loading…" by default, as `tome` has), and an option to hide the label. At least a bar form (as `LoadingBar`). Used inside `Button`'s loading state and `List`'s loading state if the forms fit.
+
+## 4. Business Logic
+- All values from semantic tokens, including animation durations.
+- Progress is clamped between 0 and the maximum.
+- Animations respect the user's reduced-motion setting.
+
+## 5. Technical Decisions
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | `ProgressBar` in plain HTML and CSS, without d3 | A design system primitive shouldn't pull in a charting library. Avoids a heavy dependency for every app. |
+
+## 6. Success Criteria
+
+| # | Criterion | Notes |
+|---|-----------|-------|
+| 1 | `tome`'s `ProgressBar` (both sizes) and `LoadingBar` can be reproduced. | Side-by-side on the site. |
+| 2 | `toto-design` has no dependency on d3. | |
+| 3 | With reduced motion enabled, nothing animates. | |
+
+## 7. Open Questions
+
+| # | Question | Notes |
+|---|----------|-------|
+| 1 | Is a circular / spinner form of `Loader` needed in v1? | `Button`'s loading state may need a small spinner. |
+| 2 | Do `SessionProgressBar` and `TopicProgressBar` differ from `ProgressBar` only in styling, or in behavior too? | If only styling, they become `ProgressBar` variants. |

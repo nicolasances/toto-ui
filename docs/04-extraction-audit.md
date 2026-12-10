@@ -11,16 +11,16 @@ Neither a pure script nor a pure agent does this well:
 So it's split in three steps:
 
 ```
-1. Scan (script)        2. Propose (agent)          3. Approve (you)
-toto-ds-audit  ───────▶ Claude Code skill   ──────▶ edit & accept
-inventory.json          reads the inventory,        → tokens/*.json
-(facts: values,         proposes token names,       → component stubs
-counts, locations)      scales, components
+1. Scan (script)          2. Propose (agent)        3. Approve (you)
+toto-design-audit  ─────▶ Claude Code skill  ─────▶ edit & accept
+inventory.json            reads the inventory,      → tokens/*.json
+(facts: values,           proposes token names,     → component stubs
+counts, locations)        scales, components
 ```
 
-## Step 1: the audit CLI (`toto-ds-audit`)
+## Step 1: the audit CLI (`toto-design-audit`)
 ```
-toto-ds-audit <path-to-repo>
+toto-design-audit <path-to-repo>
 ```
 
 What it does:
@@ -38,7 +38,7 @@ Output: an `inventory.json` (machine-readable) and a Markdown report (human-read
 A Claude Code skill reads the inventory and writes a proposal:
 - token names and the primitive → semantic mapping
 - scales (spacing, font sizes)
-- which components are generic (go into `toto-ds`) and which are domain-specific (stay in the app)
+- which components are generic (go into `toto-design`) and which are domain-specific (stay in the app)
 
 The agent works on the inventory, not on raw code, so counts and values come from the script, not from the model.
 
@@ -49,13 +49,13 @@ You edit the proposal and accept it. Accepting writes `tokens/*.json` and the co
 The audit is not a one-off. Once tokens exist, it can be run against any Toto app:
 
 ```
-toto-ds-audit <path-to-app> --against toto-ds
+toto-design-audit <path-to-app> --against toto-design
 ```
 
-and it reports **drift**: hardcoded values that should be tokens, values that are close to a token but not equal to it, and local components that duplicate a `toto-ds` component.
+and it reports **drift**: hardcoded values that should be tokens, values that are close to a token but not equal to it, and local components that duplicate a `toto-design` component.
 
 Uses:
-- Migrating an existing app onto `toto-ds` (the report is the to-do list).
+- Migrating an existing app onto `toto-design` (the report is the to-do list).
 - A check that agents run before they finish a UI task (see [coding agents](07-coding-agents.md)).
 - A "drift" page on the docs site.
 - Optionally, a CI check later.

@@ -5,7 +5,7 @@ Components are styled with **plain CSS and CSS custom properties**:
 
 - Class names are prefixed: `.tds-button`, `.tds-list-item`.
 - Every value comes from a token: `padding: var(--tds-space-2)`. No hardcoded values.
-- The package ships one stylesheet, `toto-ds/styles.css`. A consuming app imports it once.
+- The package ships one stylesheet, `toto-design/styles.css`. A consuming app imports it once.
 
 No Tailwind inside the library. Rejected options and why:
 
@@ -15,11 +15,11 @@ No Tailwind inside the library. Rejected options and why:
 | CSS Modules | Awkward to bundle in a library. |
 | Runtime CSS-in-JS | Doesn't fit React Server Components. |
 
-Apps can still use Tailwind for their own screens, through the `toto-ds` Tailwind preset (see [tokens](03-tokens.md)).
+Apps can still use Tailwind for their own screens, through the `toto-design` Tailwind preset (see [tokens](03-tokens.md)).
 
 ## v1 scope
 
-### Primitives (in `toto-ds`)
+### Primitives (in `toto-design`)
 Candidates, based on what exists in `tome` and `toto-react` today. The audit confirms the final list.
 
 | Component | Comes from |
@@ -35,7 +35,7 @@ Candidates, based on what exists in `tome` and `toto-react` today. The audit con
 
 Where two or more versions exist, they're merged into one. `RoundButton` is the clearest case: `tome` uses its own version in 14 files and `toto-react`'s in about 18.
 
-### Layout (in `toto-ds`)
+### Layout (in `toto-design`)
 | Component | What it does |
 |-----------|--------------|
 | `AppShell` | Full-height PWA frame: safe-area insets (notch, home bar), a header slot, a scrollable content area, a footer slot with the bottom fade. Based on `tome`'s `Header`, `Footer`, `BottomFade` and the `.app-header` / `.app-content` / `.app-footer` classes. |
@@ -47,10 +47,10 @@ Where two or more versions exist, they're merged into one. `RoundButton` is the 
 ### Stays in the app (domain-specific)
 In `tome`: the flashcards, the practice components (`PracticeSnake`, `PracticeSections`, `AnswerBox`…), the topic and review cards (`PowerCard`, `ScoreCard`, `TopicTitleCard`…), `TopicsCarousel`, `MemLevel`, `TomeLogo`, the graphs and widgets.
 
-Some of these are domain components built on generic patterns (for example a "stat card" or a "segmented bar"). Those patterns may move into `toto-ds` later, once a second app needs them.
+Some of these are domain components built on generic patterns (for example a "stat card" or a "segmented bar"). Those patterns may move into `toto-design` later, once a second app needs them.
 
 ### Stays in `toto-react`
-API clients, voice and audio, `ChatDock`, `VoiceAgentDock`, `AgentConversationView`. These get restyled to use `toto-ds` tokens.
+API clients, voice and audio, `ChatDock`, `VoiceAgentDock`, `AgentConversationView`. These get restyled to use `toto-design` tokens.
 
 ### Out of v1
 Charts and data visualization.
@@ -67,8 +67,8 @@ Every component has a manifest, `manifests/<Component>.json`, written together w
 The docs site renders the manifests for people, and agents read the same files. The exact schema is decided when the first component is built.
 
 ## First consumer
-`tome` is migrated onto `toto-ds` as part of v1:
-- local primitives (and the shadcn components in `components/ui`) are replaced by `toto-ds` imports and deleted
-- raw Tailwind palette classes (`bg-cyan-800`, `bg-lime-200`…) and arbitrary values (`text-[11px]`) are replaced by token-based classes from the `toto-ds` Tailwind preset
+`tome` is migrated onto `toto-design` as part of v1:
+- local primitives (and the shadcn components in `components/ui`) are replaced by `toto-design` imports and deleted
+- raw Tailwind palette classes (`bg-cyan-800`, `bg-lime-200`…) and arbitrary values (`text-[11px]`) are replaced by token-based classes from the `toto-design` Tailwind preset
 
 Done means: the app looks the same as before (except where near-duplicate colors were merged), and the audit reports no drift.

@@ -1,0 +1,87 @@
+# F02 – Audit: repo inventory
+
+## 1. Purpose & Scope
+A CLI, `toto-design-audit`, that scans a React / Next.js repo and produces a factual inventory of its visual values and component candidates. It's step 1 of the hybrid extraction described in [extraction and audit](../04-extraction-audit.md): the script produces the facts, and an agent and the user interpret them later (F03).
+
+The first target is `tome`, which is styled mostly with Tailwind classes, so resolving Tailwind classes to real values is a core requirement, not an extra.
+
+**Out of scope**:
+- Comparing against `toto-design` tokens and reporting drift (F11)
+- Proposing token names or deciding which components are generic (F03, done by an agent)
+- Changing the scanned repo in any way. The audit is read-only.
+- Non-React stacks
+
+## 2. Key Interfaces
+
+| Interface type | Name | Description |
+|----------------|------|-------------|
+| CLI command | `toto-design-audit <path>` | Scans the repo at `<path>` and writes the inventory and the report. |
+| Output file | `inventory.json` | Machine-readable inventory. Input for the token proposal (F03). |
+| Output file | `report.md` | Human-readable summary of the same inventory. |
+| npm package | `toto-design-audit` | Published from `packages/toto-design-audit`, runnable with `npx`. |
+
+### Interface: `toto-design-audit <path>`
+**Description:** Reads every CSS file and every TSX/JSX file in the repo (excluding `node_modules`, build output and tests), extracts visual values, resolves them to concrete values, clusters near-duplicates, and writes `inventory.json` and `report.md` to an output folder (default: current directory, configurable).
+
+**Expected Use Case:** The design system maintainer runs it on `tome` to bootstrap the tokens. Later, it's run on other Toto apps to see what they use before adopting `toto-design`.
+
+## 4. Business Logic
+
+**What is collected**
+- Colors, font sizes, font weights, font families, line heights, spacing (padding, margin, gap), sizes (width, height), radii, borders, shadows, opacities, z-indexes, breakpoints, transition durations.
+- From these sources: CSS files (including `@apply`), CSS custom property declarations, inline `style` props, `className` strings, and class names passed to `cn()`, `clsx()` and `cva()`.
+
+**Tailwind resolution**
+- Tailwind classes are resolved through the scanned repo's own Tailwind config, including its `extend` overrides. In `tome`, `text-base` must resolve to 12px, not Tailwind's default 16px.
+- Opacity modifiers are resolved: `text-black/50` is black at 50% opacity.
+- Arbitrary values (`text-[11px]`, `rounded-[18px]`, `bg-[#5ddef4]`) are read as-is.
+- Classes that reference CSS variables (`bg-primary` → `var(--primary)`) are resolved through the variable declarations found in the CSS.
+- Classes with responsive or state prefixes (`md:`, `hover:`, `xl:`) are counted with their prefix recorded.
+- Classes built dynamically at runtime (string concatenation with variables) can't be resolved reliably. They're listed as "unresolved" with their location, never guessed.
+
+**Clustering**
+- Colors are clustered by perceptual distance (a configurable threshold). Each cluster lists its members, their usage counts, and a suggested representative (the most used member).
+- Sizes are grouped per property type and listed as a sorted scale with usage counts, so gaps and near-duplicates (11px vs 12px) are visible.
+
+**Usage and locations**
+- Every value records its usage count and each file and line where it appears.
+- Every value records which source it came from (Tailwind class, arbitrary value, CSS, inline style, CSS variable).
+
+**Problems flagged**
+- CSS variables declared but never used.
+- CSS variables whose value isn't a valid value for how they're used (for example an HSL triple like `0 0% 3.9%` used directly as a color).
+- Theme blocks (such as `.dark`) that nothing activates.
+
+**Component candidates**
+- Lists every React component with: name, file, number of files that import it, and whether it comes from a shared package (`toto-react`, shadcn's `components/ui`).
+- Flags likely duplicates by name similarity (for example `RoundButton` defined locally and imported from `toto-react`).
+- The audit doesn't decide what is generic. It provides the facts.
+
+## 5. Technical Decisions
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Deterministic and read-only. No AI in the CLI. | Reproducible facts. Counting and value resolution are things models do badly. |
+| 2 | Resolve Tailwind classes through the repo's own config | The seed app is Tailwind-first and overrides the default scale. Without this, the inventory is wrong. |
+| 3 | Unresolvable values are reported, not guessed | The inventory must be trustworthy. |
+| 4 | Separate package from `toto-design` | `toto-design` stays free of parsing dependencies. |
+
+## 6. Success Criteria
+
+| # | Criterion | Notes |
+|---|-----------|-------|
+| 1 | Running it on `tome` produces `inventory.json` and `report.md` without errors. | |
+| 2 | Spot checks match the source: `bg-cyan-800` resolves to `#155e75`, `text-base` to 12px, `text-black/50` to black at 50%. | |
+| 3 | Usage counts for a sample of values match a manual search of the repo. | e.g. `bg-cyan-800`, `bg-lime-200`. |
+| 4 | `tome`'s HSL-triple variables are flagged as invalid colors, and its `.dark` block as unused. | |
+| 5 | `RoundButton` (local and from `toto-react`) appears as a likely duplicate. | |
+| 6 | Running it twice on the same repo gives identical output. | |
+| 7 | Runs on the scanned repo without modifying any file. | |
+
+## 7. Open Questions
+
+| # | Question | Notes |
+|---|----------|-------|
+| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Not verified yet. Check current docs before implementing. |
+| 2 | Default color clustering threshold? | Tune on `tome`. Make it a CLI option. |
+| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Probably as a separate section, since they're part of the app's look. |

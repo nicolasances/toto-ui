@@ -11,7 +11,7 @@ Tokens are stored as JSON in the [W3C Design Tokens (DTCG)](https://www.designto
 |-------|---------|-------------|
 | **Primitive** | `teal-500: #00acc1` | Only the semantic layer. Never components or apps. |
 | **Semantic** | `color-background: {teal-500}` | Components, apps, agents. |
-
+  
 **Rule:** components and app code only ever reference semantic tokens.
 
 Why: if the brand color changes, you change one primitive or one mapping, not every component. It also leaves room for a theme layer (per-product colors, dark mode) later without touching any components. Theming is not in v1: all products share one look.

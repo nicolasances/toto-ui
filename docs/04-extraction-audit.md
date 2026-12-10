@@ -1,6 +1,6 @@
 # Extraction and audit
 
-"Build from repo" means reverse-engineering the design system from an existing app instead of designing it from scratch. The seed app is `toto-reactjs-expenses`.
+"Build from repo" means reverse-engineering the design system from an existing app instead of designing it from scratch. The seed app is `tome`.
 
 ## Approach: hybrid
 Neither a pure script nor a pure agent does this well:

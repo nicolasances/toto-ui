@@ -5,7 +5,7 @@
 ## Approach: hybrid
 Neither a pure script nor a pure agent does this well:
 
-- A **script** is reproducible and finds every value, but it can't decide what a value *means* (is this teal the "background" or the "primary"?).
+- A **script** is reproducible and finds every value, but it can't decide what a value *means* (is `bg-cyan-800` the "primary" or a "surface"?).
 - An **agent** is good at naming and judgment, but it isn't reproducible, misses things, and is bad at counting.
 
 So it's split in three steps:
@@ -24,9 +24,11 @@ toto-ds-audit <path-to-repo>
 ```
 
 What it does:
-- Parses CSS files and TSX/JSX (inline styles, Tailwind classes, `className` strings).
+- Parses CSS files and TSX/JSX (inline styles, `className` strings, `cn()` / `cva()` calls).
+- **Resolves Tailwind classes to values** using the app's own Tailwind config. This matters for `tome`, where most styling is Tailwind classes: `bg-cyan-800` becomes `#155e75`, `text-base` becomes 12px (`tome` overrides the default scale), `text-black/50` becomes black at 50% opacity, and arbitrary values like `text-[11px]` are read as-is.
 - Collects every color, font size, font weight, spacing value, radius, shadow, breakpoint and z-index.
-- **Clusters near-duplicates.** Colors are compared by perceptual distance, so `#5ddef4` and `#5ddef5` become one cluster. Sizes are grouped into the nearest scale step.
+- **Clusters near-duplicates.** Colors are compared by perceptual distance, so values that look the same (for example `#5ddef4` and `#67e8f9`, both used in `tome`) can be reviewed as one cluster. Sizes are grouped into the nearest scale step.
+- Flags broken or unused declarations, such as CSS variables whose values aren't valid colors in the way they're used.
 - Counts usages and records file and line for each value.
 - Lists component candidates: components with generic names, and components used in many places.
 

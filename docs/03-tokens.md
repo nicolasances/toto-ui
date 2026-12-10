@@ -9,8 +9,8 @@ Tokens are stored as JSON in the [W3C Design Tokens (DTCG)](https://www.designto
 
 | Layer | Example | Who uses it |
 |-------|---------|-------------|
-| **Primitive** | `teal-500: #00acc1` | Only the semantic layer. Never components or apps. |
-| **Semantic** | `color-background: {teal-500}` | Components, apps, agents. |
+| **Primitive** | `cyan-800: #155e75` | Only the semantic layer. Never components or apps. |
+| **Semantic** | `color-primary: {cyan-800}` | Components, apps, agents. |
   
 **Rule:** components and app code only ever reference semantic tokens.
 
@@ -23,7 +23,7 @@ A build step turns the JSON into:
    ```css
    :root {
      --tds-color-background: #00acc1;
-     --tds-color-accent: #ffeb3b;
+     --tds-color-primary: #155e75;
      --tds-space-2: 8px;
    }
    ```
@@ -32,14 +32,26 @@ A build step turns the JSON into:
 Style Dictionary is the likely tool for this build step. Its DTCG support and the Tailwind version to target (3 vs 4) still need checking before we commit.
 
 ## Where the first values come from
-From the audit of `toto-reactjs-expenses` (see [extraction and audit](04-extraction-audit.md)). Its five existing CSS variables are a starting point:
+From the audit of `tome` (see [extraction and audit](04-extraction-audit.md)). `tome` already has a starting point, in `app/globals.css` and `tailwind.config.ts`:
+
+**Semantic color variables** (shadcn-style names), for example:
 
 | Current variable | Value |
 |------------------|-------|
-| `--color-background` | `#00acc1` |
-| `--color-accent` | `#ffeb3b` |
-| `--color-dark-primary` | `#004e6c` |
-| `--color-light-primary` | `#5ddef5` |
-| `--color-text-light` | `#d0d0d0` |
+| `--background` | `#00acc1` |
+| `--card` | `#00dffa` |
+| `--primary` | `#155e75` |
+| `--primary-foreground` | `#cffafe` |
+| `--border` | `#09a6d1` |
+| `--muted-foreground` | `rgba(0, 0, 0, 0.5)` |
+| `--radius` | `0.5rem` |
+
+Several other variables (`--foreground`, `--secondary`, `--destructive`…) still hold shadcn's default HSL triples (`0 0% 3.9%`), while the Tailwind config uses them as `var(--x)` rather than `hsl(var(--x))`, so they probably don't render as intended. There is also a `.dark` block that nothing uses. The audit should confirm both.
+
+**Primitives** in use: the Tailwind `cyan` scale (declared as `--cyan-50` … `--cyan-950`) and `lime`. Screens use these directly far more than the semantic names (`bg-cyan-800`, `bg-lime-200`, `text-cyan-900`…), so the real semantic roles have to be worked out from usage.
+
+**Typography:** the Comfortaa font, and a custom font-size scale that replaces Tailwind's defaults (`base` is 12px, `xl` is 16px, down to `3xs` at 4px).
+
+**Layout:** `--app-header-height: 56px` and `--app-footer-height: 82px`.
 
 The final names and scale are decided after the audit.

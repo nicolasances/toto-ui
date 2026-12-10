@@ -1,0 +1,14 @@
+{
+  "name": "toto-ui",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build:ws": "npm run build --workspace",
+    "typecheck:ws": "npm run typecheck --workspace",
+    "test:ws": "npm run test --workspace"
+  },
+  "engines": { "node": ">=22" }
+}

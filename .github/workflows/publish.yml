@@ -1,0 +1,30 @@
+name: Publish
+
+# Publishes workspace packages to npm with npm trusted publishing (OIDC).
+# No npm token is stored in this repo: each package must be linked to this
+# repository and this workflow file (publish.yml) in its settings on npmjs.com.
+# See docs/publishing.md.
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required by npm trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm CLI 11.5.1 or later; Node 22 ships with npm 10.
+      - run: npm install -g npm@11
+      - run: npm --version
+      - run: npm ci
+      - run: npm run build
+      - run: ./scripts/publish-packages.sh

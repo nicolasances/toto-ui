@@ -1,6 +1,6 @@
 # F01 – Monorepo foundation
 
-> **Progress:** first half done (issue #1): workspaces, empty `toto-design`, `ds-site` skeleton, CI and per-package publish workflow (`scripts/publish-packages.sh`). The `toto-react` move is still open, so this feature is not yet marked implemented.
+> **Progress:** first half done (issue #1): workspaces, empty `toto-design`, `ds-site` skeleton, CI and per-package publish workflow with npm trusted publishing (`scripts/publish-packages.sh`, see [publishing](../publishing.md)). The `toto-react` move is still open, so this feature is not yet marked implemented.
 
 ## 1. Purpose & Scope
 Set up `toto-ui` as an npm workspaces monorepo that every later feature builds on. At the end of this feature:
@@ -36,7 +36,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 ### Current state of `toto-react` (before the move)
 - **Source:** GitHub repo `nicolasances/toto-react`, about 31 commits. Published version 0.1.2.
 - **Build:** `tsup`, CommonJS and ESM output with type definitions, four entry points. `react`, `react-dom` and `next` are external and declared as peer dependencies.
-- **Publishing:** a GitHub Actions workflow (`publish.yml`) runs on every push to `main`, builds, and runs `npm publish --access public` using an `NPM_TOKEN` repository secret.
+- **Publishing:** a GitHub Actions workflow (`publish.yml`) runs on every push to `main`, builds, and runs `npm publish --access public` using an `NPM_TOKEN` repository secret (token-based publishing, which npm is phasing out).
 - **Docs:** `docs/how-to` (per-component guides, the source-switching guide) and `docs/specs`.
 - **Styling:** components use Tailwind classes, which is why apps add `node_modules/toto-react` to their Tailwind `content`. (Changed in F10.)
 
@@ -48,7 +48,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 - `toto-react`'s docs (`docs/how-to`, `docs/specs`) move with it, into `packages/toto-react/docs`.
 - `ds-site` resolves `toto-design` through the workspace link, never from the npm registry.
 - **Publishing from the monorepo:** each package publishes on its own. A push to `main` publishes a package only if its files changed **and** its version in `package.json` isn't already on npm. Today's workflow publishes on every push to `main`, which fails whenever the version wasn't bumped; the monorepo workflow must not fail for packages that didn't change.
-- The `NPM_TOKEN` secret has to be added to the `toto-ui` GitHub repo.
+- **Authentication uses npm trusted publishing (OIDC), not a token.** npm removed classic tokens in November 2025, and publishing directly with granular access tokens is removed in January 2027. Each package is linked on npmjs.com to `nicolasances/toto-ui` and the publish workflow. A new package's first version is published by hand, because npm only links a trusted publisher to an existing package. See [publishing](../publishing.md).
 - After the move, the `nicolasances/toto-react` repo is archived, with a README pointing to `toto-ui`, so nobody pushes (and publishes) from two places.
 
 ## 5. Technical Decisions

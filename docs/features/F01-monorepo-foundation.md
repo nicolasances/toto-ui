@@ -1,5 +1,7 @@
 # F01 – Monorepo foundation
 
+> **Progress:** first half done (issue #1): workspaces, empty `toto-design`, `ds-site` skeleton, CI and per-package publish workflow (`scripts/publish-packages.sh`). The `toto-react` move is still open, so this feature is not yet marked implemented.
+
 ## 1. Purpose & Scope
 Set up `toto-ui` as an npm workspaces monorepo that every later feature builds on. At the end of this feature:
 

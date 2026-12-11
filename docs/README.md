@@ -13,4 +13,5 @@ These docs explain the idea behind the Toto design system and the decisions take
 9. [Decisions](09-decisions.md): what was decided, what was rejected, and why
 
 Operations:
+- [Developing](developing.md): how to develop and check changes in the workspace and in a real app
 - [Publishing](publishing.md): how packages are published to npm, and the one-time setup for a new package

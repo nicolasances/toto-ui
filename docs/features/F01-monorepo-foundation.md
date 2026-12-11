@@ -1,5 +1,7 @@
 # F01 – Monorepo foundation
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
 > **Progress:** fully implemented (issues #1 and #3). Workspaces, `toto-design`, `ds-site`, CI and the per-package publish workflow with npm trusted publishing (`scripts/publish-packages.sh`, see [publishing](../publishing.md)) are in place. `toto-react` was moved in with its history and is published from here as 0.1.3. Local mode (linking an app to a sibling checkout) is discontinued; see [developing](../developing.md).
 
 ## 1. Purpose & Scope

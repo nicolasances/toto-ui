@@ -1,6 +1,8 @@
 # F01 – Monorepo foundation
 
-> **Progress:** first half done (issue #1): workspaces, empty `toto-design`, `ds-site` skeleton, CI and per-package publish workflow with npm trusted publishing (`scripts/publish-packages.sh`, see [publishing](../publishing.md)). The `toto-react` move is still open, so this feature is not yet marked implemented.
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Progress:** fully implemented (issues #1 and #3). Workspaces, `toto-design`, `ds-site`, CI and the per-package publish workflow with npm trusted publishing (`scripts/publish-packages.sh`, see [publishing](../publishing.md)) are in place. `toto-react` was moved in with its history and is published from here as 0.1.3. Local mode (linking an app to a sibling checkout) is discontinued; see [developing](../developing.md).
 
 ## 1. Purpose & Scope
 Set up `toto-ui` as an npm workspaces monorepo that every later feature builds on. At the end of this feature:
@@ -31,7 +33,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 ### Interface: `toto-react` publishing from the monorepo
 **Description:** `toto-react` is built and published from `packages/toto-react` with the same package name, entry points (`.`, `./server`, `./server/stt`, `./server/tts/synthesize`) and type definitions as the current published version.
 
-**Expected Use Case:** Toto apps keep installing `toto-react` from npm with no change. The local/published switch used during development (a Claude Code skill, `switch-toto-react-mode`, documented in `toto-react`'s `docs/how-to/switching-toto-react-source.md`) is updated to point at the new location.
+**Expected Use Case:** Toto apps keep installing `toto-react` from npm with no change. There is no local mode: changes are developed and checked in `ds-site` (same workspace), and to check one in a real app, a version is published and installed from npm. See [developing](../developing.md).
 
 ### Current state of `toto-react` (before the move)
 - **Source:** GitHub repo `nicolasances/toto-react`, about 31 commits. Published version 0.1.2.
@@ -68,7 +70,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 |---|-----------|-------|
 | 1 | A fresh clone installs and builds all workspaces with one command from the root. | |
 | 2 | `toto-react` is published from the monorepo, and a Toto app installs that version and builds without changes. | Verify with one real app. |
-| 3 | The local/published `toto-react` switch works with the new location. | |
+| 3 | Local mode is discontinued and no doc refers to it. | Replaced by [developing](../developing.md). |
 | 4 | `toto-design` is published to npm and can be installed in an app. | Empty package. |
 | 5 | `ds-site` runs locally and imports `toto-design` from the workspace. | |
 
@@ -76,5 +78,5 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | `toto-react`'s dev dependencies are on React 18, while the apps run React 19. Align when moving in? | Peer range (`>=18`) already allows 19. |
-| 2 | The switch skill (`switch-toto-react-mode`) is user-level, outside this repo. Who updates it for the new path? | Small change, but it has to happen in the same step. |
+| 1 | `toto-react`'s dev dependencies are on React 18, while the apps run React 19. Align when moving in? | Resolved: aligned to React 19 and Next `^15.1.0`; peer ranges unchanged. |
+| 2 | The switch skill (`switch-toto-react-mode`) is user-level, outside this repo. | Resolved: local mode is discontinued, so the repo owner deletes the skill. |

@@ -1,7 +1,10 @@
 {
   "name": "toto-ui",
   "private": true,
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -10,5 +13,10 @@
     "typecheck:ws": "npm run typecheck --workspace",
     "test:ws": "npm run test --workspace"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
+  }
 }

@@ -19,6 +19,8 @@ async function main(): Promise<void> {
 
         await new OutputWriter().write(inventory, path, outputFolder)
 
+        if (inventory.tailwind.status !== 'resolved') console.warn(inventory.tailwind.message)
+
         console.log(`Audit written to ${outputFolder} (${inventory.unresolved.length} unresolved)`)
     }
     catch (error) {

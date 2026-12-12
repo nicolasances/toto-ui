@@ -1,5 +1,7 @@
 # F02 – Audit: repo inventory
 
+> **Progress:** 1 of 4 issues implemented (#4). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place. Still to do: Tailwind resolution, clustering and problem flags, component candidates.
+
 ## 1. Purpose & Scope
 A CLI, `toto-design-audit`, that scans a React / Next.js repo and produces a factual inventory of its visual values and component candidates. It's step 1 of the hybrid extraction described in [extraction and audit](../04-extraction-audit.md): the script produces the facts, and an agent and the user interpret them later (F03).
 
@@ -65,6 +67,8 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 | 2 | Resolve Tailwind classes through the repo's own config | The seed app is Tailwind-first and overrides the default scale. Without this, the inventory is wrong. |
 | 3 | Unresolvable values are reported, not guessed | The inventory must be trustworthy. |
 | 4 | Separate package from `toto-design` | `toto-design` stays free of parsing dependencies. |
+| 5 | The output folder must be outside the scanned repo | Running from inside the repo with the default `./toto-design-audit/` would write into it. The command stops with an error instead. |
+| 6 | Only the root `.gitignore` is honored | Nested `.gitignore` files are not read. |
 
 ## 6. Success Criteria
 
@@ -82,6 +86,6 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Not verified yet. Check current docs before implementing. |
+| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Tailwind config loading is still open (next issue). |
 | 2 | Default color clustering threshold? | Tune on `tome`. Make it a CLI option. |
 | 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Probably as a separate section, since they're part of the app's look. |

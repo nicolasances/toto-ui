@@ -2,11 +2,12 @@ import ts from 'typescript'
 import { Collection } from '../model/Collection.js'
 import { SourceParseError } from '../model/errors.js'
 import { ClassNameReader } from './ClassNameReader.js'
+import { ComponentReader } from './ComponentReader.js'
 import { InlineStyleReader } from './InlineStyleReader.js'
 import { LiteralTextReader } from './LiteralTextReader.js'
 import { SourceLocator } from './SourceLocator.js'
 
-/** Reads the visual values and raw class names of a TSX or JSX file. */
+/** Reads the visual values, raw class names, component definitions and imports of a TSX or JSX file. */
 export class TsxCollector {
 
     /**
@@ -27,6 +28,8 @@ export class TsxCollector {
         const inlineStyles = new InlineStyleReader(locator, collection)
         const classNames = new ClassNameReader(locator, collection)
         const literals = new LiteralTextReader(locator, collection)
+
+        new ComponentReader(locator, collection).read(sourceFile)
 
         const visit = (node: ts.Node): void => {
 

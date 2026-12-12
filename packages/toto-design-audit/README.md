@@ -3,12 +3,13 @@
 A read-only CLI that scans a React / Next.js repo and writes a factual inventory of its visual values. The inventory is the input of the design token proposal (F03) and of drift detection (F11).
 
 ```bash
-npx toto-design-audit <path> [--out <dir>]
+npx toto-design-audit <path> [--out <dir>] [--color-threshold <n>]
 ```
 
 - Scans the repo at `<path>`. It never writes into it. If `--out` is the repo or inside it, the command stops with an error.
 - Writes `inventory.json` and `report.md` to `./toto-design-audit/`, or to `--out <dir>`.
 - Skips `node_modules`, build output (`.next`, `dist`, `build`, `out`), `coverage`, test folders (`test`, `tests`, `__tests__`, `__mocks__`), test files (`*.test.*`, `*.spec.*`) and files matched by the `.gitignore` at the root of the repo.
+- `--color-threshold <n>` sets the CIEDE2000 distance under which colors are clustered (default `3`, a number of 0 or more).
 - Running it twice on the same repo gives identical output.
 
 Exit codes: `0` success, `1` the audit failed (bad path, output inside the repo, unexpected error), `2` invalid arguments.
@@ -45,13 +46,26 @@ Tailwind classes (from `className`, `cn()`, `clsx()`, `cva()` and `@apply`) are 
 
 **Dependencies.** Folders in `node_modules` that the app's Tailwind `content` setting includes (for example `./node_modules/toto-react/dist/**/*.js`) are scanned too. Only the string literals of those files are read. Their values are reported per package in `dependencies`, and are **not** counted in `values` or `classNames`, so the counts of the app stay its own.
 
+## Clusters, scales and problems
+
+These are added to the inventory so the token proposal does not have to count and compare by itself. They only **flag and suggest**: `values` and `cssVariables` are never merged, rewritten or reduced.
+
+**Color clusters** (`colorClusters`). Colors are compared by perceptual distance (CIEDE2000, ΔE). Colors whose ΔE to the cluster representative is below the threshold (default 3) are listed together, with each member's count and ΔE. The representative is the most used member (ties go to the lower value). Alpha is part of the color: colors with a different alpha are never in the same cluster, so `black/50` and `black/70` stay apart. Hex, `rgb()` / `rgba()` and `hsl()` / `hsla()` are compared; other notations (`var()`, `oklch()`, `transparent`...) are left out. Only clusters of two or more colors are listed. Values from `dependencies` are not clustered.
+
+**Scales** (`scales`). `fontSize`, `spacing`, `size`, `radius`, `lineHeight` and `zIndex` are listed as a scale sorted by magnitude (`rem` and `em` count 16px per unit, so `1rem` sits next to `16px`), with counts. Values that are not a plain number or length (`100%`, `auto`, `calc()`) come last. Nothing is merged: whether 11px becomes 12px is a design decision.
+
+**Problems** (`problems`), each with the file and line of the declaration and a short explanation:
+- `unused-variable`: a custom property that no `var()` refers to, in CSS (other variables included), in a string of a component, or in a Tailwind class in use. When the app has Tailwind classes that could not be resolved (see `tailwind.status`), their uses are unknown and this check is skipped.
+- `invalid-color-variable`: a custom property whose value is not a color (such as the shadcn triple `0 0% 3.9%`) that a color property uses as its whole value (`color: var(--foreground)`, or a Tailwind color set to `var(--foreground)`). The same variable inside `hsl(var(--foreground))` is fine. Values with a function or a `var()` are not judged.
+- `unused-theme-block`: a rule under a theme selector (`.dark`, `.light`, `.<name>-theme`, `[data-theme="x"]`...) that declares custom properties, when no string literal in the components contains the class or attribute value it needs. Theme libraries that set the class at runtime without the app writing it (for example `next-themes` with its default theme) are not detected, so check the report before concluding the block is dead.
+
 ## `inventory.json`
 
-`schemaVersion` is `2`. It changes on any breaking change of the structure below.
+`schemaVersion` is `3`. It changes on any breaking change of the structure below.
 
 ```json
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "values": {
     "color": [
       {
@@ -67,6 +81,26 @@ Tailwind classes (from `className`, `cn()`, `clsx()`, `cva()` and `@apply`) are 
     "fontSize": [],
     "...": "one key per value kind, always present"
   },
+  "colorClusters": {
+    "threshold": 3,
+    "clusters": [
+      {
+        "representative": "#67e8f9",
+        "count": 3,
+        "members": [
+          { "value": "#67e8f9", "count": 2, "deltaE": 0 },
+          { "value": "#5ddef4", "count": 1, "deltaE": 2.78 }
+        ]
+      }
+    ]
+  },
+  "scales": {
+    "fontSize": [{ "value": "11px", "count": 1 }, { "value": "12px", "count": 2 }],
+    "...": "one key per scale kind, always present"
+  },
+  "problems": [
+    { "kind": "unused-variable", "subject": "--spare", "file": "app/globals.css", "line": 4, "explanation": "--spare is declared in :root but never used: ..." }
+  ],
   "cssVariables": [
     { "name": "--app-header-height", "value": "56px", "selector": ":root", "file": "app/globals.css", "line": 4 }
   ],
@@ -108,6 +142,9 @@ Tailwind classes (from `className`, `cn()`, `clsx()`, `cva()` and `@apply`) are 
 | `values.<kind>[].sources` | Distinct source kinds, sorted. One of `css`, `css-variable` (a color custom property), `inline-style`, `tailwind` (a Tailwind class), `tailwind-arbitrary` (a Tailwind class with a `[...]` value). |
 | `values.<kind>[].locations` | Every place, sorted by file, line, source, then class. `file` is relative to the scanned repo with forward slashes, `line` is 1-based. For the Tailwind sources: `className` is the class as written, `variant` its prefixes (`md`, `dark:hover`), absent when it has none. |
 | `tailwind` | `status` is `resolved`, `not-installed`, `unsupported` (not Tailwind 3) or `failed` (config or generation error). `version` is the installed version when there is one. `message` says why when `status` is not `resolved`. |
+| `colorClusters` | `threshold` is the ΔE used. `clusters` lists groups of two or more colors with the same alpha, sorted by total `count` (descending) then `representative`. `members` starts with the representative and is sorted by count, then value; `deltaE` is the CIEDE2000 distance to the representative, rounded to 2 decimals. |
+| `scales` | One key per scale kind (`fontSize`, `spacing`, `size`, `radius`, `lineHeight`, `zIndex`), each a list of `{ value, count }` sorted by magnitude. |
+| `problems` | `kind` is `invalid-color-variable`, `unused-variable` or `unused-theme-block`. `subject` is the variable name or the selector, `file` and `line` where it is declared. Sorted by kind (in that order), file, line, subject. |
 | `dependencies` | One entry per dependency package with values, sorted by name: `package` and `values`, shaped like the top-level `values` (every kind present). Locations point into `node_modules`. Empty when the Tailwind `content` has no `node_modules` entry. |
 | `cssVariables` | Every custom property declaration with its value as written (whitespace collapsed) and the selector (or `@at-rule`) of its block. Sorted by file, line, name. |
 | `classNames` | Raw class names of the app, sorted by `count` descending then name. `origin` is one of `apply`, `className`, `cn`, `clsx`, `cva`. Prefixes such as `md:` are kept in `name`. |
@@ -117,7 +154,7 @@ The output holds no timestamps and no absolute paths.
 
 ## `report.md`
 
-A readable summary of the same data: the Tailwind status, per value kind a table sorted by count, then the CSS variables, the class names, the values from dependencies (per package) and the unresolved list.
+A readable summary of the same data: the Tailwind status, the problems, the color clusters, per value kind a table sorted by count, a sorted scale per size kind, then the CSS variables, the class names, the values from dependencies (per package) and the unresolved list.
 
 ## Development
 

@@ -44,6 +44,14 @@ describe('RepoScanner', () => {
         assert.deepEqual(files, { css: ['src/keep.css'], components: [] })
     })
 
+    it('skips docs folders at any depth', async () => {
+        root = createRepo({ 'docs/ui-design/kit.jsx': '', 'docs/a.css': '', 'apps/x/docs/page.tsx': '', 'apps/x/docs/b.css': '', 'apps/x/src/keep.tsx': '' })
+
+        const files = await new RepoScanner().scan(root)
+
+        assert.deepEqual(files, { css: [], components: ['apps/x/src/keep.tsx'] })
+    })
+
     it('skips files matched by the root .gitignore', async () => {
         root = createRepo({ '.gitignore': 'generated/\n*.gen.css\n', 'generated/a.css': '', 'src/b.gen.css': '', 'src/c.css': '' })
 

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import ignore, { Ignore } from 'ignore'
 import { ScanPathError } from '../model/errors.js'
 
-const SKIPPED_DIRECTORIES = ['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '__tests__', '__mocks__', 'test', 'tests']
+const SKIPPED_DIRECTORIES = ['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '__tests__', '__mocks__', 'test', 'tests', 'docs']
 const TEST_FILE = /\.(test|spec)\.[a-z]+$/i
 
 /** The source files of a repo that the audit reads. */
@@ -20,7 +20,7 @@ export class RepoScanner {
      * Lists the CSS and TSX/JSX files of a repo.
      *
      * Rules:
-     * - `node_modules`, build output (`.next`, `dist`, `build`, `out`), `coverage`, test folders and test files are skipped.
+     * - `node_modules`, build output (`.next`, `dist`, `build`, `out`), `coverage`, `docs` (design mockups are not app code), test folders and test files are skipped.
      * - Files matched by the `.gitignore` at the root of the repo are skipped.
      *
      * @param {string} root - Path of the repo.

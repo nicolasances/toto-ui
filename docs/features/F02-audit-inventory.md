@@ -23,7 +23,7 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 | npm package | `toto-design-audit` | Published from `packages/toto-design-audit`, runnable with `npx`. |
 
 ### Interface: `toto-design-audit <path>`
-**Description:** Reads every CSS file and every TSX/JSX file in the repo (excluding `node_modules`, build output and tests), extracts visual values, resolves them to concrete values, clusters near-duplicates, and writes `inventory.json` and `report.md` to an output folder (default: current directory, configurable).
+**Description:** Reads every CSS file and every TSX/JSX file in the repo (excluding `node_modules`, build output, tests and `docs` folders), extracts visual values, resolves them to concrete values, clusters near-duplicates, and writes `inventory.json` and `report.md` to an output folder (default: current directory, configurable).
 
 **Expected Use Case:** The design system maintainer runs it on `tome` to bootstrap the tokens. Later, it's run on other Toto apps to see what they use before adopting `toto-design`.
 

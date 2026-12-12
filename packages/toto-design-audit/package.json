@@ -27,6 +27,7 @@
     "test": "mocha"
   },
   "dependencies": {
+    "fast-glob": "^3.3.3",
     "ignore": "^7.0.0",
     "postcss": "^8.5.10",
     "typescript": "^5.7.2"
@@ -35,6 +36,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.8",
     "mocha": "^11.0.0",
+    "tailwindcss": "^3.4.19",
     "tsup": "^8.3.5",
     "tsx": "^4.19.0"
   }

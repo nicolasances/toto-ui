@@ -72,4 +72,26 @@ describe('InventoryBuilder', () => {
         assert.deepEqual(inventory.cssVariables.map(variable => variable.name), ['--a', '--b'])
         assert.deepEqual(inventory.unresolved.map(item => item.file), ['a.tsx', 'z.tsx'])
     })
+
+    it('keeps dependency values out of the values of the app and groups them per package', () => {
+        const collection = new Collection()
+        collection.observations.push({ kind: 'color', value: '#fff', source: 'tailwind', file: 'a.tsx', line: 1, className: 'bg-white' })
+        collection.observations.push({ kind: 'color', value: '#fff', source: 'tailwind', file: 'node_modules/zeta/i.js', line: 2, className: 'bg-white', package: 'zeta' })
+        collection.observations.push({ kind: 'color', value: '#000', source: 'tailwind', file: 'node_modules/alpha/i.js', line: 3, className: 'bg-black', package: 'alpha' })
+
+        const inventory = new InventoryBuilder().build(collection)
+
+        assert.equal(inventory.values.color[0].count, 1)
+        assert.deepEqual(inventory.dependencies.map(entry => [entry.package, entry.values.color.map(value => value.value)]), [['alpha', ['#000']], ['zeta', ['#fff']]])
+    })
+
+    it('records the class and the variant in the location of a Tailwind value, and omits them otherwise', () => {
+        const collection = new Collection()
+        collection.observations.push({ kind: 'spacing', value: '1rem', source: 'tailwind', file: 'a.tsx', line: 1, className: 'md:p-4', variant: 'md' })
+        collection.observations.push({ kind: 'spacing', value: '1rem', source: 'css', file: 'b.css', line: 1 })
+
+        const locations = new InventoryBuilder().build(collection).values.spacing[0].locations
+
+        assert.deepEqual(locations, [{ file: 'a.tsx', line: 1, source: 'tailwind', className: 'md:p-4', variant: 'md' }, { file: 'b.css', line: 1, source: 'css' }])
+    })
 })

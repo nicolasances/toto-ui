@@ -7,6 +7,7 @@ import { Collection } from '../model/Collection.js'
 import { SourceParseError } from '../model/errors.js'
 import { Inventory } from '../model/inventory.js'
 import { RepoScanner } from '../scan/RepoScanner.js'
+import { TailwindResolver } from '../tailwind/TailwindResolver.js'
 
 /** Audits a repo: finds its source files, collects what they hold and builds the inventory. Read-only. */
 export class RepoAudit {
@@ -14,6 +15,7 @@ export class RepoAudit {
     private readonly scanner = new RepoScanner()
     private readonly cssCollector = new CssCollector()
     private readonly tsxCollector = new TsxCollector()
+    private readonly tailwindResolver = new TailwindResolver()
     private readonly inventoryBuilder = new InventoryBuilder()
 
     /**
@@ -21,6 +23,7 @@ export class RepoAudit {
      *
      * Rules:
      * - A file that fails to parse is listed as unresolved, with its location. The audit goes on with the other files.
+     * - When Tailwind cannot be used (missing, not version 3, broken config), the reason is in the inventory and the rest of the audit is unaffected.
      *
      * @param {string} root - Path of the repo to audit.
      *
@@ -35,6 +38,8 @@ export class RepoAudit {
 
         for (const file of files.css) await this.collectFile(root, file, collection, (path, text) => this.cssCollector.collect(path, text))
         for (const file of files.components) await this.collectFile(root, file, collection, (path, text) => this.tsxCollector.collect(path, text))
+
+        collection.tailwind = await this.tailwindResolver.resolve(root, collection)
 
         return this.inventoryBuilder.build(collection)
     }

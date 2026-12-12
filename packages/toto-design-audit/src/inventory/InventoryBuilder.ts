@@ -1,5 +1,5 @@
 import { Collection, Observation } from '../model/Collection.js'
-import { ClassNameEntry, Inventory, SCHEMA_VERSION, SourceKind, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
+import { ClassNameEntry, DependencyValues, Inventory, SCHEMA_VERSION, SourceKind, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
 
 /** Turns what the collectors found into the inventory. Owns the sorting, which makes the output deterministic. */
 export class InventoryBuilder {
@@ -20,11 +20,27 @@ export class InventoryBuilder {
 
         return {
             schemaVersion: SCHEMA_VERSION,
-            values: this.buildValues(collection.observations),
+            values: this.buildValues(collection.observations.filter(observation => observation.package === undefined)),
             cssVariables: [...collection.cssVariables].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.name, b.name)),
             classNames: this.buildClassNames(collection),
+            tailwind: collection.tailwind,
+            dependencies: this.buildDependencies(collection.observations),
             unresolved: [...collection.unresolved].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.reason, b.reason)),
         }
+    }
+
+    /**
+     * Builds the values of each dependency, kept apart from the values of the app.
+     *
+     * @param {Observation[]} observations - Every observation, of the app and of dependencies.
+     *
+     * @returns {DependencyValues[]} One entry per package that has values, sorted by package name.
+     */
+    private buildDependencies(observations: Observation[]): DependencyValues[] {
+
+        const fromDependencies = observations.filter(observation => observation.package !== undefined)
+
+        return [...groupBy(fromDependencies, observation => observation.package as string)].map(([name, group]) => ({ package: name, values: this.buildValues(group) })).sort((a, b) => compareText(a.package, b.package))
     }
 
     /**
@@ -59,7 +75,7 @@ export class InventoryBuilder {
      */
     private buildEntry(value: string, observations: Observation[]): ValueEntry {
 
-        const locations = observations.map(({ file, line, source }) => ({ file, line, source })).sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.source, b.source))
+        const locations = observations.map(({ file, line, source, className, variant }) => ({ file, line, source, ...(className && { className }), ...(variant && { variant }) })).sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.source, b.source) || compareText(a.className ?? '', b.className ?? ''))
         const sources = [...new Set(locations.map(location => location.source))].sort() as SourceKind[]
 
         return { value, count: locations.length, sources, locations }

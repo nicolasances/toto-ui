@@ -39,16 +39,16 @@ describe('RepoAudit on the basic-app fixture', () => {
 
         const white = inventory.values.color.find(entry => entry.value === '#ffffff')
 
-        assert.equal(white?.count, 2)
-        assert.deepEqual(white?.sources, ['css', 'css-variable'])
-        assert.deepEqual(white?.locations, [{ file: 'app/globals.css', line: 3, source: 'css-variable' }, { file: 'components/card.css', line: 2, source: 'css' }])
+        assert.equal(white?.count, 3)
+        assert.deepEqual(white?.sources, ['css', 'css-variable', 'tailwind'])
+        assert.deepEqual(white?.locations, [{ file: 'app/globals.css', line: 3, source: 'css-variable' }, { file: 'components/Button.tsx', line: 9, source: 'tailwind', className: 'text-white' }, { file: 'components/card.css', line: 2, source: 'css' }])
     })
 
     it('collects the other value kinds of the fixture', async () => {
         const inventory = await new RepoAudit().run(FIXTURE)
 
         assert.deepEqual(inventory.values.breakpoint.map(entry => entry.value), ['min-width: 768px'])
-        assert.deepEqual(inventory.values.spacing.map(entry => entry.value), ['16px', '24px'])
+        assert.deepEqual(inventory.values.spacing.map(entry => entry.value), ['0.5rem', '16px', '1rem', '24px'])
         assert.deepEqual(inventory.values.shadow.map(entry => entry.value), ['0 1px 2px rgba(0, 0, 0, 0.1)'])
         assert.deepEqual(inventory.values.transitionDuration.map(entry => entry.value), ['200ms'])
     })

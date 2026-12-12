@@ -1,0 +1,17 @@
+:root {
+  --background: #00acc1;
+  --foreground: #FFFFFF;
+  --app-header-height: 56px;
+  --primary: 0 0% 3.9%;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: var(--background);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 16px 24px;
+  }
+}

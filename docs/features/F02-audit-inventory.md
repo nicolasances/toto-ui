@@ -1,6 +1,6 @@
 # F02 – Audit: repo inventory
 
-> **Progress:** 1 of 4 issues implemented (#4). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place. Still to do: Tailwind resolution, clustering and problem flags, component candidates.
+> **Progress:** 2 of 4 issues implemented (#4, #5). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place, and Tailwind classes are resolved to values through the app's own Tailwind 3 and config, with the values of dependencies in a separate section (`inventory.json` `schemaVersion` 2). Still to do: clustering and problem flags, component candidates.
 
 ## 1. Purpose & Scope
 A CLI, `toto-design-audit`, that scans a React / Next.js repo and produces a factual inventory of its visual values and component candidates. It's step 1 of the hybrid extraction described in [extraction and audit](../04-extraction-audit.md): the script produces the facts, and an agent and the user interpret them later (F03).

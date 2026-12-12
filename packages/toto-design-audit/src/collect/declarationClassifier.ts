@@ -14,6 +14,31 @@ const RADIUS_PROPERTIES = /^border(-(top|bottom|start|end)-(left|right|start|end
 const BORDER_PROPERTIES = /^border(-(top|right|bottom|left|block|inline)(-(start|end))?)?$/
 const TIME_VALUE = /^(\d*\.)?\d+m?s$/
 
+/** How the audit reads one group of CSS properties. */
+interface PropertyRule {
+    matches: (property: string) => boolean;                 // Tells whether the rule applies to a property (lowercase, kebab-case).
+    read: (rawValue: string) => ClassifiedValue[];          // Reads the values out of a declaration value.
+}
+
+const single = (kind: ValueKind) => (rawValue: string): ClassifiedValue[] => [{ kind, value: normalizeValue(rawValue, kind === 'fontFamily') }]
+
+const PROPERTY_RULES: PropertyRule[] = [
+    { matches: name => COLOR_PROPERTIES.test(name), read: single('color') },
+    { matches: name => name === 'background', read: rawValue => isColorLiteral(rawValue) ? single('color')(rawValue) : [] },
+    { matches: name => SPACING_PROPERTIES.test(name), read: rawValue => eachPart(rawValue, 'spacing') },
+    { matches: name => SIZE_PROPERTIES.test(name), read: single('size') },
+    { matches: name => RADIUS_PROPERTIES.test(name), read: rawValue => eachPart(rawValue.split('/').join(' '), 'radius') },
+    { matches: name => BORDER_PROPERTIES.test(name), read: single('border') },
+    { matches: name => name === 'box-shadow' || name === 'text-shadow', read: eachShadow },
+    { matches: name => name === 'transition' || name === 'transition-duration', read: eachDuration },
+    { matches: name => name === 'font-size', read: single('fontSize') },
+    { matches: name => name === 'font-weight', read: single('fontWeight') },
+    { matches: name => name === 'font-family', read: single('fontFamily') },
+    { matches: name => name === 'line-height', read: single('lineHeight') },
+    { matches: name => name === 'opacity', read: single('opacity') },
+    { matches: name => name === 'z-index', read: single('zIndex') },
+]
+
 /**
  * Decides which kinds of value a CSS declaration holds, and what the values are.
  * This is the only place that maps a CSS property to a value kind. It is shared by the CSS and the inline style collectors.
@@ -31,26 +56,23 @@ const TIME_VALUE = /^(\d*\.)?\d+m?s$/
  */
 export function classifyDeclaration(property: string, rawValue: string): ClassifiedValue[] {
 
-    const name = property.trim().toLowerCase()
+    const rule = PROPERTY_RULES.find(candidate => candidate.matches(property.trim().toLowerCase()))
 
-    if (isGlobalKeyword(rawValue)) return []
+    if (!rule || isGlobalKeyword(rawValue)) return []
 
-    if (COLOR_PROPERTIES.test(name)) return [{ kind: 'color', value: normalizeValue(rawValue, false) }]
-    if (name === 'background') return isColorLiteral(rawValue) ? [{ kind: 'color', value: normalizeValue(rawValue, false) }] : []
-    if (SPACING_PROPERTIES.test(name)) return eachPart(rawValue, 'spacing')
-    if (SIZE_PROPERTIES.test(name)) return [{ kind: 'size', value: normalizeValue(rawValue, false) }]
-    if (RADIUS_PROPERTIES.test(name)) return eachPart(rawValue.split('/').join(' '), 'radius')
-    if (BORDER_PROPERTIES.test(name)) return [{ kind: 'border', value: normalizeValue(rawValue, false) }]
-    if (name === 'box-shadow' || name === 'text-shadow') return eachShadow(rawValue)
-    if (name === 'transition' || name === 'transition-duration') return eachDuration(rawValue)
-    if (name === 'font-size') return [{ kind: 'fontSize', value: normalizeValue(rawValue, false) }]
-    if (name === 'font-weight') return [{ kind: 'fontWeight', value: normalizeValue(rawValue, false) }]
-    if (name === 'font-family') return [{ kind: 'fontFamily', value: normalizeValue(rawValue, true) }]
-    if (name === 'line-height') return [{ kind: 'lineHeight', value: normalizeValue(rawValue, false) }]
-    if (name === 'opacity') return [{ kind: 'opacity', value: normalizeValue(rawValue, false) }]
-    if (name === 'z-index') return [{ kind: 'zIndex', value: normalizeValue(rawValue, false) }]
+    return rule.read(rawValue)
+}
 
-    return []
+/**
+ * Tells whether the audit collects values of a CSS property, whatever the value.
+ *
+ * @param {string} property - The CSS property in kebab-case.
+ *
+ * @returns {boolean} True when the property holds one of the collected value kinds.
+ */
+export function isTrackedProperty(property: string): boolean {
+
+    return PROPERTY_RULES.some(rule => rule.matches(property.trim().toLowerCase()))
 }
 
 /**

@@ -51,15 +51,19 @@ describe('RepoAudit on the basic-app fixture', () => {
         assert.deepEqual(inventory.values.spacing.map(entry => entry.value), ['16px', '24px'])
         assert.deepEqual(inventory.values.shadow.map(entry => entry.value), ['0 1px 2px rgba(0, 0, 0, 0.1)'])
         assert.deepEqual(inventory.values.transitionDuration.map(entry => entry.value), ['200ms'])
-        assert.deepEqual(inventory.classNames.map(entry => entry.name), ['flex', 'px-4'])
     })
 
-    it('lists a css file that fails to parse as unresolved instead of dropping it', async () => {
+    it('collects inline styles and raw class names from the tsx files', async () => {
         const inventory = await new RepoAudit().run(FIXTURE)
 
-        assert.equal(inventory.unresolved.length, 1)
-        assert.equal(inventory.unresolved[0].file, 'components/broken.css')
-        assert.equal(inventory.unresolved[0].line, 4)
+        assert.deepEqual(inventory.values.fontSize.map(entry => [entry.value, entry.sources, entry.locations[0].file, entry.locations[0].line]), [['13px', ['inline-style'], 'components/Button.tsx', 7]])
+        assert.deepEqual(inventory.classNames.map(entry => [entry.name, entry.count]), [['flex', 2], ['gap-2', 1], ['px-4', 1], ['text-white', 1]])
+    })
+
+    it('lists files that fail to parse and runtime values as unresolved instead of dropping them', async () => {
+        const inventory = await new RepoAudit().run(FIXTURE)
+
+        assert.deepEqual(inventory.unresolved.map(item => [item.file, item.line]), [['components/Button.tsx', 6], ['components/Button.tsx', 7], ['components/broken.css', 4], ['components/broken.tsx', 2]])
     })
 
     it('gives identical output when run twice', async () => {

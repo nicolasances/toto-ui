@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { CssCollector } from '../collect/CssCollector.js'
+import { TsxCollector } from '../collect/TsxCollector.js'
 import { InventoryBuilder } from '../inventory/InventoryBuilder.js'
 import { Collection } from '../model/Collection.js'
 import { SourceParseError } from '../model/errors.js'
@@ -12,6 +13,7 @@ export class RepoAudit {
 
     private readonly scanner = new RepoScanner()
     private readonly cssCollector = new CssCollector()
+    private readonly tsxCollector = new TsxCollector()
     private readonly inventoryBuilder = new InventoryBuilder()
 
     /**
@@ -32,6 +34,7 @@ export class RepoAudit {
         const collection = new Collection()
 
         for (const file of files.css) await this.collectFile(root, file, collection, (path, text) => this.cssCollector.collect(path, text))
+        for (const file of files.components) await this.collectFile(root, file, collection, (path, text) => this.tsxCollector.collect(path, text))
 
         return this.inventoryBuilder.build(collection)
     }

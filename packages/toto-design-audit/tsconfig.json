@@ -8,5 +8,6 @@
     "noEmit": true,
     "types": ["node", "mocha"]
   },
-  "include": ["src", "test", "tsup.config.ts"]
+  "include": ["src", "test", "tsup.config.ts"],
+  "exclude": ["test/fixtures"]
 }

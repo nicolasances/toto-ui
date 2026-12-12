@@ -109,12 +109,28 @@ export interface ScaleStep {
     count: number;          // Number of places it is used.
 }
 
+/** The kinds of problem the audit flags. The order is the order in the report. */
+export const PROBLEM_KINDS = ['invalid-color-variable', 'unused-variable', 'unused-theme-block'] as const
+
+/** One of the kinds of problem. */
+export type ProblemKind = typeof PROBLEM_KINDS[number]
+
+/** Something broken or dead in the declarations of the repo. Reported, never fixed. */
+export interface Problem {
+    kind: ProblemKind;          // What is wrong: a variable holding a non-color where a color is expected, a variable nothing uses, a theme block nothing activates.
+    subject: string;            // What it is about: the variable name, or the selector of the theme block.
+    file: string;               // Path of the file holding the declaration, relative to the scanned repo.
+    line: number;               // 1-based line number of the declaration.
+    explanation: string;        // A short explanation, with where the variable is used when that matters.
+}
+
 /** The inventory written to `inventory.json`. */
 export interface Inventory {
     schemaVersion: number;                          // See `SCHEMA_VERSION`.
     values: Record<ValueKind, ValueEntry[]>;        // Values per kind, sorted by count (descending) then value. Every kind is present.
     colorClusters: ColorClustering;                 // Suggested groups of near-duplicate colors. Added information: `values` is not changed by it.
     scales: Record<ScaleKind, ScaleStep[]>;         // Values of the scale kinds sorted by magnitude, with counts. Every scale kind is present.
+    problems: Problem[];                            // Broken or dead declarations, sorted by kind, file, line and subject. Only flagged: nothing is removed from `values` or `cssVariables`.
     cssVariables: CssVariableEntry[];               // CSS custom property declarations, sorted by file, line and name.
     classNames: ClassNameEntry[];                   // Raw class names of the app sorted by count (descending) then name.
     tailwind: TailwindStatus;                       // Whether the Tailwind classes were resolved to the values in `values`.

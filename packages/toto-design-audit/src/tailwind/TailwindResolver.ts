@@ -1,4 +1,4 @@
-import { Collection, ClassUsage, Observation } from '../model/Collection.js'
+import { Collection, Observation } from '../model/Collection.js'
 import { TailwindUnavailableError } from '../model/errors.js'
 import { SourceKind, TailwindStatus } from '../model/inventory.js'
 import { CssVariableResolver } from './CssVariableResolver.js'
@@ -11,7 +11,7 @@ export class TailwindResolver {
 
     /**
      * Resolves the class names the collectors found, and the classes of the dependencies the Tailwind config scans.
-     * Adds the values to the collection as observations: the dependency ones are tagged with their package.
+     * Adds the values to the collection as observations (the dependency ones are tagged with their package), and the custom properties the classes use as variable references.
      *
      * Rules:
      * - When Tailwind cannot be used, nothing is added and the reason is returned: the rest of the audit goes on.
@@ -27,8 +27,8 @@ export class TailwindResolver {
         try {
             const engine = TailwindEngine.open(root)
             const reader = new GeneratedCssReader(new CssVariableResolver(collection.cssVariables))
-            const ownValues = await this.resolveOwnClasses(engine, reader, collection.classUsages)
-            const dependencyValues = await this.resolveDependencies(root, engine, reader)
+            const ownValues = await this.resolveOwnClasses(engine, reader, collection)
+            const dependencyValues = await this.resolveDependencies(root, engine, reader, collection)
 
             collection.observations.push(...ownValues, ...dependencyValues)
 
@@ -46,16 +46,20 @@ export class TailwindResolver {
      *
      * @param {TailwindEngine} engine - The app's Tailwind.
      * @param {GeneratedCssReader} reader - Reads the generated CSS.
-     * @param {ClassUsage[]} usages - Every place a class name was found.
+     * @param {Collection} collection - What the collectors found. The variable references of the classes are added to it.
      *
      * @returns {Promise<Observation[]>} One observation per value of each usage.
      */
-    private async resolveOwnClasses(engine: TailwindEngine, reader: GeneratedCssReader, usages: ClassUsage[]): Promise<Observation[]> {
+    private async resolveOwnClasses(engine: TailwindEngine, reader: GeneratedCssReader, collection: Collection): Promise<Observation[]> {
+
+        const usages = collection.classUsages
 
         if (usages.length === 0) return []
 
         const names = [...new Set(usages.map(usage => usage.name))]
         const resolved = this.byName(reader.read(await engine.generate(names.join(' '))))
+
+        for (const usage of usages) this.addVariableReferences(collection, resolved.get(usage.name), usage.file, usage.line)
 
         return usages.flatMap(usage => (resolved.get(usage.name)?.values ?? []).map(({ kind, value }) => this.observation(resolved.get(usage.name) as ResolvedClass, kind, value, usage.file, usage.line)))
     }
@@ -66,14 +70,15 @@ export class TailwindResolver {
      * @param {string} root - Path of the audited app.
      * @param {TailwindEngine} engine - The app's Tailwind.
      * @param {GeneratedCssReader} reader - Reads the generated CSS.
+     * @param {Collection} collection - What the collectors found. The variable references of the classes are added to it.
      *
      * @returns {Promise<Observation[]>} The observations, each tagged with its package.
      */
-    private async resolveDependencies(root: string, engine: TailwindEngine, reader: GeneratedCssReader): Promise<Observation[]> {
+    private async resolveDependencies(root: string, engine: TailwindEngine, reader: GeneratedCssReader, collection: Collection): Promise<Observation[]> {
 
         const observations: Observation[] = []
 
-        for (const dependency of await new DependencySources(root).read(engine.dependencyContentGlobs())) observations.push(...await this.resolveDependency(engine, reader, dependency))
+        for (const dependency of await new DependencySources(root).read(engine.dependencyContentGlobs())) observations.push(...await this.resolveDependency(engine, reader, dependency, collection))
 
         return observations
     }
@@ -84,14 +89,30 @@ export class TailwindResolver {
      * @param {TailwindEngine} engine - The app's Tailwind.
      * @param {GeneratedCssReader} reader - Reads the generated CSS.
      * @param {DependencyPackage} dependency - The dependency.
+     * @param {Collection} collection - What the collectors found. The variable references of the classes are added to it.
      *
      * @returns {Promise<Observation[]>} The observations, tagged with the package.
      */
-    private async resolveDependency(engine: TailwindEngine, reader: GeneratedCssReader, dependency: DependencyPackage): Promise<Observation[]> {
+    private async resolveDependency(engine: TailwindEngine, reader: GeneratedCssReader, dependency: DependencyPackage, collection: Collection): Promise<Observation[]> {
 
         const resolved = reader.read(await engine.generate(dependency.classText))
 
+        for (const entry of resolved) for (const { file, line } of dependency.locate(entry.name)) this.addVariableReferences(collection, entry, file, line)
+
         return resolved.flatMap(entry => dependency.locate(entry.name).flatMap(({ file, line }) => entry.values.map(({ kind, value }) => ({ ...this.observation(entry, kind, value, file, line), package: dependency.name }))))
+    }
+
+    /**
+     * Records the custom properties a class uses, at the place the class is written.
+     *
+     * @param {Collection} collection - Where to add the references.
+     * @param {ResolvedClass | undefined} resolved - The class. Nothing is added when it is not a Tailwind class.
+     * @param {string} file - Where the class is written.
+     * @param {number} line - The line where it is written.
+     */
+    private addVariableReferences(collection: Collection, resolved: ResolvedClass | undefined, file: string, line: number): void {
+
+        for (const variable of resolved?.variables ?? []) collection.variableReferences.push({ ...variable, file, line })
     }
 
     /**

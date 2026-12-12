@@ -136,3 +136,25 @@ describe('TsxCollector parsing', () => {
         assert.throws(() => collector.collect('a.tsx', 'const A = (\n  <div>\n'), (error: unknown) => error instanceof SourceParseError && error.line >= 1)
     })
 })
+
+describe('TsxCollector literal text', () => {
+
+    it('records the words of every string literal, whatever the place', () => {
+        const tsx = 'export const A = () => <html className="dark flex">{cond ? "x" : \'light\'}</html>\n'
+
+        const { stringWords } = collector.collect('a.tsx', tsx)
+
+        assert.ok(['dark', 'flex', 'light', 'x'].every(word => stringWords.has(word)))
+    })
+
+    it('records var() references in literals, with the CSS property when it is the value of an object property', () => {
+        const tsx = 'export const A = () => (\n  <div style={{ backgroundColor: "var(--bg)" }} className="text-[var(--fg)]" />\n)\n'
+
+        const { variableReferences } = collector.collect('a.tsx', tsx)
+
+        assert.deepEqual(variableReferences, [
+            { name: '--bg', property: 'background-color', direct: true, file: 'a.tsx', line: 2 },
+            { name: '--fg', direct: false, file: 'a.tsx', line: 2 },
+        ])
+    })
+})

@@ -76,6 +76,20 @@ export function isTrackedProperty(property: string): boolean {
 }
 
 /**
+ * Tells whether a CSS property takes a color as its whole value.
+ *
+ * @param {string} property - The CSS property in kebab-case.
+ *
+ * @returns {boolean} True for `color`, `background-color`, the border colors, `fill`, `stroke`... and `background`.
+ */
+export function isColorProperty(property: string): boolean {
+
+    const name = property.trim().toLowerCase()
+
+    return COLOR_PROPERTIES.test(name) || name === 'background'
+}
+
+/**
  * Decides what a CSS custom property declaration holds. Only a color literal is recognised:
  * the kind of any other value (`56px` could be a size or a spacing) depends on how the variable is used, so it is not guessed.
  *

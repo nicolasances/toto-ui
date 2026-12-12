@@ -2,16 +2,19 @@ import postcss, { AtRule, Declaration, Rule } from 'postcss'
 import { Collection } from '../model/Collection.js'
 import { SourceParseError } from '../model/errors.js'
 import { SourceKind } from '../model/inventory.js'
-import { collapseWhitespace } from './cssValueSyntax.js'
+import { collapseWhitespace, readVariableUses } from './cssValueSyntax.js'
 import { ClassifiedValue, classifyCustomPropertyValue, classifyDeclaration } from './declarationClassifier.js'
 
+const THEME_CLASS = /^(?::root|html|body)?\.([\w-]+)$/
+const THEME_CLASS_NAME = /^(dark|light|[\w-]*theme[\w-]*|[\w-]+-mode|mode-[\w-]+)$/i
+const THEME_ATTRIBUTE = /^(?::root|html|body)?\[data-(?:theme|mode|color-scheme)\s*=\s*["']?([\w-]+)["']?\]$/
 const BREAKPOINT_FEATURE = /\(\s*((?:min-|max-)?(?:width|height))\s*(:|[<>]=?)\s*([^)]+?)\s*\)/g
 
 /** Reads the visual values of a CSS file. */
 export class CssCollector {
 
     /**
-     * Collects values, custom property declarations, breakpoints and `@apply` classes from a CSS file.
+     * Collects values, custom property declarations, `var()` references, theme blocks, breakpoints and `@apply` classes from a CSS file.
      *
      * @param {string} file - Path of the file relative to the scanned repo, used in the locations.
      * @param {string} text - The content of the file.
@@ -27,6 +30,7 @@ export class CssCollector {
 
         root.walkDecls(declaration => this.collectDeclaration(file, declaration, collection))
         root.walkAtRules(atRule => this.collectAtRule(file, atRule, collection))
+        root.walkRules(rule => this.collectThemeBlocks(file, rule, collection))
 
         return collection
     }
@@ -62,6 +66,8 @@ export class CssCollector {
 
         const line = declaration.source?.start?.line ?? 1
 
+        for (const { name, direct } of readVariableUses(declaration.value)) collection.variableReferences.push({ name, property: declaration.prop.toLowerCase(), direct, file, line })
+
         if (declaration.prop.startsWith('--')) {
             const value = collapseWhitespace(declaration.value)
 
@@ -72,6 +78,29 @@ export class CssCollector {
         }
 
         this.addObservations(collection, classifyDeclaration(declaration.prop, declaration.value), 'css', file, line)
+    }
+
+    /**
+     * Collects the theme blocks of a rule: rules under a theme selector (`.dark`, `[data-theme="dark"]`) that declare custom properties.
+     * The default scopes (`:root`, `html`, `body`) are not theme blocks: they always apply.
+     *
+     * @param {string} file - Path of the file.
+     * @param {Rule} rule - The rule.
+     * @param {Collection} collection - Where to add what is found.
+     */
+    private collectThemeBlocks(file: string, rule: Rule, collection: Collection): void {
+
+        const declaresVariables = rule.nodes?.some(node => node.type === 'decl' && (node as Declaration).prop.startsWith('--'))
+
+        if (!declaresVariables) return
+
+        for (const part of rule.selectors.map(selector => collapseWhitespace(selector))) {
+
+            const className = THEME_CLASS.exec(part)?.[1]
+            const token = className && THEME_CLASS_NAME.test(className) ? className : THEME_ATTRIBUTE.exec(part)?.[1]
+
+            if (token) collection.themeBlocks.push({ selector: part, token, file, line: rule.source?.start?.line ?? 1 })
+        }
     }
 
     /**

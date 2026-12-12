@@ -1,4 +1,5 @@
 import { ColorClusterer } from '../cluster/ColorClusterer.js'
+import { ProblemDetector } from '../problems/ProblemDetector.js'
 import { ScaleBuilder } from '../cluster/ScaleBuilder.js'
 import { AuditOptions, DEFAULT_COLOR_THRESHOLD } from '../model/AuditOptions.js'
 import { Collection, Observation } from '../model/Collection.js'
@@ -9,6 +10,7 @@ export class InventoryBuilder {
 
     private readonly colorClusterer = new ColorClusterer()
     private readonly scaleBuilder = new ScaleBuilder()
+    private readonly problemDetector = new ProblemDetector()
 
     /**
      * Aggregates a collection into an inventory.
@@ -33,6 +35,7 @@ export class InventoryBuilder {
             values,
             colorClusters: { threshold: options.colorThreshold, clusters: this.colorClusterer.cluster(values.color, options.colorThreshold) },
             scales: this.buildScales(values),
+            problems: this.problemDetector.detect(collection),
             cssVariables: [...collection.cssVariables].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.name, b.name)),
             classNames: this.buildClassNames(collection),
             tailwind: collection.tailwind,

@@ -65,3 +65,36 @@ describe('CssCollector', () => {
         assert.throws(() => collector.collect('a.css', '.a {\n  color: red;\n}\n}}'), (error: unknown) => error instanceof SourceParseError && error.line === 4)
     })
 })
+
+describe('CssCollector variable references and theme blocks', () => {
+
+    it('records every var() reference with the property it is in and whether it is the whole value', () => {
+        const css = '.a {\n  color: var(--fg);\n  box-shadow: 0 0 1px var(--shadow, red);\n}\n:root {\n  --alias: var(--fg);\n}\n'
+
+        const { variableReferences } = collector.collect('a.css', css)
+
+        assert.deepEqual(variableReferences, [
+            { name: '--fg', property: 'color', direct: true, file: 'a.css', line: 2 },
+            { name: '--shadow', property: 'box-shadow', direct: false, file: 'a.css', line: 3 },
+            { name: '--fg', property: '--alias', direct: true, file: 'a.css', line: 6 },
+        ])
+    })
+
+    it('records a theme block for a rule under .dark or a theme attribute that declares custom properties', () => {
+        const css = ':root { --a: 1px; }\n.dark {\n  --a: 2px;\n}\n[data-theme="ocean"], html.light { --b: red; }\n'
+
+        const { themeBlocks } = collector.collect('a.css', css)
+
+        assert.deepEqual(themeBlocks, [
+            { selector: '.dark', token: 'dark', file: 'a.css', line: 2 },
+            { selector: '[data-theme="ocean"]', token: 'ocean', file: 'a.css', line: 5 },
+            { selector: 'html.light', token: 'light', file: 'a.css', line: 5 },
+        ])
+    })
+
+    it('does not treat :root, component classes or rules without custom properties as theme blocks', () => {
+        const css = ':root { --a: 1px; }\nhtml { --b: 1px; }\n.card { --c: 1px; }\n.dark { color: white; }\n.dark .card { --d: 1px; }\n'
+
+        assert.deepEqual(collector.collect('a.css', css).themeBlocks, [])
+    })
+})

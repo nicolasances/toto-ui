@@ -1,5 +1,6 @@
 import ts from 'typescript'
 import { Collection } from '../model/Collection.js'
+import { toKebabCase } from './cssValueSyntax.js'
 import { classifyDeclaration, isTrackedProperty } from './declarationClassifier.js'
 import { SourceLocator } from './SourceLocator.js'
 
@@ -86,7 +87,7 @@ export class InlineStyleReader {
 
         if (!ts.isIdentifier(name) && !ts.isStringLiteral(name)) return undefined
 
-        return name.text.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+        return toKebabCase(name.text)
     }
 
     /**

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import postcss, { AcceptedPlugin } from 'postcss'
 import { TailwindUnavailableError } from '../model/errors.js'
 
@@ -19,14 +19,15 @@ export class TailwindEngine {
     /**
      * Opens the Tailwind installed in the app.
      *
-     * @param {string} root - Path of the audited app.
+     * @param {string} appPath - Path of the audited app, absolute or relative to the working directory.
      *
      * @returns {TailwindEngine} The engine.
      *
      * @throws {TailwindUnavailableError} When Tailwind is not installed, is not version 3, or its config cannot be loaded.
      */
-    static open(root: string): TailwindEngine {
+    static open(appPath: string): TailwindEngine {
 
+        const root = resolve(appPath)
         const require = createRequire(join(root, 'package.json'))
         const packageFolder = TailwindEngine.findInstalledPackage(require)
 

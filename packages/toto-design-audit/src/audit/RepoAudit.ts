@@ -4,6 +4,7 @@ import { CssCollector } from '../collect/CssCollector.js'
 import { TsxCollector } from '../collect/TsxCollector.js'
 import { InventoryBuilder } from '../inventory/InventoryBuilder.js'
 import { Collection } from '../model/Collection.js'
+import { AuditOptions, DEFAULT_COLOR_THRESHOLD } from '../model/AuditOptions.js'
 import { SourceParseError } from '../model/errors.js'
 import { Inventory } from '../model/inventory.js'
 import { RepoScanner } from '../scan/RepoScanner.js'
@@ -26,12 +27,13 @@ export class RepoAudit {
      * - When Tailwind cannot be used (missing, not version 3, broken config), the reason is in the inventory and the rest of the audit is unaffected.
      *
      * @param {string} root - Path of the repo to audit.
+     * @param {AuditOptions} options - What the user tuned. The color threshold defaults to 3.
      *
      * @returns {Promise<Inventory>} The inventory.
      *
      * @throws {ScanPathError} When the path is not a directory.
      */
-    async run(root: string): Promise<Inventory> {
+    async run(root: string, options: AuditOptions = { colorThreshold: DEFAULT_COLOR_THRESHOLD }): Promise<Inventory> {
 
         const files = await this.scanner.scan(root)
         const collection = new Collection()
@@ -41,7 +43,7 @@ export class RepoAudit {
 
         collection.tailwind = await this.tailwindResolver.resolve(root, collection)
 
-        return this.inventoryBuilder.build(collection)
+        return this.inventoryBuilder.build(collection, options)
     }
 
     /**

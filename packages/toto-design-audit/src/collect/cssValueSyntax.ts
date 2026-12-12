@@ -86,3 +86,39 @@ export function isColorLiteral(value: string): boolean {
 
     return /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value.trim()) || /^(rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color)\(.*\)$/i.test(value.trim()) || /^(transparent|currentcolor)$/i.test(value.trim())
 }
+
+/** A `var()` reference found in a value. */
+export interface VariableUse {
+    name: string;           // The custom property name including the dashes.
+    direct: boolean;        // True when the whole value is that `var()` (with or without a fallback), so the property takes the variable's value as is.
+}
+
+const WHOLE_VARIABLE = /^var\(\s*(--[\w-]+)\s*(?:,.*)?\)$/s
+const ANY_VARIABLE = /var\(\s*(--[\w-]+)/g
+
+/**
+ * Finds the custom properties a CSS value refers to through `var()`, fallbacks included.
+ *
+ * @param {string} value - The CSS value.
+ *
+ * @returns {VariableUse[]} One entry per distinct name, in order of appearance.
+ */
+export function readVariableUses(value: string): VariableUse[] {
+
+    const whole = WHOLE_VARIABLE.exec(value.trim())
+    const names = [...new Set([...value.matchAll(ANY_VARIABLE)].map(match => match[1]))]
+
+    return names.map(name => ({ name, direct: whole?.[1] === name }))
+}
+
+/**
+ * Converts a camelCase name to kebab-case: `backgroundColor` is `background-color`.
+ *
+ * @param {string} name - The camelCase name.
+ *
+ * @returns {string} The kebab-case name.
+ */
+export function toKebabCase(name: string): string {
+
+    return name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
+}

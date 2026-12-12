@@ -3,13 +3,14 @@ import { Collection } from '../model/Collection.js'
 import { SourceParseError } from '../model/errors.js'
 import { ClassNameReader } from './ClassNameReader.js'
 import { InlineStyleReader } from './InlineStyleReader.js'
+import { LiteralTextReader } from './LiteralTextReader.js'
 import { SourceLocator } from './SourceLocator.js'
 
 /** Reads the visual values and raw class names of a TSX or JSX file. */
 export class TsxCollector {
 
     /**
-     * Collects inline style values and raw class names from a TSX or JSX file.
+     * Collects inline style values, raw class names, the words of string literals and the `var()` references in them from a TSX or JSX file.
      *
      * @param {string} file - Path of the file relative to the scanned repo, used in the locations. Its extension tells TSX from JSX.
      * @param {string} text - The content of the file.
@@ -25,11 +26,14 @@ export class TsxCollector {
         const locator = new SourceLocator(file, sourceFile)
         const inlineStyles = new InlineStyleReader(locator, collection)
         const classNames = new ClassNameReader(locator, collection)
+        const literals = new LiteralTextReader(locator, collection)
 
         const visit = (node: ts.Node): void => {
 
             if (ts.isJsxAttribute(node) && ts.isIdentifier(node.name) && node.name.text === 'style') inlineStyles.read(node)
             if (ts.isJsxAttribute(node) && ts.isIdentifier(node.name) && node.name.text === 'className') classNames.readAttribute(node)
+
+            if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) literals.read(node)
 
             if (ts.isCallExpression(node)) {
                 const origin = classNames.classFunctionOf(node)

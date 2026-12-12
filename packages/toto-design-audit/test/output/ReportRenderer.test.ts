@@ -82,4 +82,58 @@ describe('ReportRenderer', () => {
 
         assert.match(report, /## From dependencies\n\nNone\./)
     })
+
+    describe('clusters, scales and problems', () => {
+
+        it('renders color clusters with members, counts, distance and the threshold', () => {
+            const collection = new Collection()
+            collection.observations.push({ kind: 'color', value: '#5ddef4', source: 'css', file: 'a.css', line: 1 })
+            collection.observations.push({ kind: 'color', value: '#67e8f9', source: 'css', file: 'a.css', line: 2 })
+            collection.observations.push({ kind: 'color', value: '#67e8f9', source: 'css', file: 'a.css', line: 3 })
+
+            const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+
+            assert.match(report, /## Color clusters \(1\)/)
+            assert.match(report, /to the representative below 3\./)
+            assert.match(report, /### `#67e8f9` — 3 uses/)
+            assert.match(report, /\| `#67e8f9` \| 2 \| 0 \| representative \|/)
+            assert.match(report, /\| `#5ddef4` \| 1 \| 2\.78 \|  \|/)
+        })
+
+        it('says when there are no color clusters', () => {
+            const report = new ReportRenderer().render(new InventoryBuilder().build(new Collection()))
+
+            assert.match(report, /## Color clusters \(0\)[^#]*None found\./)
+        })
+
+        it('renders the scales sorted by magnitude with counts', () => {
+            const collection = new Collection()
+
+            for (const [value, line] of [['12px', 1], ['10px', 2], ['11px', 3], ['10px', 4]] as const) collection.observations.push({ kind: 'fontSize', value, source: 'css', file: 'a.css', line })
+
+            const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+            const scale = report.slice(report.indexOf('## Font size scale'))
+
+            assert.match(scale, /## Font size scale \(3\)/)
+            assert.ok(scale.indexOf('`10px`') < scale.indexOf('`11px`') && scale.indexOf('`11px`') < scale.indexOf('`12px`'))
+            assert.match(scale, /\| `10px` \| 2 \|/)
+        })
+
+        it('lists problems with their location and explanation', () => {
+            const collection = new Collection()
+            collection.tailwind = { status: 'resolved', version: '3.4.19' }
+            collection.cssVariables.push({ name: '--spare', value: '#fff', selector: ':root', file: 'app/globals.css', line: 4 })
+
+            const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+
+            assert.match(report, /## Problems \(1\)/)
+            assert.match(report, /- \*\*unused-variable\*\* `--spare` — `app\/globals\.css:4` — --spare is declared/)
+        })
+
+        it('says when there are no problems', () => {
+            const report = new ReportRenderer().render(new InventoryBuilder().build(new Collection()))
+
+            assert.match(report, /## Problems \(0\)\n\nNone found\./)
+        })
+    })
 })

@@ -29,6 +29,23 @@ export interface CssVariableDeclaration {
     line: number;           // 1-based line number.
 }
 
+/** One place a custom property is used through `var()`. */
+export interface VariableReference {
+    name: string;           // The custom property name including the dashes.
+    property?: string;      // The CSS property whose value holds the reference, e.g. `color`. Absent when it is not known (a string in a component).
+    direct: boolean;        // True when the whole value of the property is that `var()`.
+    file: string;           // Path relative to the scanned repo.
+    line: number;           // 1-based line number.
+}
+
+/** A CSS rule that declares custom properties under a theme selector such as `.dark` or `[data-theme="dark"]`. */
+export interface ThemeBlock {
+    selector: string;       // The selector of the rule as written, e.g. `.dark`.
+    token: string;          // What has to be set in the markup for the block to apply: the class name or the attribute value, e.g. `dark`.
+    file: string;           // Path relative to the scanned repo.
+    line: number;           // 1-based line number of the rule.
+}
+
 /** Something that could not be read. */
 export interface UnresolvedItem {
     file: string;           // Path relative to the scanned repo.
@@ -44,6 +61,9 @@ export class Collection {
     readonly classUsages: ClassUsage[] = []
     readonly cssVariables: CssVariableDeclaration[] = []
     readonly unresolved: UnresolvedItem[] = []
+    readonly variableReferences: VariableReference[] = []
+    readonly themeBlocks: ThemeBlock[] = []
+    readonly stringWords: Set<string> = new Set()       // Every whitespace separated word of the string literals in the components. Tells what the code can set, e.g. the class `dark`.
     tailwind: TailwindStatus = { status: 'not-installed' }      // Set by the Tailwind resolution. Merging does not carry it over.
 
     /**
@@ -57,5 +77,8 @@ export class Collection {
         this.classUsages.push(...other.classUsages)
         this.cssVariables.push(...other.cssVariables)
         this.unresolved.push(...other.unresolved)
+        this.variableReferences.push(...other.variableReferences)
+        this.themeBlocks.push(...other.themeBlocks)
+        for (const word of other.stringWords) this.stringWords.add(word)
     }
 }

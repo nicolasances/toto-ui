@@ -1,4 +1,5 @@
 import postcss, { Declaration, Rule } from 'postcss'
+import { readVariableUses } from '../collect/cssValueSyntax.js'
 import { ClassifiedValue, classifyDeclaration } from '../collect/declarationClassifier.js'
 import { CssVariableResolver } from './CssVariableResolver.js'
 import { opaqueRgbToHex, unescapeCssIdentifier, variantOf } from './tailwindValueSyntax.js'
@@ -13,6 +14,14 @@ export interface ResolvedClass {
     name: string;                   // The class as written in the source, e.g. `md:hover:bg-cyan-800`.
     variant: string;                // Its prefixes, e.g. `md:hover`. Empty when it has none.
     values: ClassifiedValue[];      // The distinct values of the tracked kinds the class sets.
+    variables: ClassVariable[];     // The custom properties of the app the class refers to through `var()`, before they are resolved. Tailwind's own `--tw-*` are left out.
+}
+
+/** A custom property a Tailwind class refers to. */
+export interface ClassVariable {
+    name: string;                   // The custom property name including the dashes.
+    property: string;               // The CSS property the class sets with it, e.g. `color`.
+    direct: boolean;                // True when the whole value of the property is that `var()`.
 }
 
 /** Reads the CSS that Tailwind generated and tells which values each class stands for. */
@@ -47,8 +56,9 @@ export class GeneratedCssReader {
 
             if (!name) return
 
-            const resolved = classes.get(name) ?? { name, variant: variantOf(name), values: [] }
+            const resolved = classes.get(name) ?? { name, variant: variantOf(name), values: [], variables: [] }
 
+            for (const variable of this.variablesOf(rule)) if (!resolved.variables.some(known => known.name === variable.name && known.property === variable.property && known.direct === variable.direct)) resolved.variables.push(variable)
             for (const value of this.valuesOf(rule)) if (!resolved.values.some(known => known.kind === value.kind && known.value === value.value)) resolved.values.push(value)
 
             classes.set(name, resolved)
@@ -70,6 +80,20 @@ export class GeneratedCssReader {
         const last = names[names.length - 1]
 
         return last === undefined ? undefined : unescapeCssIdentifier(last)
+    }
+
+    /**
+     * Reads the custom properties of the app that the declarations of a rule refer to.
+     *
+     * @param {Rule} rule - The rule.
+     *
+     * @returns {ClassVariable[]} The references, without Tailwind's own `--tw-*` variables.
+     */
+    private variablesOf(rule: Rule): ClassVariable[] {
+
+        const declarations = (rule.nodes ?? []).filter((node): node is Declaration => node.type === 'decl' && !node.prop.startsWith('--'))
+
+        return declarations.flatMap(declaration => readVariableUses(declaration.value).filter(use => !use.name.startsWith(TAILWIND_VARIABLE)).map(use => ({ name: use.name, property: declaration.prop.toLowerCase(), direct: use.direct })))
     }
 
     /**

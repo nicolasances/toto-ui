@@ -1,4 +1,4 @@
-import { Inventory, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
+import { ColorCluster, Inventory, SCALE_KINDS, ScaleKind, ScaleStep, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
 
 const KIND_TITLES: Record<ValueKind, string> = {
     color: 'Color',
@@ -21,7 +21,7 @@ const KIND_TITLES: Record<ValueKind, string> = {
 export class ReportRenderer {
 
     /**
-     * Renders the report: the Tailwind status, a table per value kind, then CSS variables, class names, the values from dependencies and the unresolved list.
+     * Renders the report: the Tailwind status, the problems, the color clusters, a table per value kind, a sorted scale per size kind, then CSS variables, class names, the values from dependencies and the unresolved list.
      *
      * @param {Inventory} inventory - The inventory.
      *
@@ -31,9 +31,12 @@ export class ReportRenderer {
 
         const sections = [
             '# Design audit report',
-            'Generated from `inventory.json`. Counts are the number of places a value is used. Values are normalized: the same value written with different case or spacing is counted once.',
+            'Generated from `inventory.json`. Counts are the number of places a value is used. Values are normalized: the same value written with different case or spacing is counted once. Clusters and scales are suggestions to read: no value is merged or removed.',
             this.renderTailwind(inventory),
+            this.renderProblems(inventory),
+            this.renderColorClusters(inventory),
             ...VALUE_KINDS.map(kind => this.renderKind(kind, inventory.values[kind])),
+            ...SCALE_KINDS.map(kind => this.renderScale(kind, inventory.scales[kind])),
             this.renderCssVariables(inventory),
             this.renderClassNames(inventory),
             this.renderDependencies(inventory),
@@ -41,6 +44,73 @@ export class ReportRenderer {
         ]
 
         return sections.join('\n\n') + '\n'
+    }
+
+    /**
+     * Renders the problems found in the declarations.
+     *
+     * @param {Inventory} inventory - The inventory.
+     *
+     * @returns {string} The section.
+     */
+    private renderProblems(inventory: Inventory): string {
+
+        const title = `## Problems (${inventory.problems.length})`
+
+        if (inventory.problems.length === 0) return `${title}\n\nNone found.`
+
+        const items = inventory.problems.map(problem => `- **${problem.kind}** ${code(problem.subject)} — ${code(`${problem.file}:${problem.line}`)} — ${problem.explanation}`)
+
+        return [title, '', ...items].join('\n')
+    }
+
+    /**
+     * Renders the clusters of near-duplicate colors, one table per cluster.
+     *
+     * @param {Inventory} inventory - The inventory.
+     *
+     * @returns {string} The section.
+     */
+    private renderColorClusters(inventory: Inventory): string {
+
+        const { threshold, clusters } = inventory.colorClusters
+        const title = `## Color clusters (${clusters.length})`
+        const intro = `Colors with the same alpha and a CIEDE2000 distance (ΔE) to the representative below ${threshold}. The representative is the most used member. Suggestions only.`
+
+        if (clusters.length === 0) return `${title}\n\n${intro}\n\nNone found.`
+
+        return [title, intro, ...clusters.map(cluster => this.renderColorCluster(cluster))].join('\n\n')
+    }
+
+    /**
+     * Renders one color cluster.
+     *
+     * @param {ColorCluster} cluster - The cluster.
+     *
+     * @returns {string} The sub-section.
+     */
+    private renderColorCluster(cluster: ColorCluster): string {
+
+        const rows = cluster.members.map(member => `| ${code(member.value)} | ${member.count} | ${member.deltaE} | ${member.value === cluster.representative ? 'representative' : ''} |`)
+
+        return [`### ${code(cluster.representative)} — ${cluster.count} uses`, '', '| Color | Count | ΔE | |', '| --- | ---: | ---: | --- |', ...rows].join('\n')
+    }
+
+    /**
+     * Renders the scale of one kind, sorted by magnitude.
+     *
+     * @param {ScaleKind} kind - The kind.
+     * @param {ScaleStep[]} steps - The steps of the scale.
+     *
+     * @returns {string} The section.
+     */
+    private renderScale(kind: ScaleKind, steps: ScaleStep[]): string {
+
+        const title = `## ${KIND_TITLES[kind]} scale (${steps.length})`
+
+        if (steps.length === 0) return `${title}\n\nNone found.`
+
+        return [title, '', '| Value | Count |', '| --- | ---: |', ...steps.map(step => `| ${code(step.value)} | ${step.count} |`)].join('\n')
     }
 
     /**

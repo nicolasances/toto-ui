@@ -94,4 +94,53 @@ describe('InventoryBuilder', () => {
 
         assert.deepEqual(locations, [{ file: 'a.tsx', line: 1, source: 'tailwind', className: 'md:p-4', variant: 'md' }, { file: 'b.css', line: 1, source: 'css' }])
     })
+
+    describe('clusters and scales', () => {
+
+        /** Collection with two near-identical cyans and the 10-13px font sizes of the issue. */
+        function collectionWithNearDuplicates(): Collection {
+
+            const collection = new Collection()
+
+            collection.observations.push({ kind: 'color', value: '#5ddef4', source: 'css', file: 'a.css', line: 1 })
+            collection.observations.push({ kind: 'color', value: '#67e8f9', source: 'css', file: 'a.css', line: 2 })
+            collection.observations.push({ kind: 'color', value: '#67e8f9', source: 'css', file: 'a.css', line: 3 })
+
+            for (const [size, line] of [['13px', 1], ['10px', 2], ['12px', 3], ['11px', 4], ['12px', 5]] as const) collection.observations.push({ kind: 'fontSize', value: size, source: 'css', file: 'b.css', line })
+
+            return collection
+        }
+
+        it('adds color clusters with the default threshold of 3 and does not touch the values', () => {
+            const inventory = new InventoryBuilder().build(collectionWithNearDuplicates())
+
+            assert.equal(inventory.colorClusters.threshold, 3)
+            assert.deepEqual(inventory.colorClusters.clusters.map(cluster => [cluster.representative, cluster.members.map(member => member.value)]), [['#67e8f9', ['#67e8f9', '#5ddef4']]])
+            assert.deepEqual(inventory.values.color.map(entry => [entry.value, entry.count]), [['#67e8f9', 2], ['#5ddef4', 1]])
+        })
+
+        it('changes the clusters with the threshold', () => {
+            const inventory = new InventoryBuilder().build(collectionWithNearDuplicates(), { colorThreshold: 1 })
+
+            assert.equal(inventory.colorClusters.threshold, 1)
+            assert.deepEqual(inventory.colorClusters.clusters, [])
+        })
+
+        it('lists the scale kinds sorted by magnitude with counts, and has every scale kind present', () => {
+            const inventory = new InventoryBuilder().build(collectionWithNearDuplicates())
+
+            assert.deepEqual(inventory.scales.fontSize, [{ value: '10px', count: 1 }, { value: '11px', count: 1 }, { value: '12px', count: 2 }, { value: '13px', count: 1 }])
+            assert.deepEqual(Object.keys(inventory.scales), ['fontSize', 'spacing', 'size', 'radius', 'lineHeight', 'zIndex'])
+            assert.deepEqual(inventory.scales.zIndex, [])
+        })
+
+        it('leaves the values of dependencies out of clusters and scales', () => {
+            const collection = new Collection()
+
+            collection.observations.push({ kind: 'color', value: '#000000', source: 'tailwind', file: 'node_modules/x/a.js', line: 1, package: 'x' })
+            collection.observations.push({ kind: 'color', value: '#000001', source: 'tailwind', file: 'node_modules/x/a.js', line: 2, package: 'x' })
+
+            assert.deepEqual(new InventoryBuilder().build(collection).colorClusters.clusters, [])
+        })
+    })
 })

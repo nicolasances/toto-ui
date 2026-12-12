@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { RepoAudit } from '../../src/audit/RepoAudit.js'
 import { Inventory, ValueKind } from '../../src/model/inventory.js'
 
@@ -24,6 +24,12 @@ describe('RepoAudit with Tailwind', () => {
 
         assert.equal(inventory.tailwind.status, 'resolved')
         assert.match(inventory.tailwind.version ?? '', /^3\./)
+    })
+
+    it('resolves Tailwind when the repo is given as a relative path', async () => {
+        const inventory = await new RepoAudit().run(relative(process.cwd(), FIXTURE))
+
+        assert.equal(inventory.tailwind.status, 'resolved')
     })
 
     it('resolves a color class to its hex value, at every place the class is used', async () => {

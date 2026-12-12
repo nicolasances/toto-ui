@@ -143,3 +143,15 @@ describe('CssVariableResolver', () => {
         assert.equal(resolver.resolve('var(--x)', new Map([['--x', '2']])), '2')
     })
 })
+
+describe('GeneratedCssReader variables', () => {
+
+    it('lists the custom properties a class uses with their property, and leaves Tailwind internal ones out', () => {
+        const css = '.text-foreground { --tw-text-opacity: 1; color: var(--foreground) }\n.bg-primary { background-color: hsl(var(--primary) / var(--tw-bg-opacity)) }'
+
+        const [foreground, primary] = new GeneratedCssReader(NO_VARIABLES).read(css)
+
+        assert.deepEqual(foreground.variables, [{ name: '--foreground', property: 'color', direct: true }])
+        assert.deepEqual(primary.variables, [{ name: '--primary', property: 'background-color', direct: false }])
+    })
+})

@@ -1,6 +1,6 @@
 {
   "name": "toto-design-audit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read-only audit CLI that scans a React / Next.js repo and writes an inventory of its visual values.",
   "license": "MIT",
   "repository": {

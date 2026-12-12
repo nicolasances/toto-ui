@@ -86,6 +86,6 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Tailwind config loading is still open (next issue). |
+| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Decided for Tailwind: only Tailwind 3 is supported. The audit runs the app's own installed Tailwind with its config (loaded through `tailwindcss/loadConfig`) on the collected classes (#5). Tailwind 4 stops Tailwind resolution with a message. |
 | 2 | Default color clustering threshold? | Tune on `tome`. Make it a CLI option. |
-| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Probably as a separate section, since they're part of the app's look. |
+| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Decided (#5): yes, as a separate `dependencies` section per package, for the `node_modules` folders in the Tailwind `content` setting. Their values are not counted in the app's own values. |

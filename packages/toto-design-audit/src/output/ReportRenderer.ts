@@ -1,4 +1,4 @@
-import { Inventory, VALUE_KINDS, ValueKind } from '../model/inventory.js'
+import { Inventory, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
 
 const KIND_TITLES: Record<ValueKind, string> = {
     color: 'Color',
@@ -21,7 +21,7 @@ const KIND_TITLES: Record<ValueKind, string> = {
 export class ReportRenderer {
 
     /**
-     * Renders the report: a table per value kind, then CSS variables, raw class names and the unresolved list.
+     * Renders the report: the Tailwind status, a table per value kind, then CSS variables, class names, the values from dependencies and the unresolved list.
      *
      * @param {Inventory} inventory - The inventory.
      *
@@ -32,9 +32,11 @@ export class ReportRenderer {
         const sections = [
             '# Design audit report',
             'Generated from `inventory.json`. Counts are the number of places a value is used. Values are normalized: the same value written with different case or spacing is counted once.',
-            ...VALUE_KINDS.map(kind => this.renderKind(kind, inventory)),
+            this.renderTailwind(inventory),
+            ...VALUE_KINDS.map(kind => this.renderKind(kind, inventory.values[kind])),
             this.renderCssVariables(inventory),
             this.renderClassNames(inventory),
+            this.renderDependencies(inventory),
             this.renderUnresolved(inventory),
         ]
 
@@ -45,13 +47,12 @@ export class ReportRenderer {
      * Renders the table of one value kind.
      *
      * @param {ValueKind} kind - The kind.
-     * @param {Inventory} inventory - The inventory.
+     * @param {ValueEntry[]} entries - The values of that kind.
      *
      * @returns {string} The section.
      */
-    private renderKind(kind: ValueKind, inventory: Inventory): string {
+    private renderKind(kind: ValueKind, entries: ValueEntry[]): string {
 
-        const entries = inventory.values[kind]
         const title = `## ${KIND_TITLES[kind]} (${entries.length})`
 
         if (entries.length === 0) return `${title}\n\nNone found.`
@@ -59,6 +60,38 @@ export class ReportRenderer {
         const rows = entries.map(entry => `| ${code(entry.value)} | ${entry.count} | ${entry.sources.join(', ')} |`)
 
         return [title, '', '| Value | Count | Sources |', '| --- | ---: | --- |', ...rows].join('\n')
+    }
+
+    /**
+     * Renders whether the Tailwind classes were resolved to values.
+     *
+     * @param {Inventory} inventory - The inventory.
+     *
+     * @returns {string} The section.
+     */
+    private renderTailwind(inventory: Inventory): string {
+
+        const { status, version, message } = inventory.tailwind
+
+        return `## Tailwind\n\n${status === 'resolved' ? `Resolved with Tailwind ${version}.` : `Not resolved: ${message ?? status}`}`
+    }
+
+    /**
+     * Renders the values that come from the Tailwind classes of dependencies, per package. They are not counted in the values of the app.
+     *
+     * @param {Inventory} inventory - The inventory.
+     *
+     * @returns {string} The section.
+     */
+    private renderDependencies(inventory: Inventory): string {
+
+        const title = '## From dependencies'
+
+        if (inventory.dependencies.length === 0) return `${title}\n\nNone.`
+
+        const packages = inventory.dependencies.map(dependency => [`### ${dependency.package}`, ...VALUE_KINDS.filter(kind => dependency.values[kind].length > 0).map(kind => this.renderKind(kind, dependency.values[kind]).replace(/^## /, '#### '))].join('\n\n'))
+
+        return [title, ...packages].join('\n\n')
     }
 
     /**
@@ -88,7 +121,7 @@ export class ReportRenderer {
      */
     private renderClassNames(inventory: Inventory): string {
 
-        const title = `## Class names, not resolved yet (${inventory.classNames.length})`
+        const title = `## Class names (${inventory.classNames.length})`
 
         if (inventory.classNames.length === 0) return `${title}\n\nNone found.`
 

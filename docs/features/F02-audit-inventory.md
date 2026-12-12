@@ -1,6 +1,6 @@
 # F02 – Audit: repo inventory
 
-> **Progress:** 1 of 4 issues implemented (#4). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place. Still to do: Tailwind resolution, clustering and problem flags, component candidates.
+> **Progress:** 2 of 4 issues implemented (#4, #5). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place, and Tailwind classes are resolved to values through the app's own Tailwind 3 and config, with the values of dependencies in a separate section (`inventory.json` `schemaVersion` 2). Still to do: clustering and problem flags, component candidates.
 
 ## 1. Purpose & Scope
 A CLI, `toto-design-audit`, that scans a React / Next.js repo and produces a factual inventory of its visual values and component candidates. It's step 1 of the hybrid extraction described in [extraction and audit](../04-extraction-audit.md): the script produces the facts, and an agent and the user interpret them later (F03).
@@ -86,6 +86,6 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Tailwind config loading is still open (next issue). |
+| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Decided for Tailwind: only Tailwind 3 is supported. The audit runs the app's own installed Tailwind with its config (loaded through `tailwindcss/loadConfig`) on the collected classes (#5). Tailwind 4 stops Tailwind resolution with a message. |
 | 2 | Default color clustering threshold? | Tune on `tome`. Make it a CLI option. |
-| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Probably as a separate section, since they're part of the app's look. |
+| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Decided (#5): yes, as a separate `dependencies` section per package, for the `node_modules` folders in the Tailwind `content` setting. Their values are not counted in the app's own values. |

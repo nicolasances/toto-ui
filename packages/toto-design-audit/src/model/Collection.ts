@@ -1,4 +1,4 @@
-import { ClassOrigin, SourceKind, ValueKind } from './inventory.js'
+import { ClassOrigin, SourceKind, TailwindStatus, ValueKind } from './inventory.js'
 
 /** One value found in a file, before aggregation. */
 export interface Observation {
@@ -7,6 +7,9 @@ export interface Observation {
     source: SourceKind;     // How the value was written.
     file: string;           // Path relative to the scanned repo.
     line: number;           // 1-based line number.
+    className?: string;     // The Tailwind class that produced the value.
+    variant?: string;       // The prefixes of that class, when it has any.
+    package?: string;       // The dependency the value comes from. Absent for the values of the app itself.
 }
 
 /** One raw class name found in a file, before aggregation. */
@@ -41,6 +44,7 @@ export class Collection {
     readonly classUsages: ClassUsage[] = []
     readonly cssVariables: CssVariableDeclaration[] = []
     readonly unresolved: UnresolvedItem[] = []
+    tailwind: TailwindStatus = { status: 'not-installed' }      // Set by the Tailwind resolution. Merging does not carry it over.
 
     /**
      * Adds everything found in another collection to this one.

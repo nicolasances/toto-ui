@@ -1,5 +1,5 @@
 /** Version of the `inventory.json` structure. Bump it on any breaking change to the format documented in the README. */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 /** Every kind of visual value the audit collects. The order is the order used in the inventory and in the report. */
 export const VALUE_KINDS = ['color', 'fontSize', 'fontWeight', 'fontFamily', 'lineHeight', 'spacing', 'size', 'radius', 'border', 'shadow', 'opacity', 'zIndex', 'breakpoint', 'transitionDuration'] as const
@@ -8,7 +8,7 @@ export const VALUE_KINDS = ['color', 'fontSize', 'fontWeight', 'fontFamily', 'li
 export type ValueKind = typeof VALUE_KINDS[number]
 
 /** Where a value was found. */
-export type SourceKind = 'css' | 'css-variable' | 'inline-style'
+export type SourceKind = 'css' | 'css-variable' | 'inline-style' | 'tailwind' | 'tailwind-arbitrary'
 
 /** How a raw class name reached the inventory. */
 export type ClassOrigin = 'apply' | 'className' | 'cn' | 'clsx' | 'cva'
@@ -18,6 +18,8 @@ export interface ValueLocation {
     file: string;           // Path of the file, relative to the scanned repo, with forward slashes.
     line: number;           // 1-based line number.
     source: SourceKind;     // How the value was written in that place.
+    className?: string;     // The Tailwind class that produced the value, as written. Only for the Tailwind sources.
+    variant?: string;       // The prefixes of that class, e.g. `md`, `hover` or `dark:md`. Absent when the class has none.
 }
 
 /** One distinct value of a given kind, with everything known about its usage. */
@@ -59,11 +61,29 @@ export interface UnresolvedEntry {
     snippet?: string;       // The source text involved, when there is one.
 }
 
+/** How far the Tailwind resolution got. */
+export type TailwindStatusKind = 'resolved' | 'not-installed' | 'unsupported' | 'failed'
+
+/** The outcome of resolving Tailwind classes. Anything but `resolved` means the classes stayed unresolved. */
+export interface TailwindStatus {
+    status: TailwindStatusKind;     // `resolved`, or why it could not be: no Tailwind, a version other than 3, or an error.
+    version?: string;               // The installed Tailwind version, when one was found.
+    message?: string;               // Why the resolution stopped. Absent when `status` is `resolved`.
+}
+
+/** The values of one dependency, found through the Tailwind `content` setting of the app. */
+export interface DependencyValues {
+    package: string;                                // The package name, e.g. `toto-react`.
+    values: Record<ValueKind, ValueEntry[]>;        // Values per kind, sorted like the values of the app. Every kind is present.
+}
+
 /** The inventory written to `inventory.json`. */
 export interface Inventory {
     schemaVersion: number;                          // See `SCHEMA_VERSION`.
     values: Record<ValueKind, ValueEntry[]>;        // Values per kind, sorted by count (descending) then value. Every kind is present.
     cssVariables: CssVariableEntry[];               // CSS custom property declarations, sorted by file, line and name.
-    classNames: ClassNameEntry[];                   // Raw class names sorted by count (descending) then name.
+    classNames: ClassNameEntry[];                   // Raw class names of the app sorted by count (descending) then name.
+    tailwind: TailwindStatus;                       // Whether the Tailwind classes were resolved to the values in `values`.
+    dependencies: DependencyValues[];               // Values from the Tailwind classes in dependencies, per package sorted by name. Not counted in `values`.
     unresolved: UnresolvedEntry[];                  // Everything that could not be read, sorted by file and line.
 }

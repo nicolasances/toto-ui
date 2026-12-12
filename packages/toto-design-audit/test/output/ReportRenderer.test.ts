@@ -44,4 +44,42 @@ describe('ReportRenderer', () => {
         assert.match(report, /\| `--background` \| `#00acc1` \| `:root` \| `app\/globals\.css:2` \|/)
         assert.match(report, /\| `px-4` \| 1 \|/)
     })
+
+    it('says when Tailwind classes were not resolved and why', () => {
+        const collection = new Collection()
+        collection.tailwind = { status: 'unsupported', version: '4.1.0', message: 'Tailwind 4 not supported (found 4.1.0): only Tailwind 3 is.' }
+
+        const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+
+        assert.match(report, /## Tailwind\n\nNot resolved: Tailwind 4 not supported/)
+    })
+
+    it('says which Tailwind version resolved the classes', () => {
+        const collection = new Collection()
+        collection.tailwind = { status: 'resolved', version: '3.4.19' }
+
+        const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+
+        assert.match(report, /## Tailwind\n\nResolved with Tailwind 3\.4\.19\./)
+    })
+
+    it('renders the values of dependencies in their own section, per package, apart from the app values', () => {
+        const collection = new Collection()
+        collection.observations.push({ kind: 'color', value: '#155e75', source: 'tailwind', file: 'a.tsx', line: 1, className: 'bg-cyan-800' })
+        collection.observations.push({ kind: 'color', value: '#d9f99d', source: 'tailwind', file: 'node_modules/toto-react/dist/index.js', line: 4, className: 'bg-lime-200', package: 'toto-react' })
+
+        const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+        const dependencies = report.slice(report.indexOf('## From dependencies'))
+
+        assert.match(report, /## Color \(1\)/)
+        assert.match(dependencies, /### toto-react\n/)
+        assert.match(dependencies, /\| `#d9f99d` \| 1 \| tailwind \|/)
+        assert.doesNotMatch(dependencies, /#155e75/)
+    })
+
+    it('says there are no dependency values when there are none', () => {
+        const report = new ReportRenderer().render(new InventoryBuilder().build(new Collection()))
+
+        assert.match(report, /## From dependencies\n\nNone\./)
+    })
 })

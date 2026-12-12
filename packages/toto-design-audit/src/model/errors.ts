@@ -1,3 +1,5 @@
+import { TailwindStatusKind } from './inventory.js'
+
 /** A source file could not be parsed. */
 export class SourceParseError extends Error {
 
@@ -10,6 +12,22 @@ export class SourceParseError extends Error {
 
         super(message, { cause })
         this.name = 'SourceParseError'
+    }
+}
+
+/** Tailwind classes cannot be resolved for the repo: Tailwind is missing, is not version 3, or fails to run. */
+export class TailwindUnavailableError extends Error {
+
+    /**
+     * @param {TailwindStatusKind} status - Why Tailwind cannot be used.
+     * @param {string} message - What to tell the user.
+     * @param {string | undefined} version - The installed Tailwind version, when one was found.
+     * @param {unknown} cause - The underlying error, if any.
+     */
+    constructor(readonly status: Exclude<TailwindStatusKind, 'resolved'>, message: string, readonly version?: string, cause?: unknown) {
+
+        super(message, { cause })
+        this.name = 'TailwindUnavailableError'
     }
 }
 

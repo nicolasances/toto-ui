@@ -1,4 +1,4 @@
-import { ColorCluster, Inventory, SCALE_KINDS, ScaleKind, ScaleStep, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
+import { ColorCluster, DuplicateGroup, Inventory, SCALE_KINDS, ScaleKind, ScaleStep, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
 
 const KIND_TITLES: Record<ValueKind, string> = {
     color: 'Color',
@@ -21,7 +21,7 @@ const KIND_TITLES: Record<ValueKind, string> = {
 export class ReportRenderer {
 
     /**
-     * Renders the report: the Tailwind status, the problems, the color clusters, a table per value kind, a sorted scale per size kind, then CSS variables, class names, the values from dependencies and the unresolved list.
+     * Renders the report: the Tailwind status, the problems, the color clusters, a table per value kind, a sorted scale per size kind, then the components, CSS variables, class names, the values from dependencies and the unresolved list.
      *
      * @param {Inventory} inventory - The inventory.
      *
@@ -37,6 +37,7 @@ export class ReportRenderer {
             this.renderColorClusters(inventory),
             ...VALUE_KINDS.map(kind => this.renderKind(kind, inventory.values[kind])),
             ...SCALE_KINDS.map(kind => this.renderScale(kind, inventory.scales[kind])),
+            this.renderComponents(inventory),
             this.renderCssVariables(inventory),
             this.renderClassNames(inventory),
             this.renderDependencies(inventory),
@@ -44,6 +45,45 @@ export class ReportRenderer {
         ]
 
         return sections.join('\n\n') + '\n'
+    }
+
+    /**
+     * Renders the component candidates as a table, then the groups of similar names.
+     *
+     * @param {Inventory} inventory - The inventory.
+     *
+     * @returns {string} The section.
+     */
+    private renderComponents(inventory: Inventory): string {
+
+        const { candidates, duplicateGroups } = inventory.components
+        const title = `## Components (${candidates.length})`
+
+        if (candidates.length === 0) return `${title}\n\nNone found.`
+
+        const intro = 'Components defined in the app, imported from `toto-react` or in the shadcn `ui` folder, sorted by the number of files that import them. Groups of similar names are leads to look at: only names are compared.'
+        const rows = candidates.map(candidate => `| ${code(candidate.name)} | ${candidate.source} | ${candidate.file ? code(candidate.file) : '—'} | ${candidate.importCount} |`)
+        const table = ['| Component | Source | File | Imported by (files) |', '| --- | --- | --- | --- |', ...rows].join('\n')
+
+        return [title, intro, table, this.renderDuplicateGroups(duplicateGroups)].join('\n\n')
+    }
+
+    /**
+     * Renders the groups of components with similar names.
+     *
+     * @param {DuplicateGroup[]} groups - The groups.
+     *
+     * @returns {string} The subsection.
+     */
+    private renderDuplicateGroups(groups: DuplicateGroup[]): string {
+
+        const title = `### Likely duplicates (${groups.length})`
+
+        if (groups.length === 0) return `${title}\n\nNone found.`
+
+        const items = groups.map(group => `- **${group.key}**: ${group.members.map(member => `${member.source} ${code(member.name)}${member.file ? ` (${code(member.file)})` : ''}`).join(', ')}`)
+
+        return [title, '', ...items].join('\n')
     }
 
     /**

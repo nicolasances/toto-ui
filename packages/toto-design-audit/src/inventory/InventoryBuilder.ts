@@ -1,0 +1,114 @@
+import { Collection, Observation } from '../model/Collection.js'
+import { ClassNameEntry, Inventory, SCHEMA_VERSION, SourceKind, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
+
+/** Turns what the collectors found into the inventory. Owns the sorting, which makes the output deterministic. */
+export class InventoryBuilder {
+
+    /**
+     * Aggregates a collection into an inventory.
+     *
+     * Rules:
+     * - Every value kind is present, even when empty.
+     * - Values and class names are sorted by count (descending) then alphabetically; locations by file and line.
+     * - The result does not depend on the order of the collection.
+     *
+     * @param {Collection} collection - What the collectors found.
+     *
+     * @returns {Inventory} The inventory.
+     */
+    build(collection: Collection): Inventory {
+
+        return {
+            schemaVersion: SCHEMA_VERSION,
+            values: this.buildValues(collection.observations),
+            cssVariables: [...collection.cssVariables].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.name, b.name)),
+            classNames: this.buildClassNames(collection),
+            unresolved: [...collection.unresolved].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.reason, b.reason)),
+        }
+    }
+
+    /**
+     * Groups observations by kind and value.
+     *
+     * @param {Observation[]} observations - The observations.
+     *
+     * @returns {Record<ValueKind, ValueEntry[]>} The entries per kind.
+     */
+    private buildValues(observations: Observation[]): Record<ValueKind, ValueEntry[]> {
+
+        const values = {} as Record<ValueKind, ValueEntry[]>
+
+        for (const kind of VALUE_KINDS) {
+
+            const ofKind = observations.filter(observation => observation.kind === kind)
+            const byValue = groupBy(ofKind, observation => observation.value)
+
+            values[kind] = [...byValue].map(([value, group]) => this.buildEntry(value, group)).sort((a, b) => b.count - a.count || compareText(a.value, b.value))
+        }
+
+        return values
+    }
+
+    /**
+     * Builds the entry of one value from all its observations.
+     *
+     * @param {string} value - The value.
+     * @param {Observation[]} observations - Every observation of that value.
+     *
+     * @returns {ValueEntry} The entry.
+     */
+    private buildEntry(value: string, observations: Observation[]): ValueEntry {
+
+        const locations = observations.map(({ file, line, source }) => ({ file, line, source })).sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.source, b.source))
+        const sources = [...new Set(locations.map(location => location.source))].sort() as SourceKind[]
+
+        return { value, count: locations.length, sources, locations }
+    }
+
+    /**
+     * Groups raw class usages by class name.
+     *
+     * @param {Collection} collection - What the collectors found.
+     *
+     * @returns {ClassNameEntry[]} The entries.
+     */
+    private buildClassNames(collection: Collection): ClassNameEntry[] {
+
+        return [...groupBy(collection.classUsages, usage => usage.name)].map(([name, usages]) => {
+
+            const locations = usages.map(({ file, line, origin }) => ({ file, line, origin })).sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.origin, b.origin))
+
+            return { name, count: locations.length, locations }
+        }).sort((a, b) => b.count - a.count || compareText(a.name, b.name))
+    }
+}
+
+/**
+ * Compares two strings by code unit, independent of the locale of the machine.
+ *
+ * @param {string} a - First string.
+ * @param {string} b - Second string.
+ *
+ * @returns {number} Negative, zero or positive.
+ */
+function compareText(a: string, b: string): number {
+
+    return a < b ? -1 : a > b ? 1 : 0
+}
+
+/**
+ * Groups items by a key.
+ *
+ * @param {T[]} items - The items.
+ * @param {(item: T) => string} keyOf - Gives the key of an item.
+ *
+ * @returns {Map<string, T[]>} The items per key.
+ */
+function groupBy<T>(items: T[], keyOf: (item: T) => string): Map<string, T[]> {
+
+    const groups = new Map<string, T[]>()
+
+    for (const item of items) { const key = keyOf(item); const group = groups.get(key) ?? []; group.push(item); groups.set(key, group) }
+
+    return groups
+}

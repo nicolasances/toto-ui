@@ -1,0 +1,41 @@
+{
+  "name": "toto-design-audit",
+  "version": "0.1.0",
+  "description": "Read-only audit CLI that scans a React / Next.js repo and writes an inventory of its visual values.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicolasances/toto-ui.git",
+    "directory": "packages/toto-design-audit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "toto-design-audit": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "mocha"
+  },
+  "dependencies": {
+    "ignore": "^7.0.0",
+    "postcss": "^8.5.10",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "mocha": "^11.0.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.0"
+  }
+}

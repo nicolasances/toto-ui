@@ -1,0 +1,10 @@
+.card {
+  color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  opacity: 0.9;
+  z-index: 10;
+  transition: opacity 200ms ease;
+  @apply flex px-4;
+}

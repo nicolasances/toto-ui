@@ -1,8 +1,14 @@
 /** Version of the `inventory.json` structure. Bump it on any breaking change to the format documented in the README. */
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 /** Every kind of visual value the audit collects. The order is the order used in the inventory and in the report. */
 export const VALUE_KINDS = ['color', 'fontSize', 'fontWeight', 'fontFamily', 'lineHeight', 'spacing', 'size', 'radius', 'border', 'shadow', 'opacity', 'zIndex', 'breakpoint', 'transitionDuration'] as const
+
+/** The kinds listed as a sorted scale: the ones that are lengths or numbers on a scale. */
+export const SCALE_KINDS = ['fontSize', 'spacing', 'size', 'radius', 'lineHeight', 'zIndex'] as const
+
+/** One of the kinds listed as a scale. */
+export type ScaleKind = typeof SCALE_KINDS[number]
 
 /** One of the kinds of visual value. */
 export type ValueKind = typeof VALUE_KINDS[number]
@@ -77,10 +83,38 @@ export interface DependencyValues {
     values: Record<ValueKind, ValueEntry[]>;        // Values per kind, sorted like the values of the app. Every kind is present.
 }
 
+/** One color in a cluster. */
+export interface ColorClusterMember {
+    value: string;          // The color, as in `values.color`.
+    count: number;          // Number of places it is used.
+    deltaE: number;         // CIEDE2000 distance to the representative, rounded to 2 decimals. 0 for the representative.
+}
+
+/** Colors that look alike and have the same alpha. A suggestion: the values in `values.color` are never merged. */
+export interface ColorCluster {
+    representative: string;             // The suggested color for the whole cluster: its most used member.
+    count: number;                      // Total uses of all members.
+    members: ColorClusterMember[];      // Every member including the representative (first), sorted by count (descending) then value.
+}
+
+/** The color clusters, with the threshold they were computed with. */
+export interface ColorClustering {
+    threshold: number;                  // The CIEDE2000 distance under which colors are clustered.
+    clusters: ColorCluster[];           // Clusters of at least two colors, sorted by total count (descending) then representative.
+}
+
+/** One step of a scale. */
+export interface ScaleStep {
+    value: string;          // The value, as in `values.<kind>`.
+    count: number;          // Number of places it is used.
+}
+
 /** The inventory written to `inventory.json`. */
 export interface Inventory {
     schemaVersion: number;                          // See `SCHEMA_VERSION`.
     values: Record<ValueKind, ValueEntry[]>;        // Values per kind, sorted by count (descending) then value. Every kind is present.
+    colorClusters: ColorClustering;                 // Suggested groups of near-duplicate colors. Added information: `values` is not changed by it.
+    scales: Record<ScaleKind, ScaleStep[]>;         // Values of the scale kinds sorted by magnitude, with counts. Every scale kind is present.
     cssVariables: CssVariableEntry[];               // CSS custom property declarations, sorted by file, line and name.
     classNames: ClassNameEntry[];                   // Raw class names of the app sorted by count (descending) then name.
     tailwind: TailwindStatus;                       // Whether the Tailwind classes were resolved to the values in `values`.

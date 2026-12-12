@@ -1,8 +1,14 @@
+import { ColorClusterer } from '../cluster/ColorClusterer.js'
+import { ScaleBuilder } from '../cluster/ScaleBuilder.js'
+import { AuditOptions, DEFAULT_COLOR_THRESHOLD } from '../model/AuditOptions.js'
 import { Collection, Observation } from '../model/Collection.js'
-import { ClassNameEntry, DependencyValues, Inventory, SCHEMA_VERSION, SourceKind, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
+import { ClassNameEntry, DependencyValues, Inventory, SCALE_KINDS, ScaleKind, ScaleStep, SCHEMA_VERSION, SourceKind, VALUE_KINDS, ValueEntry, ValueKind } from '../model/inventory.js'
 
 /** Turns what the collectors found into the inventory. Owns the sorting, which makes the output deterministic. */
 export class InventoryBuilder {
+
+    private readonly colorClusterer = new ColorClusterer()
+    private readonly scaleBuilder = new ScaleBuilder()
 
     /**
      * Aggregates a collection into an inventory.
@@ -11,22 +17,44 @@ export class InventoryBuilder {
      * - Every value kind is present, even when empty.
      * - Values and class names are sorted by count (descending) then alphabetically; locations by file and line.
      * - The result does not depend on the order of the collection.
+     * - Color clusters and scales are added information: they never change or remove a value.
      *
      * @param {Collection} collection - What the collectors found.
+     * @param {AuditOptions} options - What the user tuned. The color threshold defaults to 3.
      *
      * @returns {Inventory} The inventory.
      */
-    build(collection: Collection): Inventory {
+    build(collection: Collection, options: AuditOptions = { colorThreshold: DEFAULT_COLOR_THRESHOLD }): Inventory {
+
+        const values = this.buildValues(collection.observations.filter(observation => observation.package === undefined))
 
         return {
             schemaVersion: SCHEMA_VERSION,
-            values: this.buildValues(collection.observations.filter(observation => observation.package === undefined)),
+            values,
+            colorClusters: { threshold: options.colorThreshold, clusters: this.colorClusterer.cluster(values.color, options.colorThreshold) },
+            scales: this.buildScales(values),
             cssVariables: [...collection.cssVariables].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.name, b.name)),
             classNames: this.buildClassNames(collection),
             tailwind: collection.tailwind,
             dependencies: this.buildDependencies(collection.observations),
             unresolved: [...collection.unresolved].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.reason, b.reason)),
         }
+    }
+
+    /**
+     * Builds the sorted scale of each scale kind.
+     *
+     * @param {Record<ValueKind, ValueEntry[]>} values - The values of the app.
+     *
+     * @returns {Record<ScaleKind, ScaleStep[]>} The scales.
+     */
+    private buildScales(values: Record<ValueKind, ValueEntry[]>): Record<ScaleKind, ScaleStep[]> {
+
+        const scales = {} as Record<ScaleKind, ScaleStep[]>
+
+        for (const kind of SCALE_KINDS) scales[kind] = this.scaleBuilder.build(values[kind])
+
+        return scales
     }
 
     /**

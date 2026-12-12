@@ -3,7 +3,7 @@ import { parseCliArguments } from './cli/CliArguments.js'
 import { OutputInsideScannedRepoError, ScanPathError, UsageError } from './model/errors.js'
 import { OutputWriter } from './output/OutputWriter.js'
 
-const USAGE = 'Usage: toto-design-audit <path> [--out <dir>]'
+const USAGE = 'Usage: toto-design-audit <path> [--out <dir>] [--color-threshold <n>]'
 const EXIT_FAILURE = 1
 const EXIT_USAGE = 2
 
@@ -14,8 +14,8 @@ const EXIT_USAGE = 2
 async function main(): Promise<void> {
 
     try {
-        const { path, outputFolder } = parseCliArguments(process.argv.slice(2))
-        const inventory = await new RepoAudit().run(path)
+        const { path, outputFolder, colorThreshold } = parseCliArguments(process.argv.slice(2))
+        const inventory = await new RepoAudit().run(path, { colorThreshold })
 
         await new OutputWriter().write(inventory, path, outputFolder)
 

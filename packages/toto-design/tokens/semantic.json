@@ -123,11 +123,20 @@
   "breakpoint": {
     "$type": "dimension",
     "md": { "$value": "{breakpoint.768}" },
-    "lg": { "$value": "{breakpoint.1024}" }
+    "lg": { "$value": "{breakpoint.1024}" },
+    "xl": { "$value": "{breakpoint.1280}" },
+    "2xl": { "$value": "{breakpoint.1536}" }
+  },
+  "contentWidth": {
+    "$type": "dimension",
+    "xl": { "$value": "{contentWidth.80vw}" },
+    "2xl": { "$value": "{contentWidth.60vw}" }
   },
   "size": {
     "$type": "dimension",
     "header-height": { "$value": "{size.56}" },
-    "footer-height": { "$value": "{size.82}" }
+    "footer-height": { "$value": "{size.82}" },
+    "sidebar-width": { "$value": "{size.240}" },
+    "bottom-fade-height": { "$value": "{size.48}" }
   }
 }

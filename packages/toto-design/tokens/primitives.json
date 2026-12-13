@@ -118,11 +118,20 @@
   "breakpoint": {
     "$type": "dimension",
     "768": { "$value": "768px" },
-    "1024": { "$value": "1024px" }
+    "1024": { "$value": "1024px" },
+    "1280": { "$value": "1280px" },
+    "1536": { "$value": "1536px" }
+  },
+  "contentWidth": {
+    "$type": "dimension",
+    "60vw": { "$value": "60vw" },
+    "80vw": { "$value": "80vw" }
   },
   "size": {
     "$type": "dimension",
+    "48": { "$value": "48px" },
     "56": { "$value": "56px" },
-    "82": { "$value": "82px" }
+    "82": { "$value": "82px" },
+    "240": { "$value": "240px" }
   }
 }

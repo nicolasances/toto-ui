@@ -73,4 +73,4 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 
 | # | Question | Notes |
 |---|----------|-------|
-| 5 | Where does the `propose-tokens` skill live: in `toto-ui` or in a skills repo? | |
+| 5 | Where does the `propose-tokens` skill live: in `toto-ui` or in a skills repo? | Resolved: in `toto-ui`, `.claude/skills/propose-tokens/`, with its helper checks in `packages/toto-design/scripts/propose/`. |

@@ -1,0 +1,65 @@
+{
+  "$description": "SAMPLE tokens, used as test fixtures for the pipeline. Every value is a reference to a primitive.",
+  "color": {
+    "$type": "color",
+    "text": {
+      "default": { "$value": "{color.cyan.800}" },
+      "muted": { "$value": "{color.black-a50}" }
+    },
+    "surface": {
+      "card": { "$value": "{color.white}" },
+      "page": { "$value": "{color.cyan.50}" }
+    },
+    "border": {
+      "subtle": { "$value": "{color.black-a50}" }
+    },
+    "action": {
+      "primary": { "$value": "{color.cyan.800}" }
+    },
+    "status": {
+      "error": { "$value": "{color.red-600}" }
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "base": { "$value": "{fontFamily.comfortaa}" }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "base": { "$value": "{fontSize.12}" },
+    "lg": { "$value": "{fontSize.16}" }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "strong": { "$value": "{fontWeight.600}" }
+  },
+  "lineHeight": {
+    "$type": "number",
+    "normal": { "$value": "{lineHeight.150}" }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "2": { "$value": "{spacing.8}" },
+    "4": { "$value": "{spacing.16}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": { "$value": "{radius.6}" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "card": { "$value": "{shadow.sm}" }
+  },
+  "zIndex": {
+    "$type": "number",
+    "header": { "$value": "{zIndex.50}" }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "md": { "$value": "{breakpoint.768}" }
+  },
+  "size": {
+    "$type": "dimension",
+    "headerHeight": { "$value": "{size.56}" }
+  }
+}

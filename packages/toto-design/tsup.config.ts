@@ -1,5 +1,4 @@
 import { defineConfig } from 'tsup'
-import { copyFileSync } from 'node:fs'
 
 export default defineConfig({
     entry: ['src/index.ts'],
@@ -7,5 +6,4 @@ export default defineConfig({
     dts: true,
     clean: true,
     external: ['react', 'react-dom'],
-    onSuccess: async () => copyFileSync('src/styles.css', 'dist/styles.css'),
 })

@@ -1,19 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { existsSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import type { ComponentManifest } from '../../../packages/toto-design/scripts/manifests/model'
-
-/** Finds node_modules/toto-design, from the app folder up. The bundler cannot resolve it, so it is looked up on disk. */
-function findPackageRoot(): string {
-
-    for (let folder = process.cwd(); folder !== dirname(folder); folder = dirname(folder)) {
-        if (existsSync(join(folder, 'node_modules', 'toto-design', 'manifests'))) return join(folder, 'node_modules', 'toto-design')
-    }
-
-    throw new Error('toto-design is not installed, or has not been built: its manifests were not found.')
-}
-
-const packageRoot = findPackageRoot()
+import { totoDesignRoot as packageRoot } from './totoDesignPackage'
 
 /** Every component manifest of toto-design, in name order. They were validated when toto-design was built. */
 export function allManifests(): ComponentManifest[] {

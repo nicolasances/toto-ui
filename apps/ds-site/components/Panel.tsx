@@ -1,0 +1,14 @@
+import type { ReactNode } from 'react'
+import { Section } from 'toto-design'
+
+/**
+ * A titled block of a site page: a Section on the light surface, so dark text reads well on the cyan page.
+ */
+export function Panel({ id, title, children }: { id?: string, title?: string, children: ReactNode }) {
+
+    return (
+        <div id={id} className="scroll-mt-6 overflow-x-auto rounded-lg bg-surface-light px-4 text-default">
+            <Section title={title}>{children}</Section>
+        </div>
+    )
+}

@@ -12,6 +12,7 @@
       "accent": { "$value": "{color.cyan.200}" },
       "on-action": { "$value": "{color.cyan.100}" },
       "highlight": { "$value": "{color.lime.200}" },
+      "subtle": { "$value": "{color.cyan.600}" },
       "error": { "$value": "{color.red.600}" }
     },
     "surface": {
@@ -37,7 +38,8 @@
       "light": { "$value": "{color.cyan.300}" },
       "subtle": { "$value": "{color.cyan-500-a30}" },
       "highlight": { "$value": "{color.lime.200}" },
-      "inverse": { "$value": "{color.white-a40}" }
+      "inverse": { "$value": "{color.white-a40}" },
+      "focus": { "$value": "{color.white}" }
     },
     "status": {
       "error": { "$value": "{color.red.600}" },
@@ -137,6 +139,9 @@
     "header-height": { "$value": "{size.56}" },
     "footer-height": { "$value": "{size.82}" },
     "sidebar-width": { "$value": "{size.240}" },
-    "bottom-fade-height": { "$value": "{size.48}" }
+    "bottom-fade-height": { "$value": "{size.48}" },
+    "icon-s": { "$value": "{size.16}" },
+    "icon-m": { "$value": "{size.24}" },
+    "border-thick": { "$value": "{size.2}" }
   }
 }

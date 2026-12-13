@@ -34,6 +34,20 @@ describe('ManifestValidator', () => {
         })
     }
 
+    it('accepts an optional migration table from older components', () => {
+        const manifest = validManifest()
+        manifest.migration = [{ from: '<VStack spacing={4}>', to: '<Stack gap="4">' }]
+
+        assert.doesNotThrow(() => new ManifestValidator().validate(manifest, 'Stack.json'))
+    })
+
+    it('fails when a migration entry does not say what to use instead', () => {
+        const manifest = validManifest()
+        manifest.migration = [{ from: '<VStack spacing={4}>' }]
+
+        assert.throws(() => new ManifestValidator().validate(manifest, 'Stack.json'), (error: Error) => error instanceof InvalidManifestError && error.message.includes('/migration/0') && error.message.includes('to'))
+    })
+
     it('fails when a prop has no description', () => {
         const manifest = validManifest()
         manifest.props = [{ name: 'gap', type: 'SpacingToken', required: false }]

@@ -29,7 +29,8 @@ export class AgentsMdGenerator {
      */
     generate(manifests: ComponentManifest[]): string {
 
-        const index = [...manifests].sort((a, b) => a.name.localeCompare(b.name)).map(manifest => `- **${manifest.name}** - ${manifest.purpose} (\`manifests/${manifest.name}.json\`)`)
+        const sorted = [...manifests].sort((a, b) => a.name.localeCompare(b.name))
+        const index = sorted.map(manifest => `- **${manifest.name}** - ${manifest.purpose} (\`manifests/${manifest.name}.json\`)`)
 
         return [
             '# toto-design for agents',
@@ -41,6 +42,41 @@ export class AgentsMdGenerator {
             '',
             ...index,
             '',
+            ...this.migrationSection(sorted),
         ].join('\n')
     }
+
+    /**
+     * Writes, for each component that replaces older ones, a table from the old usages to the new ones.
+     *
+     * @param {ComponentManifest[]} manifests - The manifests, in the order to list them.
+     *
+     * @returns {string[]} The lines of the section, or no line when no manifest has a migration table.
+     */
+    private migrationSection(manifests: ComponentManifest[]): string[] {
+
+        const migrating = manifests.filter(manifest => manifest.migration?.length)
+
+        if (migrating.length === 0) return []
+
+        return [
+            '## Migrating from older components',
+            '',
+            'When you change code that uses an older component (from `toto-react` or the app itself), write it with the toto-design component instead:',
+            '',
+            ...migrating.flatMap(manifest => [`### ${manifest.name}`, '', '| Before | After |', '|---|---|', ...manifest.migration!.map(rule => `| ${tableCell(rule.from)} | ${tableCell(rule.to)} |`), '']),
+        ]
+    }
+}
+
+/**
+ * Makes text safe inside a markdown table cell: a pipe would end the cell.
+ *
+ * @param {string} text - The cell text.
+ *
+ * @returns {string} The text with its pipes escaped.
+ */
+function tableCell(text: string): string {
+
+    return text.replaceAll('|', '\\|')
 }

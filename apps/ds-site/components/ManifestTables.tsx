@@ -31,3 +31,27 @@ export function BulletList({ title, items }: { title: string, items: string[] })
         </div>
     )
 }
+
+/** The migration table of a component page: how older components are written with this one. */
+export function MigrationTable({ rules }: { rules: NonNullable<ComponentManifest['migration']> }) {
+
+    return (
+        <table className="w-full text-left text-lg text-default">
+            <thead><tr><th className="p-2">Before</th><th className="p-2">After</th></tr></thead>
+            <tbody>
+                {rules.map(rule => (
+                    <tr key={rule.from} className="border-t border-subtle align-top">
+                        <td className="p-2"><InlineCode text={rule.from} /></td>
+                        <td className="p-2"><InlineCode text={rule.to} /></td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    )
+}
+
+/** Text with markdown inline code: the parts between backticks are shown as code. */
+function InlineCode({ text }: { text: string }) {
+
+    return <>{text.split('`').map((part, index) => index % 2 === 1 ? <code key={index} className="rounded-sm bg-surface-shade px-1">{part}</code> : part)}</>
+}

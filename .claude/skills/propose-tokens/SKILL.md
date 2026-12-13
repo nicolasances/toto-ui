@@ -23,7 +23,7 @@ Counts and values come **only** from `inventory.json`. Never read the audited ap
 
 ## Step 2: Accept (only when the maintainer says so)
 
-1. Re-read the (possibly edited) proposal. Write `tokens/primitives.json` and `tokens/semantic.json` in the DTCG format of the existing files (every semantic token is one `{reference}` to a primitive), replacing the sample set, including the `$description`.
+1. Re-read the (possibly edited) proposal. Write `tokens/primitives.json` and `tokens/semantic.json` in the DTCG format of the existing files (every semantic token is one `{reference}` to a primitive), replacing the previous set, including the `$description`. Primitives and semantic tokens share one name space: a name can't be in both files (`spacing.4` semantic, `spacing.16px` primitive). Write `$type` first in each group.
 2. Run `npm run build -w packages/toto-design` and `npm test -w packages/toto-design`. The build's rule checks must pass.
 3. Check the `ds-site` test page still meets the pipeline checks.
 4. Commit the proposal next to the JSON.

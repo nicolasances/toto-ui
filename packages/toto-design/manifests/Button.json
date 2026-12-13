@@ -1,0 +1,48 @@
+{
+  "name": "Button",
+  "family": "Actions",
+  "purpose": "The one button of Toto apps: round with an icon only, or a pill with a label.",
+  "whenToUse": [
+    "Any clickable action: next, save, play, close, add.",
+    "A toggle that is on or off: use variant 'filled' when it is on, with aria-pressed."
+  ],
+  "whenNotToUse": [
+    { "when": "Clicking goes to another page.", "useInstead": "a link (Button cannot render as a link yet)" },
+    { "when": "You only show an icon, with nothing to click.", "useInstead": "Icon" }
+  ],
+  "props": [
+    { "name": "icon", "type": "ReactNode", "required": false, "description": "The icon, usually an Icon. Required when there is no label: the button is then round." },
+    { "name": "label", "type": "string", "required": false, "description": "The text of the button. With a label the button is a pill, with the icon before the label." },
+    { "name": "aria-label", "type": "string", "required": false, "description": "What the button does, for screen readers. Required when there is no label (the type enforces it)." },
+    { "name": "onClick", "type": "() => void", "required": false, "description": "Called on click. Not called while disabled or loading." },
+    { "name": "variant", "type": "'primary' | 'filled' | 'ghost'", "required": false, "default": "'primary'", "description": "Emphasis: lime outline, lime fill, or no border." },
+    { "name": "size", "type": "'s' | 'm'", "required": false, "default": "'m'", "description": "Icon size 16px or 24px, with the label size to match." },
+    { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the button and blocks clicks." },
+    { "name": "loading", "type": "boolean", "required": false, "default": "false", "description": "Shows a ring around the button, blocks clicks and announces it as busy. The size does not change." },
+    { "name": "aria-pressed", "type": "boolean", "required": false, "description": "For a toggle: whether it is on." },
+    { "name": "type", "type": "'button' | 'submit' | 'reset'", "required": false, "default": "'button'", "description": "The HTML button type. 'button' never submits a form." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "primary", "description": "Lime outline and lime icon. The default, for most actions." },
+    { "name": "filled", "description": "Lime fill and dark icon. The main action of a screen, or a toggle that is on." },
+    { "name": "ghost", "description": "No border, cyan icon, fades on hover. Secondary actions and dense places." }
+  ],
+  "dos": [
+    "Give every icon-only button an aria-label.",
+    "Put the onClick in a client component: Button itself works in server components.",
+    "Use loading while an action runs, so the button cannot be clicked twice.",
+    "Line up round and pill buttons of the same size in a Row: they have the same height."
+  ],
+  "donts": [
+    "Do not build a clickable div or span: use Button.",
+    "Do not navigate with onClick and router.push when a link would do.",
+    "Do not pass a size or color through className: use size and variant."
+  ],
+  "examples": [
+    { "title": "Variants and sizes", "file": "ButtonVariants.tsx" },
+    { "title": "With a label", "file": "ButtonWithLabel.tsx" },
+    { "title": "Disabled and loading", "file": "ButtonStates.tsx" },
+    { "title": "Toggle", "file": "ButtonToggle.tsx" }
+  ]
+}

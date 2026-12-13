@@ -1,0 +1,142 @@
+/* A transparent border on every variant, so all variants of a size have the same dimensions. */
+.tds-button {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tds-spacing-2);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--tds-spacing-2);
+    border: var(--tds-size-border-thick) solid var(--tds-color-surface-transparent);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-transparent);
+    font-family: inherit;
+    font-weight: var(--tds-font-weight-bold);
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
+    transition: transform 100ms ease-out, opacity 100ms ease-out;
+}
+
+.tds-button--m {
+    --tds-icon-size: var(--tds-size-icon-m);
+    font-size: var(--tds-font-size-lg);
+}
+
+.tds-button--s {
+    --tds-icon-size: var(--tds-size-icon-s);
+    font-size: var(--tds-font-size-base);
+}
+
+.tds-button--pill.tds-button--m {
+    padding-inline: var(--tds-spacing-4);
+}
+
+.tds-button--pill.tds-button--s {
+    padding-inline: var(--tds-spacing-3);
+}
+
+/* The icon slot has the icon size, so an inline SVG component fills it like an Icon does. */
+.tds-button__icon {
+    display: inline-flex;
+    width: var(--tds-icon-size);
+    height: var(--tds-icon-size);
+}
+
+.tds-button__icon > svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+/* As high as the icon, so a pill and a round button of the same size line up. */
+.tds-button__label {
+    line-height: var(--tds-icon-size);
+    white-space: nowrap;
+}
+
+.tds-button--primary {
+    border-color: var(--tds-color-border-highlight);
+    color: var(--tds-color-text-highlight);
+}
+
+.tds-button--filled {
+    border-color: var(--tds-color-border-highlight);
+    background: var(--tds-color-surface-highlight);
+    color: var(--tds-color-text-brand);
+}
+
+.tds-button--ghost {
+    color: var(--tds-color-text-brand);
+}
+
+.tds-button--ghost:hover:not(:disabled) {
+    opacity: 0.7;
+}
+
+.tds-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.tds-button:focus-visible {
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus);
+    outline-offset: var(--tds-size-border-thick);
+}
+
+.tds-button:disabled {
+    border-color: var(--tds-color-border-medium);
+    background: var(--tds-color-surface-transparent);
+    color: var(--tds-color-text-subtle);
+    cursor: not-allowed;
+}
+
+.tds-button--ghost:disabled {
+    border-color: var(--tds-color-surface-transparent);
+}
+
+/* While loading, the ring says the button is busy. */
+.tds-button--loading:disabled {
+    cursor: progress;
+}
+
+.tds-button--loading::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--tds-size-border-thick));
+    border: var(--tds-size-border-thick) solid var(--tds-color-surface-transparent);
+    border-top-color: var(--tds-color-border-highlight);
+    border-radius: inherit;
+    animation: tds-button-spin 1s linear infinite;
+}
+
+/* A pill is not round, so rotating its ring would swing it out of the button: the whole ring pulses instead. */
+.tds-button--pill.tds-button--loading::after {
+    border-color: var(--tds-color-border-highlight);
+    animation: tds-button-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes tds-button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes tds-button-pulse {
+    to {
+        opacity: 0.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-button {
+        transition: none;
+    }
+
+    .tds-button--loading::after,
+    .tds-button--pill.tds-button--loading::after {
+        animation-duration: 3s;
+    }
+}

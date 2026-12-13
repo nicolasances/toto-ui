@@ -7,9 +7,16 @@ body {
     --tds-font-family-base: var(--font-comfortaa), sans-serif;
 }
 
-/* The box of a live example. Its height is derived from the spacing scale: the preset has no spacing step this large, so h-96 would generate nothing. */
+/* The box of a live example, on the page background, as components sit in an app. */
 .ds-example {
+    padding: var(--tds-spacing-4);
+    background: var(--tds-color-surface-page);
+}
+
+/* AppShell examples are full frames: they fill a fixed-height box edge to edge. The height is derived from the spacing scale: the preset has no spacing step this large. */
+.ds-example:has(> .tds-app-shell) {
     height: calc(var(--tds-spacing-16) * 6);
+    padding: 0;
 }
 
 /* A live example fills its box, so AppShell is as high as the box and not as the window. */

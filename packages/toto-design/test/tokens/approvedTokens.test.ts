@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
+import { TokenFiles } from '../../scripts/tokens/TokenFiles.js'
+import { TokenSetBuilder } from '../../scripts/tokens/TokenSetBuilder.js'
+import { TokenSet } from '../../scripts/tokens/model.js'
+
+/** The approved tokens in tokens/*.json, built the way the build builds them. */
+function buildApprovedTokens(): TokenSet {
+
+    const sources = new TokenFiles(fileURLToPath(new URL('../..', import.meta.url))).read()
+
+    return new TokenSetBuilder().build(sources.primitives, sources.semantic)
+}
+
+function semanticValue(set: TokenSet, name: string): string | undefined {
+
+    return set.semantic.find(token => token.name === name)?.value
+}
+
+describe('approved tokens (tokens/*.json)', () => {
+
+    it('are no longer the sample set', () => {
+        const sources = new TokenFiles(fileURLToPath(new URL('../..', import.meta.url))).read() as { primitives: { $description: string }, semantic: { $description: string } }
+
+        assert.doesNotMatch(sources.primitives.$description, /SAMPLE/)
+        assert.doesNotMatch(sources.semantic.$description, /SAMPLE/)
+    })
+
+    it('provide every semantic token that the ds-site test page uses', () => {
+        const set = buildApprovedTokens()
+
+        for (const name of ['color.text.default', 'color.text.muted', 'color.border.subtle', 'color.surface.card', 'fontSize.lg', 'spacing.4']) {
+            assert.ok(semanticValue(set, name), `missing ${name}`)
+        }
+    })
+
+    it('keep the tome type scale, with 12px as the base size', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'fontSize.base'), '12px')
+    })
+
+    it('give the three text levels as opacity roles on black', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'color.text.default'), '#000000')
+        assert.equal(semanticValue(set, 'color.text.secondary'), 'rgb(0 0 0 / 0.7)')
+        assert.equal(semanticValue(set, 'color.text.muted'), 'rgba(0, 0, 0, 0.5)')
+    })
+
+    it('carry the tome header and footer heights', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'size.header-height'), '56px')
+        assert.equal(semanticValue(set, 'size.footer-height'), '82px')
+    })
+
+    it('use Comfortaa as the base font', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'fontFamily.base'), 'Comfortaa, sans-serif')
+    })
+})

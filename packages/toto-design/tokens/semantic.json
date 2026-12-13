@@ -1,23 +1,49 @@
 {
-  "$description": "SAMPLE tokens, used as test fixtures for the pipeline. Every value is a reference to a primitive.",
+  "$description": "Semantic tokens of toto-design, approved from the tome audit (see tokens-proposal.md). The only tokens apps and components use. Every value is a reference to a primitive.",
   "color": {
     "$type": "color",
     "text": {
-      "default": { "$value": "{color.cyan.800}" },
-      "muted": { "$value": "{color.black-a50}" }
+      "default": { "$value": "{color.black}" },
+      "secondary": { "$value": "{color.black-a70}" },
+      "muted": { "$value": "{color.black-a50}" },
+      "inverse": { "$value": "{color.white}" },
+      "inverse-muted": { "$value": "{color.white-a50}" },
+      "brand": { "$value": "{color.cyan.900}" },
+      "accent": { "$value": "{color.cyan.200}" },
+      "on-action": { "$value": "{color.cyan.100}" },
+      "highlight": { "$value": "{color.lime.200}" },
+      "error": { "$value": "{color.red.600}" }
     },
     "surface": {
-      "card": { "$value": "{color.white}" },
-      "page": { "$value": "{color.cyan.50}" }
-    },
-    "border": {
-      "subtle": { "$value": "{color.black-a50}" }
+      "page": { "$value": "{color.brand}" },
+      "card": { "$value": "{color.cyan.400}" },
+      "light": { "$value": "{color.cyan.200}" },
+      "highlight": { "$value": "{color.lime.200}" },
+      "subtle": { "$value": "{color.cyan-700-a20}" },
+      "translucent": { "$value": "{color.cyan-800-a60}" },
+      "shade": { "$value": "{color.black-a10}" },
+      "glass": { "$value": "{color.white-a30}" },
+      "transparent": { "$value": "{color.transparent}" }
     },
     "action": {
-      "primary": { "$value": "{color.cyan.800}" }
+      "primary": { "$value": "{color.cyan.800}" },
+      "secondary": { "$value": "{color.cyan.700}" },
+      "dark": { "$value": "{color.cyan.950}" },
+      "danger": { "$value": "{color.red.600}" }
+    },
+    "border": {
+      "default": { "$value": "{color.cyan.800}" },
+      "medium": { "$value": "{color.cyan.600}" },
+      "light": { "$value": "{color.cyan.300}" },
+      "subtle": { "$value": "{color.cyan-500-a30}" },
+      "highlight": { "$value": "{color.lime.200}" },
+      "inverse": { "$value": "{color.white-a40}" }
     },
     "status": {
-      "error": { "$value": "{color.red-600}" }
+      "error": { "$value": "{color.red.600}" },
+      "error-strong": { "$value": "{color.red.800}" },
+      "success": { "$value": "{color.lime.500}" },
+      "info": { "$value": "{color.blue.800}" }
     }
   },
   "fontFamily": {
@@ -26,40 +52,82 @@
   },
   "fontSize": {
     "$type": "dimension",
+    "xs": { "$value": "{fontSize.8}" },
+    "sm": { "$value": "{fontSize.10}" },
     "base": { "$value": "{fontSize.12}" },
-    "lg": { "$value": "{fontSize.16}" }
+    "lg": { "$value": "{fontSize.14}" },
+    "xl": { "$value": "{fontSize.16}" },
+    "2xl": { "$value": "{fontSize.20}" },
+    "3xl": { "$value": "{fontSize.24}" },
+    "4xl": { "$value": "{fontSize.36}" }
   },
   "fontWeight": {
     "$type": "fontWeight",
-    "strong": { "$value": "{fontWeight.600}" }
+    "medium": { "$value": "{fontWeight.500}" },
+    "semibold": { "$value": "{fontWeight.600}" },
+    "bold": { "$value": "{fontWeight.700}" }
   },
   "lineHeight": {
     "$type": "number",
-    "normal": { "$value": "{lineHeight.150}" }
+    "none": { "$value": "{lineHeight.100}" },
+    "tight": { "$value": "{lineHeight.125}" },
+    "snug": { "$value": "{lineHeight.1375}" },
+    "relaxed": { "$value": "{lineHeight.1625}" }
   },
   "spacing": {
     "$type": "dimension",
-    "2": { "$value": "{spacing.8}" },
-    "4": { "$value": "{spacing.16}" }
+    "0": { "$value": "{spacing.0px}" },
+    "px": { "$value": "{spacing.1px}" },
+    "0-5": { "$value": "{spacing.2px}" },
+    "1": { "$value": "{spacing.4px}" },
+    "1-5": { "$value": "{spacing.6px}" },
+    "2": { "$value": "{spacing.8px}" },
+    "2-5": { "$value": "{spacing.10px}" },
+    "3": { "$value": "{spacing.12px}" },
+    "3-5": { "$value": "{spacing.14px}" },
+    "4": { "$value": "{spacing.16px}" },
+    "5": { "$value": "{spacing.20px}" },
+    "6": { "$value": "{spacing.24px}" },
+    "7": { "$value": "{spacing.28px}" },
+    "8": { "$value": "{spacing.32px}" },
+    "10": { "$value": "{spacing.40px}" },
+    "12": { "$value": "{spacing.48px}" },
+    "14": { "$value": "{spacing.56px}" },
+    "16": { "$value": "{spacing.64px}" }
   },
   "radius": {
     "$type": "dimension",
-    "md": { "$value": "{radius.6}" }
+    "sm": { "$value": "{radius.4px}" },
+    "md": { "$value": "{radius.6px}" },
+    "lg": { "$value": "{radius.8px}" },
+    "xl": { "$value": "{radius.12px}" },
+    "2xl": { "$value": "{radius.16px}" },
+    "3xl": { "$value": "{radius.24px}" },
+    "full": { "$value": "{radius.9999px}" }
   },
   "shadow": {
     "$type": "shadow",
-    "card": { "$value": "{shadow.sm}" }
+    "sm": { "$value": "{shadow.elevation-1}" },
+    "md": { "$value": "{shadow.elevation-2}" },
+    "lg": { "$value": "{shadow.elevation-3}" }
   },
   "zIndex": {
     "$type": "number",
-    "header": { "$value": "{zIndex.50}" }
+    "base": { "$value": "{zIndex.0}" },
+    "raised": { "$value": "{zIndex.1}" },
+    "raised-2": { "$value": "{zIndex.2}" },
+    "sticky": { "$value": "{zIndex.10}" },
+    "overlay": { "$value": "{zIndex.40}" },
+    "modal": { "$value": "{zIndex.50}" }
   },
   "breakpoint": {
     "$type": "dimension",
-    "md": { "$value": "{breakpoint.768}" }
+    "md": { "$value": "{breakpoint.768}" },
+    "lg": { "$value": "{breakpoint.1024}" }
   },
   "size": {
     "$type": "dimension",
-    "headerHeight": { "$value": "{size.56}" }
+    "header-height": { "$value": "{size.56}" },
+    "footer-height": { "$value": "{size.82}" }
   }
 }

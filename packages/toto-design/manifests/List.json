@@ -1,0 +1,41 @@
+{
+  "name": "List",
+  "family": "Containers",
+  "purpose": "A vertical list of ListItems, with a loading state and an empty state.",
+  "whenToUse": [
+    "Several items of the same kind, one per row: sources, words, topics, settings.",
+    "A list that loads its data and can be empty."
+  ],
+  "whenNotToUse": [
+    { "when": "You group unrelated content in a block.", "useInstead": "Card" },
+    { "when": "You only stack elements with a gap.", "useInstead": "Stack" }
+  ],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The ListItems. Map your data to ListItems in the app." },
+    { "name": "loading", "type": "boolean", "required": false, "default": "false", "description": "Shows three skeleton rows instead of the items, announced as busy." },
+    { "name": "loadingLabel", "type": "string", "required": false, "default": "'Loading'", "description": "What screen readers announce while loading. Pass it in the language of the app." },
+    { "name": "empty", "type": "ReactNode", "required": false, "description": "Shown when there are no items and it is not loading. No default text: pass it in the language of the app." },
+    { "name": "dividers", "type": "boolean", "required": false, "default": "false", "description": "Draws a line between items instead of a gap." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Map your data to ListItems: <List>{items.map(item => <ListItem key={item.id} … />)}</List>.",
+    "Pass loading while fetching, and empty for the no-data case, in the language of the app.",
+    "Give every ListItem a stable key."
+  ],
+  "donts": [
+    "Do not show a spinner instead of the list: use loading, which shows skeleton rows.",
+    "Do not render an empty <List> without an empty state when the data can be empty."
+  ],
+  "migration": [
+    { "from": "`<TotoList items={items} loading={loading} />`", "to": "`<List loading={loading}>{items.map(item => <ListItem key={item.id} icon={<Icon src={item.icon.src} />} title={item.title} subtitle={item.subtitle} onClick={item.onClick} />)}</List>`" },
+    { "from": "`TotoListItem.icon.color`", "to": "`<Icon src={…} color=\"…\" />` with a text color token, or nothing to follow the row color" },
+    { "from": "A hand-written `div` of rows with `flex flex-col gap-2`", "to": "`<List>` with `ListItem`s" }
+  ],
+  "examples": [
+    { "title": "Clickable rows from data", "file": "ListBasic.tsx" },
+    { "title": "Loading and empty", "file": "ListStates.tsx" },
+    { "title": "Custom rows and dividers", "file": "ListCustomRows.tsx" }
+  ]
+}

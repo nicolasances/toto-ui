@@ -1,0 +1,38 @@
+{
+  "name": "ListItem",
+  "family": "Containers",
+  "purpose": "One row of a List: an icon, a title, a subtitle, trailing content and an optional click.",
+  "whenToUse": [
+    "A row of a List."
+  ],
+  "whenNotToUse": [
+    { "when": "The row is not inside a List.", "useInstead": "Row, or a Card" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "required": true, "description": "The main text, on one line, cut with an ellipsis when too long." },
+    { "name": "subtitle", "type": "string", "required": false, "description": "A second, smaller line. It wraps." },
+    { "name": "icon", "type": "ReactNode", "required": false, "description": "An Icon, shown in a round frame before the text." },
+    { "name": "leading", "type": "ReactNode", "required": false, "description": "Any element before the text, without the frame, e.g. an avatar. Ignored when icon is set." },
+    { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown at the end of the row: a count, a chevron Icon, or a Button in a non-clickable row." },
+    { "name": "children", "type": "ReactNode", "required": false, "description": "Free content under the title and subtitle, for custom rows." },
+    { "name": "onClick", "type": "() => void", "required": false, "description": "Makes the row a real button inside the list item (Enter, Space, focus ring, pressed feedback)." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the list item." }
+  ],
+  "variants": [],
+  "dos": [
+    "Use icon for an Icon: it gets the round frame of Toto lists.",
+    "Use leading for an avatar or anything that should not be framed.",
+    "Put row actions in trailing of a non-clickable row."
+  ],
+  "donts": [
+    "Do not put a Button or a link inside a clickable row: a button cannot contain another one.",
+    "Do not use ListItem outside a List: it is a list item."
+  ],
+  "migration": [
+    { "from": "`TotoListItem` `{ id, icon: { src, alt }, title, subtitle, onClick }`", "to": "`<ListItem key={id} icon={<Icon src={src} />} title={title} subtitle={subtitle} onClick={onClick} />` (the title already names the row, so the icon is decorative)" }
+  ],
+  "examples": [
+    { "title": "Clickable rows from data", "file": "ListBasic.tsx" },
+    { "title": "Custom rows and dividers", "file": "ListCustomRows.tsx" }
+  ]
+}

@@ -7,26 +7,101 @@
     "A toggle that is on or off: use variant 'filled' when it is on, with aria-pressed."
   ],
   "whenNotToUse": [
-    { "when": "Clicking goes to another page.", "useInstead": "a link (Button cannot render as a link yet)" },
-    { "when": "You only show an icon, with nothing to click.", "useInstead": "Icon" }
+    {
+      "when": "Clicking goes to another page.",
+      "useInstead": "a link (Button cannot render as a link yet)"
+    },
+    {
+      "when": "You only show an icon, with nothing to click.",
+      "useInstead": "Icon"
+    }
   ],
   "props": [
-    { "name": "icon", "type": "ReactNode", "required": false, "description": "The icon, usually an Icon. Required when there is no label: the button is then round." },
-    { "name": "label", "type": "string", "required": false, "description": "The text of the button. With a label the button is a pill, with the icon before the label." },
-    { "name": "aria-label", "type": "string", "required": false, "description": "What the button does, for screen readers. Required when there is no label (the type enforces it)." },
-    { "name": "onClick", "type": "() => void", "required": false, "description": "Called on click. Not called while disabled or loading." },
-    { "name": "variant", "type": "'primary' | 'filled' | 'ghost'", "required": false, "default": "'primary'", "description": "Emphasis: lime outline, lime fill, or no border." },
-    { "name": "size", "type": "'s' | 'm'", "required": false, "default": "'m'", "description": "Icon size 16px or 24px, with the label size to match." },
-    { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the button and blocks clicks." },
-    { "name": "loading", "type": "boolean", "required": false, "default": "false", "description": "Shows a ring around the button, blocks clicks and announces it as busy. The size does not change." },
-    { "name": "aria-pressed", "type": "boolean", "required": false, "description": "For a toggle: whether it is on." },
-    { "name": "type", "type": "'button' | 'submit' | 'reset'", "required": false, "default": "'button'", "description": "The HTML button type. 'button' never submits a form." },
-    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The icon, usually an Icon. Required when there is no label: the button is then round."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "The text of the button. With a label the button is a pill, with the icon before the label."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "What the button does, for screen readers. Required when there is no label (the type enforces it)."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Called on click. Not called while disabled or loading."
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'filled' | 'ghost'",
+      "required": false,
+      "default": "'primary'",
+      "description": "Emphasis: lime outline, lime fill, or no border."
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'm'",
+      "required": false,
+      "default": "'m'",
+      "description": "Icon size 16px or 24px, with the label size to match."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Fades the button and blocks clicks."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows a ring around the button, blocks clicks and announces it as busy. The size does not change."
+    },
+    {
+      "name": "aria-pressed",
+      "type": "boolean",
+      "required": false,
+      "description": "For a toggle: whether it is on."
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "required": false,
+      "default": "'button'",
+      "description": "The HTML button type. 'button' never submits a form."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
   ],
   "variants": [
-    { "name": "primary", "description": "Lime outline and lime icon. The default, for most actions." },
-    { "name": "filled", "description": "Lime fill and dark icon. The main action of a screen, or a toggle that is on." },
-    { "name": "ghost", "description": "No border, cyan icon, fades on hover. Secondary actions and dense places." }
+    {
+      "name": "primary",
+      "description": "Lime outline and lime icon. The default, for most actions."
+    },
+    {
+      "name": "filled",
+      "description": "Lime fill and dark icon. The main action of a screen, or a toggle that is on."
+    },
+    {
+      "name": "ghost",
+      "description": "No border, cyan icon, fades on hover. Secondary actions and dense places."
+    }
   ],
   "dos": [
     "Give every icon-only button an aria-label.",
@@ -39,10 +114,72 @@
     "Do not navigate with onClick and router.push when a link would do.",
     "Do not pass a size or color through className: use size and variant."
   ],
+  "migration": [
+    {
+      "from": "`RoundButton` (toto-react `type=\"primary\"`, or tome's without flags)",
+      "to": "`Button` (`variant=\"primary\"` is the default)"
+    },
+    {
+      "from": "toto-react `RoundButton type=\"filled\"`",
+      "to": "`Button variant=\"filled\"`"
+    },
+    {
+      "from": "toto-react `RoundButton type=\"filledSecondary\"`",
+      "to": "`Button variant=\"filled\"`"
+    },
+    {
+      "from": "toto-react `RoundButton type=\"secondary\"` or `type=\"menu\"`",
+      "to": "`Button variant=\"ghost\"`"
+    },
+    {
+      "from": "tome `RoundButton secondary`, `slim` or `dark`",
+      "to": "`Button variant=\"ghost\"`"
+    },
+    {
+      "from": "`size=\"xs\"`",
+      "to": "`size=\"s\"`"
+    },
+    {
+      "from": "`size=\"car\"`",
+      "to": "`size=\"m\"` (car mode is no longer a size)"
+    },
+    {
+      "from": "`svgIconPath={{ src, alt }}`",
+      "to": "`icon={<Icon src={src} />}` and `aria-label={alt}`"
+    },
+    {
+      "from": "`svgIconPath={{ src, alt, color }}`",
+      "to": "Drop the color: the icon takes the button's color. Use `<Icon color=\"…\" />` only if it must differ."
+    },
+    {
+      "from": "`icon={<SomeSvg />}` (inline SVG component)",
+      "to": "Same `icon={<SomeSvg />}`, plus an `aria-label`: the SVG fills the icon slot and takes the button's color"
+    },
+    {
+      "from": "tome `TextButton label=\"…\"`",
+      "to": "`Button label=\"…\"`"
+    },
+    {
+      "from": "A clickable `div` with a border, a label and a `RoundButton` inside",
+      "to": "`Button label=\"…\" icon={<Icon src=\"…\" />}`"
+    }
+  ],
   "examples": [
-    { "title": "Variants and sizes", "file": "ButtonVariants.tsx" },
-    { "title": "With a label", "file": "ButtonWithLabel.tsx" },
-    { "title": "Disabled and loading", "file": "ButtonStates.tsx" },
-    { "title": "Toggle", "file": "ButtonToggle.tsx" }
+    {
+      "title": "Variants and sizes",
+      "file": "ButtonVariants.tsx"
+    },
+    {
+      "title": "With a label",
+      "file": "ButtonWithLabel.tsx"
+    },
+    {
+      "title": "Disabled and loading",
+      "file": "ButtonStates.tsx"
+    },
+    {
+      "title": "Toggle",
+      "file": "ButtonToggle.tsx"
+    }
   ]
 }

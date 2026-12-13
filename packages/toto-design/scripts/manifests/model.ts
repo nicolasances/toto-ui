@@ -25,6 +25,12 @@ export interface ExampleRef {
     file: string            // The file name in examples/, e.g. 'StackBasic.tsx'.
 }
 
+/** How one usage of an older component (toto-react, tome) is written with this component. */
+export interface MigrationRule {
+    from: string            // The old usage, in markdown, e.g. '`RoundButton type="filled"`'.
+    to: string              // The new usage, in markdown, e.g. '`Button variant="filled"`'.
+}
+
 /** The documentation of one component, as stored in manifests/<Component>.json. */
 export interface ComponentManifest {
     name: string                        // The exported name of the component.
@@ -37,4 +43,5 @@ export interface ComponentManifest {
     dos: string[]                       // Things to do.
     donts: string[]                     // Things not to do.
     examples: ExampleRef[]              // The examples, which are real .tsx files.
+    migration?: MigrationRule[]         // How older components map to this one. Only for components that replace existing ones.
 }

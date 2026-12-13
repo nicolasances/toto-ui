@@ -33,6 +33,26 @@ describe('AgentsMdGenerator', () => {
         assert.ok(text.indexOf('**Row**') < text.indexOf('**Stack**'))
     })
 
+    it('lists how to migrate from older components, per component', () => {
+        const button = { ...manifestOf('Button', 'The button.'), migration: [{ from: '`RoundButton type="filled"`', to: '`Button variant="filled"`' }] }
+
+        const text = new AgentsMdGenerator().generate([manifestOf('Stack', 's'), button])
+
+        assert.match(text, /## Migrating from older components/)
+        assert.match(text, /### Button\n\n\| Before \| After \|\n\|[-|\s]+\|\n\| `RoundButton type="filled"` \| `Button variant="filled"` \|/)
+        assert.doesNotMatch(text, /### Stack/)
+    })
+
+    it('escapes pipes in migration entries, so a union type does not break the table', () => {
+        const button = { ...manifestOf('Button', 'The button.'), migration: [{ from: "`size: 'xs' | 's'`", to: "`size='s'`" }] }
+
+        assert.match(new AgentsMdGenerator().generate([button]), /\| `size: 'xs' \\\| 's'` \| `size='s'` \|/)
+    })
+
+    it('has no migration section when no component has a migration table', () => {
+        assert.doesNotMatch(new AgentsMdGenerator().generate([manifestOf('Stack', 's')]), /Migrating/)
+    })
+
     it('says it is generated and must not be edited', () => {
         assert.match(new AgentsMdGenerator().generate([]), /generated/i)
     })

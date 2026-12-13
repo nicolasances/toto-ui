@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Screen, Stack } from 'toto-design'
 import { LiveExample } from '../../../../components/LiveExample'
-import { BulletList, PropsTable } from '../../../../components/ManifestTables'
+import { BulletList, MigrationTable, PropsTable } from '../../../../components/ManifestTables'
 import { PageTitle } from '../../../../components/PageTitle'
 import { Panel } from '../../../../components/Panel'
 import { allManifests, manifestByName } from '../../../../lib/componentManifests'
@@ -47,6 +47,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
                     <Panel title="Variants">
                         <ul className="text-lg">{manifest.variants.map(variant => <li key={variant.name}><strong>{variant.name}</strong>: {variant.description}</li>)}</ul>
                     </Panel>
+                )}
+
+                {manifest.migration && manifest.migration.length > 0 && (
+                    <Panel title="Migrating from older components"><MigrationTable rules={manifest.migration} /></Panel>
                 )}
 
                 <Panel title="Usage">

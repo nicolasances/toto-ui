@@ -1,0 +1,89 @@
+/* The frame of TextInput and TextArea: label, control, message, one under the other. */
+.tds-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-1-5);
+    min-width: 0;
+}
+
+/* The bordered part. The border shows focus (lime) and errors (red), so it is the control, not the input, that is styled. */
+.tds-field__control {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-2);
+    box-sizing: border-box;
+    min-width: 0;
+    color: var(--tds-color-text-brand);
+    --tds-icon-size: var(--tds-size-icon-m);
+    transition: border-color 100ms ease-out;
+}
+
+.tds-field__control--box {
+    padding: var(--tds-spacing-3) var(--tds-spacing-4);
+    border: var(--tds-size-border-thick) solid var(--tds-color-border-light);
+    border-radius: var(--tds-radius-lg);
+}
+
+.tds-field__control--underline {
+    padding: var(--tds-spacing-1) var(--tds-spacing-2);
+    border-bottom: var(--tds-size-border-thick) solid var(--tds-color-border-light);
+}
+
+.tds-field__control--invalid {
+    border-color: var(--tds-color-status-error-strong);
+}
+
+/* Focus wins over the error color, so focus is always visible. The error stays in the message. */
+.tds-field__control:focus-within {
+    border-color: var(--tds-color-border-highlight);
+}
+
+.tds-field__control--disabled {
+    border-color: var(--tds-color-border-medium);
+    color: var(--tds-color-text-subtle);
+    cursor: not-allowed;
+}
+
+/* 16px text at every size: iOS Safari zooms the page on focus below that. */
+.tds-field__input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: var(--tds-color-surface-transparent);
+    font-family: inherit;
+    font-size: var(--tds-font-size-xl);
+    line-height: var(--tds-line-height-snug);
+    color: inherit;
+    touch-action: manipulation;
+}
+
+.tds-field__input::placeholder {
+    color: var(--tds-color-text-accent);
+    opacity: 1;
+}
+
+.tds-field__input:disabled {
+    cursor: not-allowed;
+}
+
+.tds-field__leading,
+.tds-field__trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+}
+
+.tds-field__message {
+    margin: 0;
+    font-size: var(--tds-font-size-base);
+    line-height: var(--tds-line-height-snug);
+    color: var(--tds-color-text-secondary);
+}
+
+.tds-field__message--error {
+    font-weight: var(--tds-font-weight-semibold);
+    color: var(--tds-color-status-error-strong);
+}

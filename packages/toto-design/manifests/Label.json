@@ -1,0 +1,29 @@
+{
+  "name": "Label",
+  "family": "Inputs",
+  "purpose": "A label tied to an input, so clicking it focuses the input and screen readers announce it.",
+  "whenToUse": [
+    "A custom layout that the label prop of TextInput or TextArea does not cover, e.g. one label for a group of small inputs."
+  ],
+  "whenNotToUse": [
+    { "when": "You label a single TextInput or TextArea.", "useInstead": "the label prop of TextInput or TextArea" }
+  ],
+  "props": [
+    { "name": "htmlFor", "type": "string", "required": true, "description": "The id of the input it labels." },
+    { "name": "children", "type": "ReactNode", "required": true, "description": "The text of the label." },
+    { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Shows a required marker. Mark the input required too: the marker is not read out." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Point htmlFor at the id of the input.",
+    "Give the other inputs of a group their own aria-label."
+  ],
+  "donts": [
+    "Do not use a plain text element as a label: it is not tied to the input."
+  ],
+  "migration": [
+    { "from": "shadcn `Label` (`components/ui/label`)", "to": "`Label`, or better the `label` prop of `TextInput` / `TextArea`" }
+  ],
+  "examples": [{ "title": "One label for a group of inputs", "file": "LabelCustomLayout.tsx" }]
+}

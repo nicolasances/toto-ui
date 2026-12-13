@@ -14,13 +14,14 @@ The custom site renders the **same tokens JSON and component manifests that agen
 ## v1 pages
 | Page | Content |
 |------|---------|
+| Home | What the design system is, getting started steps, links to the other pages, the `toto-design` version. |
 | Tokens | Color swatches, type scale, spacing scale, radii, shadows. Generated from `tokens/*.json`. |
 | Components | List of all components, with purpose. |
 | Component | One page per component: live examples, props, variants, do's and don'ts. Generated from the manifest. |
 | Layout | `AppShell` and the layout primitives, shown in a phone-sized frame. |
 | Drift | Latest audit report for the Toto apps. |
 
-The site is built with `toto-design` itself, so it's also a working example of the design system.
+The site is built with `toto-design` itself, so it's also a working example of the design system. Every page is framed by `AppShell`: a sidebar on wide screens and a header on narrow ones, with the navigation generated from the manifests (`apps/ds-site/lib/siteNav.ts`). See [F04, section 8](features/F04-app-shell-and-layout.md#8-ds-site-built-on-appshell-23).
 
 ## Hosting
 Deployed like the other Toto apps. To be decided when we get there.

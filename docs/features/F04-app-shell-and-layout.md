@@ -106,3 +106,16 @@ Followed by an index: each component's name, purpose and manifest path.
 Other decisions: safe areas use `env(safe-area-inset-*)` and apps must set `viewport-fit=cover`; `AGENTS.md` is generated into the package by the build and not committed; media queries in component CSS are written as `token(breakpoint.lg)` and resolved by the build; `Screen` is 80vw at `xl` and 60vw at `2xl`.
 
 Still to verify by hand before merge: side-by-side comparison with `tome`, and a real iPhone with a notch running the site as a PWA.
+
+## 8. `ds-site` built on `AppShell` (#23)
+
+The site itself now uses the components it documents.
+
+| # | Decision | Notes |
+|---|----------|-------|
+| 1 | Two route groups in `apps/ds-site/app` | `(site)` pages get the frame from `(site)/layout.tsx`. `(bare)` holds the `AppShell` frames shown in the Layout page's iframes and the token test page, which must not be framed. |
+| 2 | Site frame = `AppShell` with `sidebar` and `header`, no footer | Background `surface.page`. Sidebar from `lg` up, header below. |
+| 3 | Navigation built from the manifests | `lib/siteNav.ts` (unit tested): the site name is the link home, then Tokens, Layout, Components; the sidebar also lists every component. Plain links until F09's `SideMenu`. |
+| 4 | Pages use `Screen` + `Stack`, blocks use `Panel` | `Panel` is a `Section` on `surface-light`: dark text on the light panel, white page titles on cyan. Only semantic token classes, no Tailwind defaults. |
+| 5 | Live example box height | `calc(var(--tds-spacing-16) * 6)` in `globals.css`. The preset replaces Tailwind's spacing scale, so `h-96` generated nothing. |
+| 6 | `AppShell` sidebar rules use child combinators (0.2.4) | With descendant selectors, a shell with a sidebar hid the header of an `AppShell` nested in it. |

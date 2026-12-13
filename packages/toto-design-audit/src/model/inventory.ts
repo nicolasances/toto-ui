@@ -1,5 +1,5 @@
 /** Version of the `inventory.json` structure. Bump it on any breaking change to the format documented in the README. */
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 
 /** Every kind of visual value the audit collects. The order is the order used in the inventory and in the report. */
 export const VALUE_KINDS = ['color', 'fontSize', 'fontWeight', 'fontFamily', 'lineHeight', 'spacing', 'size', 'radius', 'border', 'shadow', 'opacity', 'zIndex', 'breakpoint', 'transitionDuration'] as const
@@ -124,6 +124,37 @@ export interface Problem {
     explanation: string;        // A short explanation, with where the variable is used when that matters.
 }
 
+/** Where a component comes from. */
+export type ComponentSource = 'local' | 'toto-react' | 'shadcn'
+
+/** One component candidate: defined in the app, or imported from a shared source. */
+export interface ComponentEntry {
+    name: string;               // The component name. For a shadcn component it is the name of its file, e.g. `button`.
+    source: ComponentSource;    // `local` when defined in the app, `toto-react` when imported from that package, `shadcn` when it lives in the `components/ui` folder.
+    file?: string;              // Path of the file defining it, relative to the scanned repo. Absent for `toto-react`.
+    importCount: number;        // Number of distinct files that import it. Equals `importedBy.length`.
+    importedBy: string[];       // The files that import it, sorted.
+}
+
+/** One member of a duplicate group. */
+export interface DuplicateMember {
+    name: string;               // As in the component entry.
+    source: ComponentSource;    // As in the component entry.
+    file?: string;              // As in the component entry.
+}
+
+/** Components whose names are similar. Only the names are compared: it is a lead to look at, not a verdict. */
+export interface DuplicateGroup {
+    key: string;                        // The words the names have in common, e.g. `progress bar`.
+    members: DuplicateMember[];         // At least two, sorted by source, name and file.
+}
+
+/** The component candidates of the app. */
+export interface ComponentsInventory {
+    candidates: ComponentEntry[];       // Sorted by number of importing files (descending), then name, source and file.
+    duplicateGroups: DuplicateGroup[];  // Components with similar names, sorted by key.
+}
+
 /** The inventory written to `inventory.json`. */
 export interface Inventory {
     schemaVersion: number;                          // See `SCHEMA_VERSION`.
@@ -135,5 +166,6 @@ export interface Inventory {
     classNames: ClassNameEntry[];                   // Raw class names of the app sorted by count (descending) then name.
     tailwind: TailwindStatus;                       // Whether the Tailwind classes were resolved to the values in `values`.
     dependencies: DependencyValues[];               // Values from the Tailwind classes in dependencies, per package sorted by name. Not counted in `values`.
+    components: ComponentsInventory;                // Components defined in the app or imported from `toto-react` or shadcn, with import counts and name-similar groups.
     unresolved: UnresolvedEntry[];                  // Everything that could not be read, sorted by file and line.
 }

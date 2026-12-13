@@ -1,4 +1,4 @@
-import { ClassOrigin, SourceKind, TailwindStatus, ValueKind } from './inventory.js'
+import { ClassOrigin, ComponentsInventory, SourceKind, TailwindStatus, ValueKind } from './inventory.js'
 
 /** One value found in a file, before aggregation. */
 export interface Observation {
@@ -54,6 +54,22 @@ export interface UnresolvedItem {
     snippet?: string;       // The source text involved.
 }
 
+/** A React component defined in a file. */
+export interface ComponentDefinition {
+    name: string;           // The name of the function, class or constant.
+    file: string;           // Path relative to the scanned repo.
+    line: number;           // 1-based line number.
+    exportedAs: string[];   // The names the module exports it under; `default` for the default export. Empty when it is not exported.
+}
+
+/** One import declaration found in a file. */
+export interface ModuleImport {
+    file: string;           // Path of the importing file, relative to the scanned repo.
+    line: number;           // 1-based line number.
+    specifier: string;      // The module as written, e.g. `./Button` or `toto-react`.
+    names: string[];        // What is imported: `default`, `*` for a namespace, or the exported names. Type-only imports are left out.
+}
+
 /** Everything the collectors found in one or more files, before aggregation into the inventory. */
 export class Collection {
 
@@ -63,7 +79,10 @@ export class Collection {
     readonly unresolved: UnresolvedItem[] = []
     readonly variableReferences: VariableReference[] = []
     readonly themeBlocks: ThemeBlock[] = []
+    readonly componentDefinitions: ComponentDefinition[] = []
+    readonly moduleImports: ModuleImport[] = []
     readonly stringWords: Set<string> = new Set()       // Every whitespace separated word of the string literals in the components. Tells what the code can set, e.g. the class `dark`.
+    components: ComponentsInventory = { candidates: [], duplicateGroups: [] }     // Set by the component analysis. Merging does not carry it over.
     tailwind: TailwindStatus = { status: 'not-installed' }      // Set by the Tailwind resolution. Merging does not carry it over.
 
     /**
@@ -79,6 +98,8 @@ export class Collection {
         this.unresolved.push(...other.unresolved)
         this.variableReferences.push(...other.variableReferences)
         this.themeBlocks.push(...other.themeBlocks)
+        this.componentDefinitions.push(...other.componentDefinitions)
+        this.moduleImports.push(...other.moduleImports)
         for (const word of other.stringWords) this.stringWords.add(word)
     }
 }

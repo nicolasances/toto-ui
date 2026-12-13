@@ -20,7 +20,7 @@ describe('OutputWriter', () => {
 
         await new OutputWriter().write(inventory, join(folder, 'repo'), outputFolder)
 
-        assert.equal(JSON.parse(readFileSync(join(outputFolder, 'inventory.json'), 'utf8')).schemaVersion, 3)
+        assert.equal(JSON.parse(readFileSync(join(outputFolder, 'inventory.json'), 'utf8')).schemaVersion, 4)
         assert.ok(readFileSync(join(outputFolder, 'report.md'), 'utf8').startsWith('# Design audit report'))
     })
 

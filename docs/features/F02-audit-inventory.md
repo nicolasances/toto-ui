@@ -1,6 +1,6 @@
 # F02 – Audit: repo inventory
 
-> **Progress:** 3 of 4 issues implemented (#4, #5, #6). The `toto-design-audit` package, the `<path> [--out]` command, the `inventory.json` format (see the [package README](../../packages/toto-design-audit/README.md)), `report.md`, plain CSS and inline style collection, and raw class name collection are in place, and Tailwind classes are resolved to values through the app's own Tailwind 3 and config, with the values of dependencies in a separate section (`inventory.json` `schemaVersion` 3 adds color clusters, scales and problem flags). Still to do: component candidates.
+> **Status:** Implemented (#4, #5, #6, #7). The `toto-design-audit` package and its `<path> [--out] [--color-threshold]` command produce `inventory.json` (`schemaVersion` 4, see the [package README](../../packages/toto-design-audit/README.md)) and `report.md`: plain CSS, inline style and Tailwind values (resolved through the app's own Tailwind 3 and config), color clusters, scales, problem flags, the values of dependencies in a separate section, and component candidates with import counts and name-similar duplicate groups.
 
 ## 1. Purpose & Scope
 A CLI, `toto-design-audit`, that scans a React / Next.js repo and produces a factual inventory of its visual values and component candidates. It's step 1 of the hybrid extraction described in [extraction and audit](../04-extraction-audit.md): the script produces the facts, and an agent and the user interpret them later (F03).
@@ -55,7 +55,7 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 - Theme blocks (such as `.dark`) that nothing activates.
 
 **Component candidates**
-- Lists every React component with: name, file, number of files that import it, and whether it comes from a shared package (`toto-react`, shadcn's `components/ui`).
+- Lists every React component with: name, file, number of files that import it, and whether it comes from a shared package (`toto-react`, shadcn's `components/ui`, found through `components.json`).
 - Flags likely duplicates by name similarity (for example `RoundButton` defined locally and imported from `toto-react`).
 - The audit doesn't decide what is generic. It provides the facts.
 
@@ -69,6 +69,14 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 | 4 | Separate package from `toto-design` | `toto-design` stays free of parsing dependencies. |
 | 5 | The output folder must be outside the scanned repo | Running from inside the repo with the default `./toto-design-audit/` would write into it. The command stops with an error instead. |
 | 6 | Only the root `.gitignore` is honored | Nested `.gitignore` files are not read. |
+| 7 | Run the app's own Tailwind 3 to resolve classes. Tailwind 4 is not supported for now. | Resolution matches what the app builds. Tailwind 4 stops the Tailwind resolution with a message and the rest of the audit still runs. |
+| 8 | Color clustering at ΔE 3 by default (CIEDE2000), clusters are suggestions only | `values` is never merged or rewritten. Whether to merge is a design decision (F03). |
+| 9 | Sizes are listed as sorted scales, never merged | 11px vs 12px is for a person to decide. |
+| 10 | Values from dependencies go in a separate `dependencies` section | The counts of the app stay its own. |
+| 11 | `inventory.json` carries a `schemaVersion` | Consumers (F03, F11) can detect a format change. Bumped on every breaking change; now 4. |
+| 12 | What cannot be resolved is listed in `unresolved`, never guessed | Same as decision 3, applied to class names and inline values built at runtime. |
+| 13 | Component duplicates are found by name similarity only (last two words of the name) | Cheap and explainable. Visual or structural similarity is out of scope. The audit provides facts: which components are generic is decided in F03 and the component features. |
+| 14 | Imports are resolved through the app's tsconfig `paths` / `baseUrl`. Namespace imports and barrel re-exports are not followed. | Keeps counts honest and simple. A component only reachable through those paths shows fewer imports. |
 
 ## 6. Success Criteria
 
@@ -86,6 +94,6 @@ The first target is `tome`, which is styled mostly with Tailwind classes, so res
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Decided for Tailwind: only Tailwind 3 is supported. The audit runs the app's own installed Tailwind with its config (loaded through `tailwindcss/loadConfig`) on the collected classes (#5). Tailwind 4 stops Tailwind resolution with a message. |
-| 2 | Default color clustering threshold? | Decided (#6): CIEDE2000 ΔE 3, configurable with `--color-threshold`. Alpha is part of the color. Revisit when run on `tome` if the clusters are too loose or too tight. |
-| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Decided (#5): yes, as a separate `dependencies` section per package, for the `node_modules` folders in the Tailwind `content` setting. Their values are not counted in the app's own values. |
+| 1 | Which parsers to use for CSS and TSX, and how to load a repo's Tailwind config (Tailwind 3 vs 4)? | Closed. Decided for CSS and TSX: PostCSS and the TypeScript compiler API. Decided for Tailwind: only Tailwind 3 is supported. The audit runs the app's own installed Tailwind with its config (loaded through `tailwindcss/loadConfig`) on the collected classes (#5). Tailwind 4 stops Tailwind resolution with a message. |
+| 2 | Default color clustering threshold? | Closed. Decided (#6): CIEDE2000 ΔE 3, configurable with `--color-threshold`. Alpha is part of the color. Revisit when run on `tome` if the clusters are too loose or too tight. |
+| 3 | Should the inventory include values from `toto-react`'s components as used by the app (inside `node_modules`)? | Closed. Decided (#5): yes, as a separate `dependencies` section per package, for the `node_modules` folders in the Tailwind `content` setting. Their values are not counted in the app's own values. |

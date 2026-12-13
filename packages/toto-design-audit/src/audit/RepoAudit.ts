@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { ComponentAnalyzer } from '../components/ComponentAnalyzer.js'
 import { CssCollector } from '../collect/CssCollector.js'
 import { TsxCollector } from '../collect/TsxCollector.js'
 import { InventoryBuilder } from '../inventory/InventoryBuilder.js'
@@ -16,6 +17,7 @@ export class RepoAudit {
     private readonly scanner = new RepoScanner()
     private readonly cssCollector = new CssCollector()
     private readonly tsxCollector = new TsxCollector()
+    private readonly componentAnalyzer = new ComponentAnalyzer()
     private readonly tailwindResolver = new TailwindResolver()
     private readonly inventoryBuilder = new InventoryBuilder()
 
@@ -41,6 +43,7 @@ export class RepoAudit {
         for (const file of files.css) await this.collectFile(root, file, collection, (path, text) => this.cssCollector.collect(path, text))
         for (const file of files.components) await this.collectFile(root, file, collection, (path, text) => this.tsxCollector.collect(path, text))
 
+        collection.components = this.componentAnalyzer.analyze(collection, root, files.components)
         collection.tailwind = await this.tailwindResolver.resolve(root, collection)
 
         return this.inventoryBuilder.build(collection, options)

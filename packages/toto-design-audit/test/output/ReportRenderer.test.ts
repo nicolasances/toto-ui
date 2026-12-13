@@ -136,4 +136,29 @@ describe('ReportRenderer', () => {
             assert.match(report, /## Problems \(0\)\n\nNone found\./)
         })
     })
+
+    it('lists components sorted as in the inventory with source, file, import count, and the duplicate groups', () => {
+        const collection = new Collection()
+        collection.components = {
+            candidates: [
+                { name: 'RoundButton', source: 'local', file: 'components/RoundButton.tsx', importCount: 2, importedBy: ['a.tsx', 'b.tsx'] },
+                { name: 'RoundButton', source: 'toto-react', importCount: 1, importedBy: ['a.tsx'] },
+            ],
+            duplicateGroups: [{ key: 'round button', members: [{ name: 'RoundButton', source: 'local', file: 'components/RoundButton.tsx' }, { name: 'RoundButton', source: 'toto-react' }] }],
+        }
+
+        const report = new ReportRenderer().render(new InventoryBuilder().build(collection))
+
+        assert.match(report, /## Components \(2\)/)
+        assert.match(report, /\| `RoundButton` \| local \| `components\/RoundButton\.tsx` \| 2 \|/)
+        assert.match(report, /\| `RoundButton` \| toto-react \| — \| 1 \|/)
+        assert.match(report, /### Likely duplicates \(1\)/)
+        assert.match(report, /- \*\*round button\*\*: local `RoundButton` \(`components\/RoundButton\.tsx`\), toto-react `RoundButton`/)
+    })
+
+    it('says when there are no components', () => {
+        const report = new ReportRenderer().render(new InventoryBuilder().build(new Collection()))
+
+        assert.match(report, /## Components \(0\)\n\nNone found\./)
+    })
 })

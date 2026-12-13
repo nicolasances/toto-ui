@@ -40,6 +40,7 @@ export class InventoryBuilder {
             classNames: this.buildClassNames(collection),
             tailwind: collection.tailwind,
             dependencies: this.buildDependencies(collection.observations),
+            components: collection.components,
             unresolved: [...collection.unresolved].sort((a, b) => compareText(a.file, b.file) || a.line - b.line || compareText(a.reason, b.reason)),
         }
     }

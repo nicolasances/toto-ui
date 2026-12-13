@@ -7,6 +7,11 @@ body {
     --tds-font-family-base: var(--font-comfortaa), sans-serif;
 }
 
+/* The box of a live example. Its height is derived from the spacing scale: the preset has no spacing step this large, so h-96 would generate nothing. */
+.ds-example {
+    height: calc(var(--tds-spacing-16) * 6);
+}
+
 /* A live example fills its box, so AppShell is as high as the box and not as the window. */
 .ds-example .tds-app-shell {
     height: 100%;

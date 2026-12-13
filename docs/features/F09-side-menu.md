@@ -44,5 +44,5 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 
 | # | Question | Notes |
 |---|----------|-------|
-| 1 | Does `AppShell` (F04) provide a slot for the side menu, or does the app place it? | Same question as F04. |
+| 1 | ~~Does `AppShell` (F04) provide a slot for the side menu, or does the app place it?~~ | Answered in F04: `AppShell` has a `sidebar` slot (full-height column from `lg` up). F09 provides the content. `ds-site`'s sidebar uses plain links (#23); F09 switches it to `SideMenu`. |
 | 2 | Do toggleable items stay in the menu, or become a general `Switch` primitive? | |

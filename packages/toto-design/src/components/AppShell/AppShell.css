@@ -69,11 +69,12 @@
 
 @media (min-width: token(breakpoint.lg)) {
 
-    .tds-app-shell--with-sidebar .tds-app-shell__header {
+    /* Child combinators, so a shell with a sidebar does not change an AppShell nested inside it (as in the docs site's live examples). */
+    .tds-app-shell--with-sidebar > .tds-app-shell__main > .tds-app-shell__header {
         display: none;
     }
 
-    .tds-app-shell--with-sidebar .tds-app-shell__content {
+    .tds-app-shell--with-sidebar > .tds-app-shell__main > .tds-app-shell__content {
         padding-left: 0;
     }
 

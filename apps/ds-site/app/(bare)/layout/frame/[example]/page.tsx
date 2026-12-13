@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
-import AppShellBasic from '../../../../../../packages/toto-design/examples/AppShellBasic'
-import AppShellWithSidebar from '../../../../../../packages/toto-design/examples/AppShellWithSidebar'
+import AppShellBasic from '../../../../../../../packages/toto-design/examples/AppShellBasic'
+import AppShellWithSidebar from '../../../../../../../packages/toto-design/examples/AppShellWithSidebar'
 
 const EXAMPLES = { basic: AppShellBasic, sidebar: AppShellWithSidebar }
 

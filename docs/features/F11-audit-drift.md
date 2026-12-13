@@ -23,7 +23,7 @@ The docs list drift detection as "after v1"; it's in v1 here because F12 and the
 | CLI option | file / path filter | Limit the check to given files (for agents: only the changed files). |
 | Output | drift report (JSON and Markdown) | Findings with location, kind, and suggested replacement. |
 | Exit code | non-zero when drift is found | So agents and, later, CI can act on it. |
-| Site page | Drift | Latest drift report for the Toto apps. |
+| Site page | Drift | Latest drift report for the Toto apps. Add it to the site navigation in `apps/ds-site/lib/siteNav.ts` (#23). |
 
 ### Interface: drift mode
 **Description:** Reuses the scanning and resolution of F02 and reports these kinds of findings:

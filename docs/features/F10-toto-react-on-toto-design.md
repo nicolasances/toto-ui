@@ -21,7 +21,7 @@ Make `toto-react` depend on `toto-design`, so the UI primitives exist in one pla
 | npm release | `toto-react` next minor version | Ships the change with the compatibility exports. |
 
 ### Interface: compatibility exports
-**Description:** Each old export keeps its current props and maps them to the `toto-design` component (for example `RoundButton`'s `type` → `Button`'s emphasis variant). Using one logs a deprecation hint in development, pointing to the `toto-design` replacement.
+**Description:** Each old export keeps its current props and maps them to the `toto-design` component (for example `RoundButton`'s `type` → `Button`'s emphasis variant). The mappings are in the `migration` table of each manifest (see `Button.json`, F05). Car mode is no longer a size: `size="car"` maps to `m`. Using one logs a deprecation hint in development, pointing to the `toto-design` replacement.
 
 **Expected Use Case:** Apps upgrade `toto-react` and keep working. They then switch imports to `toto-design` at their own pace. The compatibility exports are removed in the following major (or minor, pre-1.0) version.
 

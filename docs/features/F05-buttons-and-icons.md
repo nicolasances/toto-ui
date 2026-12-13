@@ -1,5 +1,9 @@
 # F05 – Buttons and icons
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#25), `toto-design` 0.3.0. Still to check by hand: side-by-side with `tome`, keyboard and screen reader use (section 6).
+
 ## 1. Purpose & Scope
 Deliver `Button` and `Icon` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
 
@@ -60,10 +64,27 @@ These replace the most duplicated UI in the Toto apps:
 | 3 | Manifest includes the mapping from old props to new. | |
 | 4 | Site page shows all variants, sizes and states. | |
 
-## 7. Open Questions
+## 7. Decisions on the open questions (implemented, #25)
 
-| # | Question | Notes |
-|---|----------|-------|
-| 1 | Final emphasis variant set: how do `toto-react`'s five types and `tome`'s `dark` / `secondary` / `slim` collapse? | Decide from the audit and the site comparison. |
-| 2 | Does `car` belong in `toto-design` as a size, or is car mode a `toto-react` concern? | `toto-react` has a car mode context. |
-| 3 | Should `Button` also support rendering as a link? | Common need in Next.js apps. |
+Based on a usage count in `tome`: `primary` ~45 uses, `filled` 1, `tome`'s `secondary` 4, `dark` and `slim` 1 each; `toto-react`'s `filledSecondary`, `secondary` and `menu` 0; `TextButton` and shadcn `button` 0.
+
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Final emphasis variant set | Three: `primary` (lime outline, default), `filled` (lime fill, also the "on" state of a toggle with `aria-pressed`), `ghost` (no border). The others map to these in the manifest's migration table. |
+| 2 | `car` size | Dropped: car mode is no longer needed. Sizes are `s` (16px icon) and `m` (24px icon). `car` and `xs` map to `m` and `s`. |
+| 3 | `Button` as a link | Out of scope. `Button` is always a `<button>`. If needed later: an `as` prop taking the app's link component, so `toto-design` doesn't import Next. |
+
+## 8. Other decisions made while building
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Shape follows the content: icon only = round, label = pill. No `shape` prop. | A `shape` prop could contradict the content. |
+| 2 | Icon-only buttons require `aria-label` in the props type, with a development warning as a fallback. | The label can't be forgotten in TypeScript, and JS callers still get told. |
+| 3 | `Button` takes `icon` as a React node; no `svgIconPath` object. | Composition (`icon={<Icon src=… />}`) keeps one input instead of two. |
+| 4 | Pressed, loading, disabled and focus are CSS only. | No state or hooks, so `Button` and `Icon` work in server components. |
+| 5 | `ghost` uses `text.brand` (cyan-900), not `tome`'s cyan-600. | cyan-600 on the cyan page is about 1.3:1 contrast, which is almost invisible. cyan-600 (`text.subtle`) is kept for disabled. |
+| 6 | Disabled uses colors only (no extra opacity); the loading ring is lime. | With both, disabled buttons nearly disappeared and the ring matched the disabled border. |
+| 7 | Round buttons show a spinning arc while loading; pills show a pulsing ring. | Rotating a pill-shaped ring would swing it out of the button. |
+| 8 | `Icon` takes the current color by default (`color` is a typed text color token). Glyph and background are sibling mask layers. | Inside a `Button` the icon follows the variant and state. A child of the masked glyph would be clipped by its mask. |
+| 9 | Manifests take an optional `migration` list (`from`/`to`). | Rendered on the component page and in an `AGENTS.md` section, so people and agents migrate the same way (used by F10). |
+| 10 | New tokens: `size.icon-s`, `size.icon-m`, `size.border-thick`, `color.text.subtle`, `color.border.focus`. | Component CSS has no raw colors or sizes. Transition durations, the pressed scale and opacities are plain values: there are no token groups for them. |

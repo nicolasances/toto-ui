@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { LiveExample } from '../../components/LiveExample'
+import { LiveExample } from '../../../components/LiveExample'
 
 export const metadata = { title: 'Layout - Toto design system' }
 

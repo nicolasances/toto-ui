@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { LiveExample } from '../../../components/LiveExample'
-import { BulletList, PropsTable } from '../../../components/ManifestTables'
-import { allManifests, manifestByName } from '../../../lib/componentManifests'
+import { LiveExample } from '../../../../components/LiveExample'
+import { BulletList, PropsTable } from '../../../../components/ManifestTables'
+import { allManifests, manifestByName } from '../../../../lib/componentManifests'
 
 export const dynamicParams = false
 

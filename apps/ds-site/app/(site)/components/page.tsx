@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { manifestsByFamily } from '../../lib/componentManifests'
+import { manifestsByFamily } from '../../../lib/componentManifests'
 
 export const metadata = { title: 'Components - Toto design system' }
 

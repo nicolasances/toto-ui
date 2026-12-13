@@ -1,8 +1,8 @@
-import { ColorTable } from '../../components/ColorTable'
-import { PrimitiveColors } from '../../components/PrimitiveColors'
-import { BreakpointScale, RadiusScale, ShadowScale, SizeScale, SpacingScale, TypeScale, ZIndexScale } from '../../components/Scales'
-import { TokenSection } from '../../components/TokenSection'
-import { semanticColorGroups, semanticTokens } from '../../lib/tokenCatalog'
+import { ColorTable } from '../../../components/ColorTable'
+import { PrimitiveColors } from '../../../components/PrimitiveColors'
+import { BreakpointScale, RadiusScale, ShadowScale, SizeScale, SpacingScale, TypeScale, ZIndexScale } from '../../../components/Scales'
+import { TokenSection } from '../../../components/TokenSection'
+import { semanticColorGroups, semanticTokens } from '../../../lib/tokenCatalog'
 
 export const metadata = { title: 'Tokens - Toto design system' }
 

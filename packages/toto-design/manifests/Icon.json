@@ -1,0 +1,37 @@
+{
+  "name": "Icon",
+  "family": "Icons",
+  "purpose": "Renders an SVG icon tinted with a token color.",
+  "whenToUse": [
+    "You show an SVG icon on its own, next to text, or inside a Button.",
+    "An icon must take a design system color without editing the SVG."
+  ],
+  "whenNotToUse": [
+    { "when": "The icon is clickable.", "useInstead": "Button, with the Icon as its icon" },
+    { "when": "You show a photo or an illustration in its own colors.", "useInstead": "an img element" }
+  ],
+  "props": [
+    { "name": "src", "type": "string", "required": true, "description": "URL of the SVG file. Its shape is used as a mask, so its own colors do not matter." },
+    { "name": "size", "type": "'s' | 'm'", "required": false, "description": "Icon size token: 's' is 16px, 'm' is 24px. Without it, the icon takes the size of its container (a Button sets it), or 'm'." },
+    { "name": "color", "type": "TextColorToken", "required": false, "description": "A semantic text color, e.g. 'highlight'. Without it, the icon takes the current text color, so inside a Button it follows the button." },
+    { "name": "label", "type": "string", "required": false, "description": "What the icon means. Without it, the icon is decorative and hidden from assistive technology." },
+    { "name": "backgroundSrc", "type": "string", "required": false, "description": "URL of an SVG drawn behind the icon, in the same color." },
+    { "name": "backgroundOpacity", "type": "number", "required": false, "default": "0.2", "description": "Opacity of the background SVG, from 0 to 1." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Give the icon a label when it carries meaning that is not in the text next to it.",
+    "Leave color unset inside a Button, so the icon follows the button's variant and state.",
+    "Keep the SVG files in the app and pass their URL."
+  ],
+  "donts": [
+    "Do not inline SVG markup to color an icon: use Icon.",
+    "Do not pass a Tailwind class or a hex value as color: use a text color token.",
+    "Do not label a decorative icon: it is read out for nothing."
+  ],
+  "examples": [
+    { "title": "Colors, sizes and labels", "file": "IconBasic.tsx" },
+    { "title": "With a background", "file": "IconWithBackground.tsx" }
+  ]
+}

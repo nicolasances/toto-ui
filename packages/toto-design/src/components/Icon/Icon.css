@@ -1,0 +1,30 @@
+/* The box of the icon. A container (Button) can set the size through --tds-icon-size. */
+.tds-icon {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--tds-icon-size, var(--tds-size-icon-m));
+    height: var(--tds-icon-size, var(--tds-size-icon-m));
+}
+
+.tds-icon--s {
+    --tds-icon-size: var(--tds-size-icon-s);
+}
+
+.tds-icon--m {
+    --tds-icon-size: var(--tds-size-icon-m);
+}
+
+/* Each layer is an SVG used as a mask over its color: the glyph, and behind it the optional background, faded by its inline opacity. */
+.tds-icon__glyph,
+.tds-icon__background {
+    position: absolute;
+    inset: 0;
+    background-color: var(--tds-icon-color, currentColor);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+}

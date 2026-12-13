@@ -1,5 +1,9 @@
 # F04 – App shell, layout primitives and the component docs pipeline
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#21). The manual checks in section 7 (comparison with `tome`, real iPhone as PWA) are still to be done.
+
 ## 1. Purpose & Scope
 Deliver the first `toto-design` components, **`AppShell`** and the layout primitives, end-to-end. Because they're the first components, this feature also builds the pipeline every later component flows through:
 

@@ -21,7 +21,7 @@ Supported `$type` values: `color`, `dimension`, `number`, `fontWeight`, `fontFam
 
 The build fails, naming the token, on a broken reference, a circular reference, a raw value in `semantic.json`, an unknown `$type`, a duplicate token, or a missing `fontFamily.base`. Never edit the generated files.
 
-> The tokens in `tokens/` are currently a small **sample set** that serves as test fixtures. The real tokens come with the `propose-tokens` issue. Do not publish this version.
+The tokens were proposed from the audit of `tome` and approved by the maintainer. [`tokens/tokens-proposal.md`](tokens/tokens-proposal.md) records why each token exists and which inventory values it replaces or drops. Primitives and semantic tokens share one name space, so a name can't be used in both files: numeric primitive scales are named by their pixel value (`spacing.16px`), semantic ones follow Tailwind (`spacing.4`).
 
 ## Tailwind 3 preset
 

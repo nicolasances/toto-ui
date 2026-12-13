@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import * as totoDesign from 'toto-design'
 
 /**
@@ -11,6 +12,7 @@ export default function HomePage() {
         <main>
             <h1>Toto design system</h1>
             <p>toto-design is linked from the workspace and currently exports {exportCount} components.</p>
+            <Link href="/tokens">Tokens</Link>
         </main>
     )
 }

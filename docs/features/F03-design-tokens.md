@@ -57,6 +57,8 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 | 7 | Opacity is part of the color, never a modifier | Alpha colors are primitives (`black-a50`) and get a role in the semantic layer (`text.muted`). Colors are `var()` references, so `bg-surface-card/50` generates no class. |
 | 8 | Each app loads Comfortaa itself | The token names the font, a library must not load fonts for every app. The Next.js recipe is in the [package README](../../packages/toto-design/README.md). |
 | 9 | `color.status.*` and `size.*` are CSS variables only, with no preset utility yet | The mapping of status colors to utilities is open for the real tokens. Breakpoints are literal values in the preset because media queries cannot use `var()`. |
+| 10 | Primitive scales are named by pixel value (`spacing.16px`, `radius.9999px`), shadows `elevation-1..3`; semantic scales keep Tailwind / `tome` names (`spacing.4`, `text-base` = 12px) | Primitives and semantic tokens share one name space, and the build refuses duplicates. Keeping `tome`'s class names makes its migration mechanical. |
+| 11 | Real tokens (0.2.0): 3 text levels on light surfaces (black 100/70/50%), 2 on dark (white 100/50%); no `size.*` scale beyond header and footer heights; breakpoints `md` and `lg` only | Approved by the maintainer in [`tokens-proposal.md`](../../packages/toto-design/tokens/tokens-proposal.md), which records every inventory value kept, merged or dropped. |
 
 ## 6. Success Criteria
 

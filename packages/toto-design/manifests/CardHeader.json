@@ -1,0 +1,29 @@
+{
+  "name": "CardHeader",
+  "family": "Containers",
+  "purpose": "The header of a Card: an optional icon, the title as a heading, and optional trailing content.",
+  "whenToUse": [
+    "A Card has a title."
+  ],
+  "whenNotToUse": [
+    { "when": "A block of a page has a title but no card surface.", "useInstead": "Section" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "required": true, "description": "The title of the card." },
+    { "name": "as", "type": "'h2' | 'h3' | 'h4'", "required": false, "default": "'h2'", "description": "The heading level of the title, to fit the outline of the page." },
+    { "name": "icon", "type": "ReactNode", "required": false, "description": "Shown before the title, usually an Icon." },
+    { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown at the end of the header, e.g. a count or a Button." }
+  ],
+  "variants": [],
+  "dos": [
+    "Put it first in the Card.",
+    "Pick the heading level that fits the page: h2 under the page title, h3 inside a titled Section."
+  ],
+  "donts": [
+    "Do not put a Button in trailing when the Card itself is clickable."
+  ],
+  "migration": [
+    { "from": "A hand-written card title row (icon, title, count)", "to": "`<CardHeader title=\"…\" icon={<Icon … />} trailing={…} />`" }
+  ],
+  "examples": [{ "title": "Header with icon and action", "file": "CardWithHeader.tsx" }]
+}

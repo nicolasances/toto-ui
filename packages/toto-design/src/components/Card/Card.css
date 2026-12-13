@@ -1,0 +1,95 @@
+/* One radius and one border width for every variant, so cards line up across screens. */
+.tds-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-3);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border: var(--tds-size-border-thin) solid var(--tds-color-surface-transparent);
+    border-radius: var(--tds-radius-xl);
+    background: var(--tds-color-surface-transparent);
+    color: var(--tds-color-text-brand);
+}
+
+.tds-card--subtle {
+    border-color: var(--tds-color-border-subtle);
+    background: var(--tds-color-surface-subtle);
+}
+
+/* The fill is dark, so its text is light, as in tome's filled cards. */
+.tds-card--filled {
+    background: var(--tds-color-surface-translucent);
+    color: var(--tds-color-text-inverse);
+}
+
+.tds-card--outlined {
+    border-color: var(--tds-color-border-light);
+}
+
+.tds-card--padding-4 {
+    padding: var(--tds-spacing-4);
+}
+
+.tds-card--padding-6 {
+    padding: var(--tds-spacing-6);
+}
+
+/* A clickable card is a button: reset the button look, keep the card look. */
+.tds-card--clickable {
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
+    transition: transform 100ms ease-out, background-color 100ms ease-out, border-color 100ms ease-out;
+}
+
+.tds-card--clickable.tds-card--subtle:hover,
+.tds-card--clickable.tds-card--outlined:hover {
+    background: var(--tds-color-surface-translucent);
+}
+
+.tds-card--clickable.tds-card--filled:hover {
+    border-color: var(--tds-color-border-subtle);
+}
+
+.tds-card--clickable:active {
+    transform: scale(0.98);
+}
+
+.tds-card--clickable:focus-visible {
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus);
+    outline-offset: var(--tds-size-border-thick);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-card--clickable {
+        transition: none;
+    }
+}
+
+.tds-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-2);
+    min-width: 0;
+    --tds-icon-size: var(--tds-size-icon-m);
+}
+
+.tds-card-header__icon,
+.tds-card-header__trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+}
+
+.tds-card-header__title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--tds-font-size-xl);
+    font-weight: var(--tds-font-weight-semibold);
+    line-height: var(--tds-line-height-tight);
+}

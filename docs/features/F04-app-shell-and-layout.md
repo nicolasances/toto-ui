@@ -1,5 +1,9 @@
 # F04 – App shell, layout primitives and the component docs pipeline
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#21). The manual checks in section 7 (comparison with `tome`, real iPhone as PWA) are still to be done.
+
 ## 1. Purpose & Scope
 Deliver the first `toto-design` components, **`AppShell`** and the layout primitives, end-to-end. Because they're the first components, this feature also builds the pipeline every later component flows through:
 
@@ -90,11 +94,15 @@ Followed by an index: each component's name, purpose and manifest path.
 | 5 | Component CSS contains no raw color, size or spacing values. | Checked by reading, and by F11 once it exists. |
 | 6 | The published package contains `AGENTS.md` and the manifests. | |
 
-## 7. Open Questions
+## 7. Decisions on the open questions (implemented, #21)
 
-| # | Question | Notes |
-|---|----------|-------|
-| 1 | Manifest as JSON or as MDX / TS next to the component? | JSON is easiest for agents; TS gives type-checked examples. |
-| 2 | Should `AppShell` handle the side menu / desktop sidebar slot, or is that composed by the app? | `tome` has a `DesktopSidebar`. Relates to F09. |
-| 3 | Where and how is `ds-site` deployed? | The other Toto apps seem to deploy via Terraform on GKE. |
-| 4 | Does the bottom fade color follow the content background automatically? | `tome` hardcodes the background color in the gradient. |
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Manifest format | JSON in `manifests/<Component>.json`, validated against a JSON Schema at build time, with real `.tsx` examples in `examples/` that `tsc` checks and `ds-site` renders live. |
+| 2 | Sidebar in `AppShell`? | Yes, like `tome`: from `lg` up the `sidebar` slot is a full-height left column and the header is hidden. Below `lg` the header shows. Sidebar content stays in F09. |
+| 3 | Deployment of `ds-site` | Out of scope here. `ds-site` builds and runs locally; `npm run build` is the gate. |
+| 4 | Fade color | The shell paints its background through `--tds-app-shell-bg` (default: `surface.page`) and the fade goes from transparent to that variable. |
+
+Other decisions: safe areas use `env(safe-area-inset-*)` and apps must set `viewport-fit=cover`; `AGENTS.md` is generated into the package by the build and not committed; media queries in component CSS are written as `token(breakpoint.lg)` and resolved by the build; `Screen` is 80vw at `xl` and 60vw at `2xl`.
+
+Still to verify by hand before merge: side-by-side comparison with `tome`, and a real iPhone with a notch running the site as a PWA.

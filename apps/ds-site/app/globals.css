@@ -6,3 +6,8 @@
 body {
     --tds-font-family-base: var(--font-comfortaa), sans-serif;
 }
+
+/* A live example fills its box, so AppShell is as high as the box and not as the window. */
+.ds-example .tds-app-shell {
+    height: 100%;
+}

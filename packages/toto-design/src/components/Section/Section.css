@@ -1,0 +1,14 @@
+.tds-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-3);
+    padding-block: var(--tds-spacing-4);
+}
+
+.tds-section__title {
+    margin: 0;
+    font-size: var(--tds-font-size-xl);
+    font-weight: var(--tds-font-weight-semibold);
+    line-height: var(--tds-line-height-tight);
+    color: var(--tds-color-text-default);
+}

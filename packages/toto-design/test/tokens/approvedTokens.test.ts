@@ -61,3 +61,27 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'fontFamily.base'), 'Comfortaa, sans-serif')
     })
 })
+
+describe('approved layout tokens (F04)', () => {
+
+    it('provide the xl and 2xl breakpoints', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'breakpoint.xl'), '1280px')
+        assert.equal(semanticValue(set, 'breakpoint.2xl'), '1536px')
+    })
+
+    it('provide the content widths of tome: 80vw at xl and 60vw at 2xl', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'contentWidth.xl'), '80vw')
+        assert.equal(semanticValue(set, 'contentWidth.2xl'), '60vw')
+    })
+
+    it('provide the sidebar width and the bottom fade height', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'size.sidebar-width'), '240px')
+        assert.ok(semanticValue(set, 'size.bottom-fade-height'))
+    })
+})

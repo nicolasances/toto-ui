@@ -12,7 +12,9 @@ export default function HomePage() {
         <main>
             <h1>Toto design system</h1>
             <p>toto-design is linked from the workspace and currently exports {exportCount} components.</p>
-            <Link href="/tokens">Tokens</Link>
+            <Link href="/tokens">Tokens</Link>{' '}
+            <Link href="/components">Components</Link>{' '}
+            <Link href="/layout">Layout</Link>
         </main>
     )
 }

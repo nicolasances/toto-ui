@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "toto-design-component-manifest",
+  "title": "toto-design component manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "family", "purpose", "whenToUse", "whenNotToUse", "props", "variants", "dos", "donts", "examples"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "family": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "whenToUse": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "whenNotToUse": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "useInstead"],
+        "properties": {
+          "when": { "type": "string", "minLength": 1 },
+          "useInstead": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "required", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" },
+          "default": { "type": "string" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "dos": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "donts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "file"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "pattern": "^[A-Za-z0-9]+\\.tsx$" }
+        }
+      }
+    }
+  }
+}

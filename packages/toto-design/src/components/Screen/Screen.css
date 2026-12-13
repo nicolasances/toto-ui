@@ -1,0 +1,18 @@
+.tds-screen {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: auto;
+    padding: var(--tds-spacing-4);
+}
+
+@media (min-width: token(breakpoint.xl)) {
+    .tds-screen {
+        width: var(--tds-content-width-xl);
+    }
+}
+
+@media (min-width: token(breakpoint.2xl)) {
+    .tds-screen {
+        width: var(--tds-content-width-2xl);
+    }
+}

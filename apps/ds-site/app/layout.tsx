@@ -5,6 +5,9 @@ import './globals.css'
 
 export const metadata = { title: 'Toto design system' }
 
+/** viewport-fit=cover lets AppShell respect the safe areas (notch, home indicator). */
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
+
 const comfortaa = Comfortaa({ subsets: ['latin'], variable: '--font-comfortaa' })
 
 /**

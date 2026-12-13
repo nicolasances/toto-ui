@@ -1,0 +1,35 @@
+{
+  "name": "AppShell",
+  "family": "Layout",
+  "purpose": "The frame of every Toto screen: header, scrolling content, optional footer and optional sidebar.",
+  "whenToUse": [
+    "Every screen of every Toto app starts from AppShell.",
+    "You need a header, a footer or a sidebar that stays in place while the content scrolls."
+  ],
+  "whenNotToUse": [
+    { "when": "You are arranging elements inside a page.", "useInstead": "Stack, Row, Screen or Section" }
+  ],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The content. It fills the remaining height and scrolls on its own, with hidden scrollbars." },
+    { "name": "header", "type": "ReactNode", "required": false, "description": "The header, 56px high plus the top safe area. With a sidebar it is hidden from the lg breakpoint up." },
+    { "name": "footer", "type": "ReactNode", "required": false, "description": "The footer, 82px high plus the bottom safe area. When set, content fades out above it." },
+    { "name": "sidebar", "type": "ReactNode", "required": false, "description": "The sidebar. From the lg breakpoint up it is a full-height left column and replaces the header. Below lg it is hidden." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "with footer", "description": "A bottom fade sits above the footer so content scrolls under it." },
+    { "name": "with sidebar", "description": "At lg and up the sidebar is a left column and the header is hidden. Below lg the header shows." }
+  ],
+  "dos": [
+    "Set viewport-fit=cover in the viewport meta tag of the app, so the safe areas work.",
+    "To change the background, set --tds-app-shell-bg: the bottom fade follows it."
+  ],
+  "donts": [
+    "Do not nest AppShells.",
+    "Do not make the content scroll with a second scroll container: AppShell already scrolls it."
+  ],
+  "examples": [
+    { "title": "Header and footer", "file": "AppShellBasic.tsx" },
+    { "title": "With a sidebar", "file": "AppShellWithSidebar.tsx" }
+  ]
+}

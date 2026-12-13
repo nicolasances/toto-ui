@@ -1,0 +1,25 @@
+{
+  "name": "Section",
+  "family": "Layout",
+  "purpose": "Groups content with a consistent vertical rhythm and an optional title.",
+  "whenToUse": [
+    "A page has several groups of related content.",
+    "A group needs a heading."
+  ],
+  "whenNotToUse": [
+    { "when": "You only need space between elements.", "useInstead": "Stack" }
+  ],
+  "props": [
+    { "name": "title", "type": "string", "required": false, "description": "The heading of the section. Without it the section has no heading." },
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The content of the section." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Use one Section per group of related content."
+  ],
+  "donts": [
+    "Do not use a Section only to add space."
+  ],
+  "examples": [{ "title": "Basic", "file": "SectionBasic.tsx" }]
+}

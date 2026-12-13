@@ -1,0 +1,95 @@
+/* The shell paints its background through --tds-app-shell-bg, so the bottom fade follows it. Override that one variable to change both. */
+.tds-app-shell {
+    display: flex;
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--tds-app-shell-bg, var(--tds-color-surface-page));
+}
+
+.tds-app-shell__main {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tds-app-shell__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: calc(var(--tds-size-header-height) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.tds-app-shell__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.tds-app-shell__content::-webkit-scrollbar {
+    display: none;
+}
+
+.tds-app-shell__footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: calc(var(--tds-size-footer-height) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    background: var(--tds-app-shell-bg, var(--tds-color-surface-page));
+}
+
+/* Sits just above the footer, so content scrolls under it and fades into the background. */
+.tds-app-shell__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tds-size-footer-height) + env(safe-area-inset-bottom));
+    height: var(--tds-size-bottom-fade-height);
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--tds-color-surface-transparent), var(--tds-app-shell-bg, var(--tds-color-surface-page)));
+}
+
+.tds-app-shell__sidebar {
+    display: none;
+}
+
+@media (min-width: token(breakpoint.lg)) {
+
+    .tds-app-shell--with-sidebar .tds-app-shell__header {
+        display: none;
+    }
+
+    .tds-app-shell--with-sidebar .tds-app-shell__content {
+        padding-left: 0;
+    }
+
+    .tds-app-shell__sidebar {
+        display: block;
+        flex: none;
+        box-sizing: border-box;
+        width: calc(var(--tds-size-sidebar-width) + env(safe-area-inset-left));
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+    }
+
+    .tds-app-shell__sidebar::-webkit-scrollbar {
+        display: none;
+    }
+}

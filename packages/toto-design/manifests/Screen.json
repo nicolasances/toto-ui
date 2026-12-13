@@ -1,0 +1,27 @@
+{
+  "name": "Screen",
+  "family": "Layout",
+  "purpose": "Sets the page padding and centers the content, with its width limited on wide screens.",
+  "whenToUse": [
+    "You are building the content of a page, inside AppShell."
+  ],
+  "whenNotToUse": [
+    { "when": "You only need space between elements.", "useInstead": "Stack or Row" },
+    { "when": "You need to group content under a title.", "useInstead": "Section" }
+  ],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The content of the screen." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "xl", "description": "From the xl breakpoint the content is 80vw wide." },
+    { "name": "2xl", "description": "From the 2xl breakpoint the content is 60vw wide." }
+  ],
+  "dos": [
+    "Put one Screen directly inside AppShell for the content of the page."
+  ],
+  "donts": [
+    "Do not nest Screens: the padding and width would apply twice."
+  ],
+  "examples": [{ "title": "Basic", "file": "ScreenBasic.tsx" }]
+}

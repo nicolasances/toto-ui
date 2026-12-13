@@ -1,0 +1,29 @@
+{
+  "name": "Stack",
+  "family": "Layout",
+  "purpose": "Lays children out in a column, with a gap from the spacing scale.",
+  "whenToUse": [
+    "Children go one under the other.",
+    "You need space between children without margins on each of them."
+  ],
+  "whenNotToUse": [
+    { "when": "Children go side by side.", "useInstead": "Row" },
+    { "when": "You need page padding or a centered content width.", "useInstead": "Screen" }
+  ],
+  "props": [
+    { "name": "gap", "type": "SpacingToken", "required": false, "default": "'4'", "description": "Space between children. Only spacing tokens are accepted." },
+    { "name": "align", "type": "'start' | 'center' | 'end' | 'stretch'", "required": false, "default": "'stretch'", "description": "Alignment of children across the column." },
+    { "name": "justify", "type": "'start' | 'center' | 'end' | 'between'", "required": false, "default": "'start'", "description": "Distribution of children along the column." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Use Stack instead of margins on the children.",
+    "Nest Stacks and Rows to build a layout."
+  ],
+  "donts": [
+    "Do not pass a raw size as gap: use a spacing token.",
+    "Do not wrap a single child in a Stack."
+  ],
+  "examples": [{ "title": "Basic", "file": "StackBasic.tsx" }]
+}

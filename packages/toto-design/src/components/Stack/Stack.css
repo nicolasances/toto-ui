@@ -1,0 +1,27 @@
+.tds-stack,
+.tds-row {
+    display: flex;
+    min-width: 0;
+}
+
+.tds-stack {
+    flex-direction: column;
+}
+
+.tds-row {
+    flex-direction: row;
+}
+
+.tds-row--wrap {
+    flex-wrap: wrap;
+}
+
+.tds-align-start { align-items: flex-start; }
+.tds-align-center { align-items: center; }
+.tds-align-end { align-items: flex-end; }
+.tds-align-stretch { align-items: stretch; }
+
+.tds-justify-start { justify-content: flex-start; }
+.tds-justify-center { justify-content: center; }
+.tds-justify-end { justify-content: flex-end; }
+.tds-justify-between { justify-content: space-between; }

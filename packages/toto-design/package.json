@@ -12,7 +12,10 @@
     "access": "public"
   },
   "files": [
-    "dist"
+    "dist",
+    "AGENTS.md",
+    "manifests",
+    "examples"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -25,13 +28,16 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tailwind-preset": "./dist/tailwind-preset.js",
-    "./tokens/*.json": "./dist/tokens/*.json"
+    "./tokens/*.json": "./dist/tokens/*.json",
+    "./manifests/*.json": "./manifests/*.json",
+    "./examples/*": "./examples/*",
+    "./package.json": "./package.json"
   },
   "sideEffects": [
     "**/*.css"
   ],
   "scripts": {
-    "build": "tsup && tsx scripts/build-tokens.ts",
+    "build": "tsup && tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
     "typecheck": "tsc --noEmit",
     "test": "mocha"
   },

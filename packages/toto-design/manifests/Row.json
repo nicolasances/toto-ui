@@ -1,0 +1,28 @@
+{
+  "name": "Row",
+  "family": "Layout",
+  "purpose": "Lays children out in a line, with a gap from the spacing scale.",
+  "whenToUse": [
+    "Children go side by side.",
+    "You need to push children to both ends of a line."
+  ],
+  "whenNotToUse": [
+    { "when": "Children go one under the other.", "useInstead": "Stack" }
+  ],
+  "props": [
+    { "name": "gap", "type": "SpacingToken", "required": false, "default": "'4'", "description": "Space between children. Only spacing tokens are accepted." },
+    { "name": "align", "type": "'start' | 'center' | 'end' | 'stretch'", "required": false, "default": "'center'", "description": "Alignment of children across the line." },
+    { "name": "justify", "type": "'start' | 'center' | 'end' | 'between'", "required": false, "default": "'start'", "description": "Distribution of children along the line." },
+    { "name": "wrap", "type": "boolean", "required": false, "default": "false", "description": "Whether children move to the next line when they do not fit." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [],
+  "dos": [
+    "Set wrap when the children may not fit on a phone.",
+    "Use justify=\"between\" to put two items at the two ends."
+  ],
+  "donts": [
+    "Do not pass a raw size as gap: use a spacing token."
+  ],
+  "examples": [{ "title": "Basic", "file": "RowBasic.tsx" }]
+}

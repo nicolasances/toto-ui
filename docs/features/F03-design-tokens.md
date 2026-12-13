@@ -1,5 +1,9 @@
 # F03 – Design tokens
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#16, #17). `toto-design` builds `styles.css`, the Tailwind 3 preset, a token catalog and a copy of the token JSON from `tokens/*.json`. The `propose-tokens` skill and the approved tokens (0.2.0) are in place, and `ds-site` has a Tokens page at `/tokens`, generated from the catalog.
+
 ## 1. Purpose & Scope
 Turn the inventory from F02 into the approved design tokens of `toto-design`, and ship them in every form the consumers need:
 
@@ -25,7 +29,8 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 | Package export | `toto-design/styles.css` | `--tds-*` CSS custom properties on `:root`, plus the base font setup. |
 | Package export | `toto-design/tailwind-preset` | Tailwind preset that maps utilities to the `--tds-*` variables. |
 | Package files | `tokens/*.json` in the published package | For agents (F12) and the audit (F11). |
-| Site page | Tokens | Swatches and scales, generated from the tokens JSON. |
+| Package file | `tokens/catalog.json` in the published package | Every token with its value, primitive, CSS variable and Tailwind class. Written by the build, read by the Tokens page. |
+| Site page | Tokens (`/tokens`) | Swatches and scales, generated from the catalog. |
 
 ### Interface: token proposal skill
 **Description:** Reads the inventory and proposes: the primitive palette (from the color clusters), the semantic roles and their mapping to primitives, the font-size, spacing, radius and shadow scales, and the font family. For every proposed token it lists the inventory values it replaces, with usage counts. For every inventory value it doesn't keep, it says why (merged into X, used once, broken).
@@ -56,9 +61,12 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 | 6 | The preset targets Tailwind 3 only | Apps are on 3. Tailwind 4 is a later issue. |
 | 7 | Opacity is part of the color, never a modifier | Alpha colors are primitives (`black-a50`) and get a role in the semantic layer (`text.muted`). Colors are `var()` references, so `bg-surface-card/50` generates no class. |
 | 8 | Each app loads Comfortaa itself | The token names the font, a library must not load fonts for every app. The Next.js recipe is in the [package README](../../packages/toto-design/README.md). |
-| 9 | `color.status.*` and `size.*` are CSS variables only, with no preset utility yet | The mapping of status colors to utilities is open for the real tokens. Breakpoints are literal values in the preset because media queries cannot use `var()`. |
+| 9 | `color.status.*` and `size.*` are CSS variables only, with no preset utility | Decided with the real tokens: status colors have no utility yet. Breakpoints are literal values in the preset because media queries cannot use `var()`. |
 | 10 | Primitive scales are named by pixel value (`spacing.16px`, `radius.9999px`), shadows `elevation-1..3`; semantic scales keep Tailwind / `tome` names (`spacing.4`, `text-base` = 12px) | Primitives and semantic tokens share one name space, and the build refuses duplicates. Keeping `tome`'s class names makes its migration mechanical. |
 | 11 | Real tokens (0.2.0): 3 text levels on light surfaces (black 100/70/50%), 2 on dark (white 100/50%); no `size.*` scale beyond header and footer heights; breakpoints `md` and `lg` only | Approved by the maintainer in [`tokens-proposal.md`](../../packages/toto-design/tokens/tokens-proposal.md), which records every inventory value kept, merged or dropped. |
+| 12 | The skill lives in `toto-ui/.claude/skills/propose-tokens/`, and the approved proposal (`tokens-proposal.md`) is committed next to the JSON | One repo, no separate skills repo. The proposal keeps the record of every inventory value kept, merged or dropped. |
+| 13 | Semantic colors are grouped by use (`text`, `surface`, `action`, `border`, `status`), and each group maps to its own Tailwind utility | `text.muted` → `text-muted`, `border.subtle` → `border-subtle`, `surface.card` → `bg-surface-card`, `action.primary` → `bg-action-primary`. `TailwindPreset.className()` is the only place that decides the class name. |
+| 14 | The Tokens page reads `tokens/catalog.json`, written by the build | The site never derives a CSS variable or class name itself, so the page cannot drift from the preset. Primitives are listed there but have no names to copy. |
 
 ## 6. Success Criteria
 
@@ -75,4 +83,4 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 
 | # | Question | Notes |
 |---|----------|-------|
-| 5 | Where does the `propose-tokens` skill live: in `toto-ui` or in a skills repo? | Resolved: in `toto-ui`, `.claude/skills/propose-tokens/`, with its helper checks in `packages/toto-design/scripts/propose/`. |
+| 5 | Where does the `propose-tokens` skill live: in `toto-ui` or in a skills repo? | Resolved (decision 12): in `toto-ui`, `.claude/skills/propose-tokens/`, with its helper checks in `packages/toto-design/scripts/propose/`. |

@@ -15,7 +15,7 @@ Each feature uses the microservice template, with "Key Endpoints" replaced by **
 |---|---------|------------|--------------|
 | [F01](F01-monorepo-foundation.md) | Monorepo foundation (implemented) | – | 0 |
 | [F02](F02-audit-inventory.md) | Audit: repo inventory | F01 | 1 |
-| [F03](F03-design-tokens.md) | Design tokens | F01, F02 | 2 |
+| [F03](F03-design-tokens.md) | Design tokens (implemented) | F01, F02 | 2 |
 | [F04](F04-app-shell-and-layout.md) | App shell, layout primitives and the component docs pipeline | F03 | 3, 5, 6 |
 | [F05](F05-buttons-and-icons.md) | Buttons and icons | F04 | 3 |
 | [F06](F06-text-inputs.md) | Text inputs | F04 | 3 |

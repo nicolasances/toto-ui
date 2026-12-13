@@ -1,5 +1,9 @@
 # F06 – Text inputs
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#27), `toto-design` 0.4.0. Still to check by hand: no zoom on a real iPhone, screen reader announcements (section 6).
+
 ## 1. Purpose & Scope
 Deliver `TextInput`, `TextArea` and `Label` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
 
@@ -51,9 +55,23 @@ Sources today: shadcn's `input` and `label` in `tome`'s `components/ui`, `tome`'
 | 3 | Labels are announced by a screen reader. | |
 | 4 | Site pages show all states. | |
 
-## 7. Open Questions
+## 7. Decisions on the open questions (implemented, #27)
 
-| # | Question | Notes |
-|---|----------|-------|
-| 1 | `tome`'s base font size is 12px. Do inputs use a larger token to avoid iOS zoom? | |
-| 2 | Is a `TextArea` that grows with its content needed in v1? | Check how `AnswerTextArea` behaves. |
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Input font size vs iOS zoom | Always `fontSize.xl` (16px), at every breakpoint, with no size prop. It matches `AnswerTextArea` and `TranslationInput`. Labels and messages use smaller tokens. |
+| 2 | Growing `TextArea` in v1 | Yes: both of `tome`'s text areas grow. It grows by default between `rows` (default 1) and `maxRows` (default 6), then scrolls with a hidden scrollbar. `autoGrow={false}` gives a fixed height. |
+
+## 8. Other decisions made while building
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Two variants: `box` (default) and `underline` | The two looks `tome` repeats. Date-digit boxes and `AnswerBox`'s positioned input stay in the app. |
+| 2 | `label`, `helperText` and `error` are props of the inputs, wired with `useId` | The label's `for`, `aria-describedby` and `aria-invalid` are always right. `Label` is exported for custom layouts. |
+| 3 | Invalid = `error` is set; no `invalid` boolean | One source of truth, and an error always has a message, so it's never color alone. |
+| 4 | The error uses `status.error-strong` (red-800), not `text.error` (red-600) | red-600 is about 2:1 on the cyan page, too low for text and borders; red-800 is about 4.7:1. |
+| 5 | Focus wins over the error color (lime border while focused) | Focus is always visible; the error stays in the message. |
+| 6 | `leadingIcon` and a `trailing` slot | Covers icons and a send `Button` (as in `TranslationInput`). In a `TextArea` they align to the bottom edge. |
+| 7 | Sizes in rows, not pixels | The height follows the font tokens. The `rows` attribute gives the right height before hydration. |
+| 8 | `TextArea` is a client component, exported through a separate `client` entry | Bundling drops module-level `'use client'`. `src/client.ts` is built as its own entry so `dist/client.*` keeps the directive, and the main entry imports the built file. `TextInput` and `Label` stay server-compatible. Future client components go through `src/client.ts` too. |
+| 9 | The height rule (`textAreaHeight`) is a pure function | Unit tested; the growth was also checked in headless Chrome (3 → 10 rows, then scroll). |

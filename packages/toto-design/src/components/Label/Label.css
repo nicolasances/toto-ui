@@ -1,0 +1,11 @@
+.tds-label {
+    font-size: var(--tds-font-size-lg);
+    font-weight: var(--tds-font-weight-semibold);
+    line-height: var(--tds-line-height-tight);
+    color: var(--tds-color-text-brand);
+}
+
+.tds-label__required {
+    margin-left: var(--tds-spacing-0-5);
+    color: var(--tds-color-status-error-strong);
+}

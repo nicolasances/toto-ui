@@ -1,0 +1,22 @@
+/* A textarea in the field frame. Its height is set by the rows attribute until the script measures it. */
+.tds-field__textarea {
+    display: block;
+    align-self: stretch;
+    resize: none;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.tds-field__textarea::-webkit-scrollbar {
+    display: none;
+}
+
+/* Growing: no scroll until the script decides there is more than maxRows of content. */
+.tds-field__textarea--grow {
+    overflow-y: hidden;
+}
+
+/* Icons and actions stay at the bottom, next to the last line, as the text area grows. */
+.tds-field__control:has(> .tds-field__textarea) {
+    align-items: flex-end;
+}

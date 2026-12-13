@@ -1,6 +1,6 @@
 {
   "name": "toto-design",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Toto design system: tokens and UI components.",
   "license": "MIT",
   "repository": {
@@ -37,7 +37,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "tsup && tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
+    "build": "rm -rf dist && tsup && tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
     "typecheck": "tsc --noEmit",
     "test": "mocha"
   },

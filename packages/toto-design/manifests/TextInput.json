@@ -1,0 +1,54 @@
+{
+  "name": "TextInput",
+  "family": "Inputs",
+  "purpose": "A single-line text input with its label, helper text and error.",
+  "whenToUse": [
+    "The user types one line: a name, an email, a URL, a search, a short answer.",
+    "You need a labelled input with a hint or a validation error."
+  ],
+  "whenNotToUse": [
+    { "when": "The text can span several lines.", "useInstead": "TextArea" },
+    { "when": "The user picks from fixed options.", "useInstead": "a select or buttons (no toto-design component yet)" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "required": false, "description": "The label above the input, tied to it. Give either a label or an aria-label." },
+    { "name": "helperText", "type": "string", "required": false, "description": "A hint under the input, shown when there is no error." },
+    { "name": "error", "type": "string", "required": false, "description": "The error under the input. When set, the input is invalid: red border, aria-invalid, and the message is announced." },
+    { "name": "variant", "type": "'box' | 'underline'", "required": false, "default": "'box'", "description": "A rounded border, or a bottom border only (for answers inside text)." },
+    { "name": "type", "type": "'text' | 'email' | 'password' | 'number' | 'search' | 'url' | 'tel'", "required": false, "default": "'text'", "description": "The input type. It also picks the mobile keyboard." },
+    { "name": "leadingIcon", "type": "ReactNode", "required": false, "description": "Shown before the input, usually an Icon." },
+    { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown after the input, inside the border, e.g. a Button." },
+    { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Marks the input required and shows a marker on the label." },
+    { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the input and blocks typing." },
+    { "name": "id", "type": "string", "required": false, "description": "The id of the input. Generated when not given." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the field around the input." },
+    { "name": "...input props", "type": "InputHTMLAttributes", "required": false, "description": "Every native input prop (value, onChange, defaultValue, name, placeholder, autoComplete, onKeyDown...) goes to the input. The ref goes to the input too." }
+  ],
+  "variants": [
+    { "name": "box", "description": "Rounded border that turns lime on focus. The default." },
+    { "name": "underline", "description": "Bottom border only, lime on focus. For short answers inside a sentence or a card." }
+  ],
+  "dos": [
+    "Give every input a label, or an aria-label when the layout has its own label.",
+    "Pass the validation message as error: the component shows and announces it.",
+    "Use the type that matches the content, so mobile users get the right keyboard."
+  ],
+  "donts": [
+    "Do not set a smaller font size: below 16px iOS Safari zooms the page on focus.",
+    "Do not show an error with a red border only: pass error, so the message is shown and read out.",
+    "Do not put the label in the placeholder: it disappears as soon as the user types."
+  ],
+  "migration": [
+    { "from": "shadcn `Input` (`components/ui/input`)", "to": "`TextInput`" },
+    { "from": "A raw `<input>` with `rounded-xl border border-cyan-400 ... focus:border-lime-200`", "to": "`TextInput` (`variant=\"box\"` is the default)" },
+    { "from": "A raw `<input>` with `border-b-2 border-cyan-600 focus:border-lime-200`", "to": "`TextInput variant=\"underline\"`" },
+    { "from": "shadcn `Label` next to an `Input`", "to": "The `label` prop of `TextInput`" },
+    { "from": "A red border or red text added by hand for an invalid value", "to": "`error=\"…\"`" },
+    { "from": "`text-base md:text-lg` on an input", "to": "Nothing: inputs are always 16px" }
+  ],
+  "examples": [
+    { "title": "Label, helper text and underline", "file": "TextInputBasic.tsx" },
+    { "title": "Error, required and disabled", "file": "TextInputStates.tsx" },
+    { "title": "Icon and action", "file": "TextInputWithIconAndAction.tsx" }
+  ]
+}

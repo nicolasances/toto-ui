@@ -142,6 +142,7 @@
     "bottom-fade-height": { "$value": "{size.48}" },
     "icon-s": { "$value": "{size.16}" },
     "icon-m": { "$value": "{size.24}" },
-    "border-thick": { "$value": "{size.2}" }
+    "border-thick": { "$value": "{size.2}" },
+    "border-thin": { "$value": "{size.1}" }
   }
 }

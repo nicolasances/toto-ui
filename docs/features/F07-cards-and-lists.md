@@ -1,5 +1,9 @@
 # F07 – Cards and lists
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#29), `toto-design` 0.5.0. Still to check by hand: side-by-side with `tome`, screen reader (section 6).
+
 ## 1. Purpose & Scope
 Deliver `Card`, `List` and `ListItem` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry. These are the containers most screens are built from.
 
@@ -46,9 +50,25 @@ Sources today: `tome`'s `Card` and shadcn's `card`, `toto-react`'s `TotoList`.
 | 2 | List loading and empty states are shown on the site. | |
 | 3 | Clickable cards and items work with the keyboard. | |
 
-## 7. Open Questions
+## 7. Decisions on the open questions (implemented, #29)
 
-| # | Question | Notes |
-|---|----------|-------|
-| 1 | Keep a data-driven convenience API on `List` (an `items` prop) for easy migration from `TotoList`? | |
-| 2 | Is a count badge (as in `tome`'s `Card`) its own primitive (`Badge`)? | Could be small enough to add here. |
+Based on a usage count in `tome`: its own `Card` and shadcn's `card` have 0 uses, `TotoList` has 1, and every card is hand-built (most often `bg-cyan-700/20 border-cyan-500/30 rounded-xl p-4`).
+
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | `items` prop on `List` | No: composition only (`items.map` in the app). One data-to-children mapping isn't worth a second API; F10's `TotoList` compatibility export does the mapping. The manifests show it. |
+| 2 | `Badge` primitive | Not in F07: nothing in use needs one. `CardHeader` and `ListItem` have a `trailing` slot that can hold one later. |
+
+## 8. Other decisions made while building
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | `Card` variants `subtle` (default, `surface.subtle` + `border.subtle`), `filled` (`surface.translucent`, light text), `outlined` (`border.light`) | The three styles `tome` repeats. `filled` has light text, as in `tome`: dark text on its fill was unreadable. |
+| 2 | One radius (`radius.xl`) and padding `'4' \| '6'` | Cards line up across screens. No shadow: no current card uses one. |
+| 3 | `CardHeader` is its own component; the title is a heading (`as`, default `h2`) | Composition, per the frontend standards. Headings help screen-reader navigation. |
+| 4 | A clickable `Card` is a `<button>`; a clickable `ListItem` is a `<button>` inside the `li` | Enter, Space and focus for free (checked in Chrome with real key events). The list keeps its semantics. Trade-off: a heading inside a clickable card isn't announced as a heading, which the manifest notes. Server components can't read context, so there is no fallback to a `span`. |
+| 5 | Feedback is CSS only (hover background, `scale(0.98)`, `border.focus` ring) | No hooks: server-compatible. |
+| 6 | `List` loading shows 3 skeleton rows with `aria-busy` and `loadingLabel` (default `'Loading'`); `empty` has no default | Skeletons, not spinners. The empty text depends on the app's language. The shimmer uses `surface.translucent` and `surface.subtle`, so no new tokens. |
+| 7 | Dividers use `border.medium` | `border.subtle` was nearly invisible on the cyan page. |
+| 8 | `ListItem` `icon` gets `TotoList`'s round frame; `leading` has none | `TotoList` rows reproduce as they are; avatars aren't framed. |
+| 9 | New token `size.border-thin` (1px) | Card and row borders are 1px, as in `tome`. |

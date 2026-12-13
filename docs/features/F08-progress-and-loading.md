@@ -50,3 +50,4 @@ Sources today in `tome`: `ProgressBar` (drawn with d3), `SessionProgressBar`, `T
 |---|----------|-------|
 | 1 | Is a circular / spinner form of `Loader` needed in v1? | `Button`'s loading state may need a small spinner. |
 | 2 | Do `SessionProgressBar` and `TopicProgressBar` differ from `ProgressBar` only in styling, or in behavior too? | If only styling, they become `ProgressBar` variants. |
+| 3 | Should F08's skeletons share `List`'s shimmer (F07, #29)? | `List`'s loading rows already use a token shimmer (`tds-list-shimmer`, `surface.translucent` → `surface.subtle`). A shared skeleton should reuse or replace it, not add a second one. |

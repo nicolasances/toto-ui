@@ -40,6 +40,7 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'size.icon-s'), '16px')
         assert.equal(semanticValue(set, 'size.icon-m'), '24px')
         assert.equal(semanticValue(set, 'size.border-thick'), '2px')
+        assert.equal(semanticValue(set, 'size.border-thin'), '1px')
         assert.equal(semanticValue(set, 'color.text.subtle'), '#0891b2')
         assert.equal(semanticValue(set, 'color.border.focus'), '#ffffff')
     })

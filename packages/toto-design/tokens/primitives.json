@@ -129,6 +129,7 @@
   },
   "size": {
     "$type": "dimension",
+    "1": { "$value": "1px" },
     "2": { "$value": "2px" },
     "16": { "$value": "16px" },
     "24": { "$value": "24px" },

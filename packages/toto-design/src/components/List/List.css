@@ -1,0 +1,182 @@
+.tds-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* With dividers, rows sit on a line instead of a gap. */
+.tds-list--dividers {
+    gap: 0;
+}
+
+.tds-list--dividers > .tds-list-item + .tds-list-item {
+    border-top: var(--tds-size-border-thin) solid var(--tds-color-border-medium);
+}
+
+.tds-list--dividers > .tds-list-item > .tds-list-item__row {
+    padding-block: var(--tds-spacing-2);
+}
+
+.tds-list__empty {
+    font-size: var(--tds-font-size-lg);
+    color: var(--tds-color-text-secondary);
+}
+
+.tds-list-item {
+    min-width: 0;
+}
+
+.tds-list-item__row {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-3);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    color: var(--tds-color-text-brand);
+}
+
+/* A clickable row is a button: reset the button look, keep the row look. */
+.tds-list-item__row--clickable {
+    margin: 0;
+    padding: var(--tds-spacing-1);
+    border: 0;
+    border-radius: var(--tds-radius-lg);
+    background: var(--tds-color-surface-transparent);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
+    transition: transform 100ms ease-out, background-color 100ms ease-out;
+}
+
+.tds-list-item__row--clickable:hover {
+    background: var(--tds-color-surface-subtle);
+}
+
+.tds-list-item__row--clickable:active {
+    transform: scale(0.98);
+}
+
+.tds-list-item__row--clickable:focus-visible {
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus);
+    outline-offset: var(--tds-size-border-thin);
+}
+
+/* The round frame of TotoList's icons: a thin ring around a small icon. */
+.tds-list-item__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--tds-spacing-2-5);
+    border: var(--tds-size-border-thin) solid var(--tds-color-border-default);
+    border-radius: var(--tds-radius-full);
+    --tds-icon-size: var(--tds-size-icon-s);
+}
+
+.tds-list-item__leading,
+.tds-list-item__trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+}
+
+.tds-list-item__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--tds-spacing-0-5);
+    min-width: 0;
+}
+
+.tds-list-item__title {
+    overflow: hidden;
+    font-size: var(--tds-font-size-lg);
+    font-weight: var(--tds-font-weight-semibold);
+    line-height: var(--tds-line-height-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tds-list-item__subtitle {
+    font-size: var(--tds-font-size-base);
+    line-height: var(--tds-line-height-snug);
+    color: var(--tds-color-text-secondary);
+}
+
+/* Skeleton rows: the shape of a ListItem with an icon, a title and a subtitle. */
+.tds-list__skeleton {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-3);
+}
+
+.tds-list__skeleton-icon,
+.tds-list__skeleton-bar {
+    background: linear-gradient(90deg, var(--tds-color-surface-translucent), var(--tds-color-surface-subtle), var(--tds-color-surface-translucent));
+    background-size: 200% 100%;
+    animation: tds-list-shimmer 1.5s ease-in-out infinite;
+}
+
+/* As big as the icon frame of a ListItem: the icon, its padding and its ring. */
+.tds-list__skeleton-icon {
+    flex: none;
+    width: calc(var(--tds-size-icon-s) + 2 * var(--tds-spacing-2-5) + 2 * var(--tds-size-border-thin));
+    height: calc(var(--tds-size-icon-s) + 2 * var(--tds-spacing-2-5) + 2 * var(--tds-size-border-thin));
+    border-radius: var(--tds-radius-full);
+}
+
+.tds-list__skeleton-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--tds-spacing-1-5);
+}
+
+.tds-list__skeleton-bar {
+    border-radius: var(--tds-radius-md);
+}
+
+.tds-list__skeleton-bar--title {
+    width: 70%;
+    height: var(--tds-spacing-4);
+}
+
+.tds-list__skeleton-bar--subtitle {
+    width: 45%;
+    height: var(--tds-spacing-3);
+}
+
+.tds-list__skeleton:nth-child(2) .tds-list__skeleton-bar--title {
+    width: 55%;
+}
+
+.tds-list__skeleton:nth-child(3) .tds-list__skeleton-bar--subtitle {
+    width: 60%;
+}
+
+@keyframes tds-list-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-list__skeleton-icon,
+    .tds-list__skeleton-bar {
+        animation: none;
+    }
+
+    .tds-list-item__row--clickable {
+        transition: none;
+    }
+}

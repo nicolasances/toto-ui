@@ -1,5 +1,7 @@
 # F02 – Audit: repo inventory
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
 > **Status:** Implemented (#4, #5, #6, #7). The `toto-design-audit` package and its `<path> [--out] [--color-threshold]` command produce `inventory.json` (`schemaVersion` 4, see the [package README](../../packages/toto-design-audit/README.md)) and `report.md`: plain CSS, inline style and Tailwind values (resolved through the app's own Tailwind 3 and config), color clusters, scales, problem flags, the values of dependencies in a separate section, and component candidates with import counts and name-similar duplicate groups.
 
 ## 1. Purpose & Scope

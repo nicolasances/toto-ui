@@ -8,6 +8,9 @@ name: Publish
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
 
 jobs:
   publish:

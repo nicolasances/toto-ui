@@ -1,0 +1,52 @@
+{
+  "name": "TextArea",
+  "family": "Inputs",
+  "purpose": "A multi-line text input with its label, helper text and error, that grows with its content.",
+  "whenToUse": [
+    "The user types more than one line: an answer, a translation, notes.",
+    "A chat-like input with a send button that grows as the user types."
+  ],
+  "whenNotToUse": [
+    { "when": "The text fits on one line.", "useInstead": "TextInput" }
+  ],
+  "props": [
+    { "name": "rows", "type": "number", "required": false, "default": "1", "description": "The minimum number of rows, and the height before the page is interactive." },
+    { "name": "maxRows", "type": "number", "required": false, "default": "6", "description": "The maximum number of rows when it grows. Beyond that it scrolls, with a hidden scrollbar." },
+    { "name": "autoGrow", "type": "boolean", "required": false, "default": "true", "description": "Whether it grows with its content. When false, it keeps rows rows and scrolls." },
+    { "name": "label", "type": "string", "required": false, "description": "The label above the textarea, tied to it. Give either a label or an aria-label." },
+    { "name": "helperText", "type": "string", "required": false, "description": "A hint under the textarea, shown when there is no error." },
+    { "name": "error", "type": "string", "required": false, "description": "The error under the textarea. When set, it is invalid: red border, aria-invalid, and the message is announced." },
+    { "name": "variant", "type": "'box' | 'underline'", "required": false, "default": "'box'", "description": "A rounded border, or a bottom border only." },
+    { "name": "leadingIcon", "type": "ReactNode", "required": false, "description": "Shown before the textarea, usually an Icon." },
+    { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown after the textarea at its bottom edge, e.g. a send Button." },
+    { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Marks the textarea required and shows a marker on the label." },
+    { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the textarea and blocks typing." },
+    { "name": "id", "type": "string", "required": false, "description": "The id of the textarea. Generated when not given." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the field around the textarea." },
+    { "name": "...textarea props", "type": "TextareaHTMLAttributes", "required": false, "description": "Every native textarea prop (value, onChange, defaultValue, name, placeholder, onKeyDown...) goes to the textarea. The ref goes to the textarea too." }
+  ],
+  "variants": [
+    { "name": "box", "description": "Rounded border that turns lime on focus. The default." },
+    { "name": "underline", "description": "Bottom border only, lime on focus." }
+  ],
+  "dos": [
+    "Set rows and maxRows in rows, not pixels: the height follows the font tokens.",
+    "Put a send Button in trailing, and write Enter-to-send in onKeyDown in the app.",
+    "TextArea is a client component: you can use it from server components, but onChange and onKeyDown handlers live in a client component."
+  ],
+  "donts": [
+    "Do not write your own auto-grow code: use TextArea.",
+    "Do not set a height or a font size through className: use rows, maxRows and the default 16px text.",
+    "Do not show an error with a red border only: pass error."
+  ],
+  "migration": [
+    { "from": "tome `AnswerTextArea`", "to": "`TextArea rows={3} maxRows={10} trailing={<Button … />}` (the send logic stays in the app)" },
+    { "from": "tome `TranslationInput`", "to": "`TextArea maxRows={8} trailing={<Button … />}` plus the app's `onKeyDown` for Enter-to-send" },
+    { "from": "A raw `<textarea>` with a `scrollHeight` resize effect", "to": "`TextArea` (it grows by default)" },
+    { "from": "A raw `<textarea>` with `border-b-2 … focus:border-lime-200`", "to": "`TextArea variant=\"underline\"`" }
+  ],
+  "examples": [
+    { "title": "Growing, fixed height and error", "file": "TextAreaBasic.tsx" },
+    { "title": "With a send button", "file": "TextAreaWithSend.tsx" }
+  ]
+}

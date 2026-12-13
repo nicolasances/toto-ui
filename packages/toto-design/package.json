@@ -37,7 +37,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "tsup && tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
+    "build": "rm -rf dist && tsup && tsx scripts/build-tokens.ts && tsx scripts/build-docs.ts",
     "typecheck": "tsc --noEmit",
     "test": "mocha"
   },

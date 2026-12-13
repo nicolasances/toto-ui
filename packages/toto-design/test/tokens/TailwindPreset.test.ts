@@ -76,4 +76,37 @@ describe('TailwindPreset', () => {
     it('serializes the preset as a CommonJS module', () => {
         assert.match(new TailwindPreset().toSource(set), /^module\.exports = \{/m)
     })
+
+    describe('className', () => {
+
+        const className = (name: string) => new TailwindPreset().className(semantic(name, 'color', 'x'))
+
+        it('names the utility of each color group', () => {
+            assert.equal(className('color.text.muted'), 'text-muted')
+            assert.equal(className('color.border.subtle'), 'border-subtle')
+            assert.equal(className('color.surface.card'), 'bg-surface-card')
+            assert.equal(className('color.action.primary'), 'bg-action-primary')
+        })
+
+        it('names the utility of each scale', () => {
+            assert.equal(className('fontSize.base'), 'text-base')
+            assert.equal(className('fontWeight.bold'), 'font-bold')
+            assert.equal(className('lineHeight.tight'), 'leading-tight')
+            assert.equal(className('spacing.2'), 'p-2')
+            assert.equal(className('radius.md'), 'rounded-md')
+            assert.equal(className('shadow.md'), 'shadow-md')
+            assert.equal(className('fontFamily.base'), 'font-base')
+            assert.equal(className('zIndex.modal'), 'z-modal')
+            assert.equal(className('breakpoint.md'), 'md:')
+        })
+
+        it('has no class for tokens that are only CSS variables', () => {
+            assert.equal(className('color.status.error'), undefined)
+            assert.equal(className('size.header-height'), undefined)
+        })
+
+        it('uses the same key as the preset', () => {
+            assert.equal(className('spacing.0-5'), 'p-0-5')
+        })
+    })
 })

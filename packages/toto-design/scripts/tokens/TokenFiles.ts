@@ -27,18 +27,21 @@ export class TokenFiles {
     }
 
     /**
-     * Writes the build output into dist/: the stylesheet, the preset and a copy of the token files.
+     * Writes the build output into dist/: the stylesheet, the preset, the catalog for the docs site and a copy of the token files.
      *
      * @param {string} css - The content of styles.css.
      * @param {string} presetSource - The content of tailwind-preset.js.
+     * @param {unknown} catalog - The token catalog, written as tokens/catalog.json.
      */
-    writeOutputs(css: string, presetSource: string): void {
+    writeOutputs(css: string, presetSource: string, catalog: unknown): void {
 
         const tokensOut = join(this.packageRoot, 'dist', 'tokens')
 
         mkdirSync(tokensOut, { recursive: true })
         writeFileSync(join(this.packageRoot, 'dist', 'styles.css'), css)
         writeFileSync(join(this.packageRoot, 'dist', 'tailwind-preset.js'), presetSource)
+
+        writeFileSync(join(tokensOut, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`)
 
         for (const file of TOKEN_FILES) copyFileSync(join(this.packageRoot, 'tokens', file), join(tokensOut, file))
     }

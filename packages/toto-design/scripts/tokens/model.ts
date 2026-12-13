@@ -24,6 +24,7 @@ export interface Token {
     type: TokenType         // The token type.
     layer: TokenLayer       // The file the token comes from.
     value: string           // The final value, as it is written in CSS.
+    reference?: string      // The name of the token this one is entirely a reference to, e.g. 'color.cyan.800'. Absent for raw values.
 }
 
 /** All the tokens of the design system, resolved. */

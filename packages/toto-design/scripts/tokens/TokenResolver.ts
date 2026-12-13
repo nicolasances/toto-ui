@@ -28,7 +28,7 @@ export class TokenResolver {
         this.tokensByName = new Map(rawTokens.map(token => [token.name, token]))
         this.resolvedByName = new Map()
 
-        return rawTokens.map(token => ({ path: token.path, name: token.name, type: token.type, layer: token.layer, value: this.resolveToken(token, []) }))
+        return rawTokens.map(token => ({ path: token.path, name: token.name, type: token.type, layer: token.layer, value: this.resolveToken(token, []), ...this.referenceOf(token) }))
     }
 
     /**
@@ -59,6 +59,14 @@ export class TokenResolver {
         if (this.isWholeValueReference(token.value) && target.type !== token.type) throw new TypeMismatchError(`Token ${token.name} (${token.type}) references ${targetName}, which is a ${target.type}.`)
 
         return this.resolveToken(target, trail)
+    }
+
+    /** The `reference` field of a token that is entirely one reference, nothing otherwise. */
+    private referenceOf(token: RawToken): { reference?: string } {
+
+        const target = typeof token.value === 'string' ? WHOLE_VALUE_REFERENCE.exec(token.value)?.[1] : undefined
+
+        return target ? { reference: target } : {}
     }
 
     private isWholeValueReference(value: RawValue): boolean {

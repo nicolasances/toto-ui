@@ -17,6 +17,19 @@ describe('TokenResolver', () => {
         assert.equal(tokens.find(token => token.name === 'color.brand')?.value, '#006064')
     })
 
+    it('records the referenced token on a token that is entirely one reference', () => {
+        const tokens = resolve({ color: { $type: 'color', cyan: { $value: '#006064' }, brand: { $value: '{color.cyan}' } } })
+
+        assert.equal(tokens.find(token => token.name === 'color.brand')?.reference, 'color.cyan')
+        assert.equal(tokens.find(token => token.name === 'color.cyan')?.reference, undefined)
+    })
+
+    it('records no reference when the reference is only part of the value', () => {
+        const tokens = resolve({ color: { $type: 'color', shade: { $value: 'rgba(0, 0, 0, 0.5)' } }, shadow: { $type: 'shadow', card: { $value: '0 1px 2px {color.shade}' } } })
+
+        assert.equal(tokens.find(token => token.name === 'shadow.card')?.reference, undefined)
+    })
+
     it('resolves chains of references', () => {
         const tokens = resolve({ color: { $type: 'color', a: { $value: '#111111' }, b: { $value: '{color.a}' }, c: { $value: '{color.b}' } } })
 

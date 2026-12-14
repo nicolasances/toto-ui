@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ChatInput from "./ChatInput";
+import { TypingDots } from "./TypingDots";
 import { WhisperAPI } from "../api/WhisperAPI";
 
 /**
@@ -289,20 +290,14 @@ export function ChatDock({ sendMessage, streamConversationStatus, onHeightChange
   }, [sseMessages]);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-20" style={{ pointerEvents: "none" }}>
+    <div className="ttr-chat-dock">
 
       {/* Agent bubble */}
       {displayedMessage && (
-        <div
-          className="px-3 pb-1"
-          style={{
-            opacity: messageVisible ? 1 : 0,
-            transition: "opacity 0.9s ease",
-          }}
-        >
-          <div className="relative pl-3 pr-10 opacity-90 w-fit">
-            <div className="absolute w-2 h-2 top left-1 bg-cyan-400 rounded-full" />
-            <div className="text-lg bg-cyan-400 px-4 py-2 rounded-3xl flex">
+        <div className={`ttr-chat-dock__bubble-row ${messageVisible ? "ttr-chat-dock__bubble-row--visible" : ""}`}>
+          <div className="ttr-chat-dock__bubble-frame">
+            <div className="ttr-chat-dock__bubble-dot" />
+            <div className="ttr-chat-dock__bubble" role="status">
               {displayedMessage}
             </div>
           </div>
@@ -311,46 +306,15 @@ export function ChatDock({ sendMessage, streamConversationStatus, onHeightChange
 
       {/* Waiting indicator */}
       {showWaitingIndicator && (
-        <WaitingIndicator />
+        <div className="ttr-chat-dock__waiting" role="status" aria-label="Waiting for the agent">
+          <TypingDots />
+        </div>
       )}
 
       {/* Chat input */}
-      <div
-        ref={inputRef}
-        className="p-3"
-        style={{
-          pointerEvents: "auto",
-          backgroundColor: "var(--background)",
-          borderColor: "var(--foreground-ghost)",
-          paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
-        }}
-      >
+      <div ref={inputRef} className="ttr-chat-dock__input">
         <ChatInput handlers={{ onSendMessage }} disabled={isWaiting || sseActive} whisperAPI={whisperAPI} />
       </div>
-    </div>
-  );
-}
-
-
-function WaitingIndicator() {
-  return (
-    <div className="flex items-center gap-1 px-8 pb-1">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className="block w-2 h-2 rounded-full bg-cyan-400"
-          style={{
-            animation: "bounce 1.2s infinite ease-in-out",
-            animationDelay: `${i * 0.2}s`,
-          }}
-        />
-      ))}
-      <style>{`
-        @keyframes bounce {
-          0%, 80%, 100% { transform: translateY(0); }
-          40%            { transform: translateY(-8px); }
-        }
-      `}</style>
     </div>
   );
 }

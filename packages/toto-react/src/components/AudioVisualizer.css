@@ -1,0 +1,44 @@
+/* The bars: --ttr-visualizer-bar-width and -gap set how many fit. A hidden probe measures their sum for the script. */
+.ttr-visualizer {
+    --ttr-visualizer-bar-width: var(--tds-spacing-0-5);
+    --ttr-visualizer-bar-gap: var(--tds-spacing-0-5);
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-inline: var(--tds-spacing-0-5) calc(var(--ttr-visualizer-bar-gap) * 3);
+    margin-right: calc(var(--ttr-visualizer-bar-gap) * 3);
+    pointer-events: none;
+}
+
+.ttr-visualizer__probe {
+    position: absolute;
+    width: calc(var(--ttr-visualizer-bar-width) + var(--ttr-visualizer-bar-gap));
+    height: 0;
+    visibility: hidden;
+}
+
+.ttr-visualizer__bar {
+    flex: none;
+    width: var(--ttr-visualizer-bar-width);
+    margin-right: var(--ttr-visualizer-bar-gap);
+    border-radius: var(--tds-radius-sm);
+}
+
+.ttr-visualizer__bar--default {
+    background: var(--tds-color-text-subtle);
+}
+
+.ttr-visualizer__bar--dark {
+    background: var(--tds-color-action-primary);
+}
+
+.ttr-visualizer__bar--light {
+    background: var(--tds-color-text-accent);
+}
+
+.ttr-visualizer__bar--accent {
+    background: var(--tds-color-surface-highlight);
+}

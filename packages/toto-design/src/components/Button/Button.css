@@ -16,7 +16,7 @@
     font-weight: var(--tds-font-weight-bold);
     cursor: pointer;
     -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
-    transition: transform 100ms ease-out, opacity 100ms ease-out;
+    transition: transform var(--tds-motion-fast) ease-out, opacity var(--tds-motion-fast) ease-out;
 }
 
 .tds-button--m {
@@ -108,13 +108,13 @@
     border: var(--tds-size-border-thick) solid var(--tds-color-surface-transparent);
     border-top-color: var(--tds-color-border-highlight);
     border-radius: inherit;
-    animation: tds-button-spin 1s linear infinite;
+    animation: tds-button-spin var(--tds-motion-spin) linear infinite;
 }
 
 /* A pill is not round, so rotating its ring would swing it out of the button: the whole ring pulses instead. */
 .tds-button--pill.tds-button--loading::after {
     border-color: var(--tds-color-border-highlight);
-    animation: tds-button-pulse 0.8s ease-in-out infinite alternate;
+    animation: tds-button-pulse var(--tds-motion-pulse) ease-in-out infinite alternate;
 }
 
 @keyframes tds-button-spin {
@@ -137,6 +137,6 @@
 
     .tds-button--loading::after,
     .tds-button--pill.tds-button--loading::after {
-        animation-duration: 3s;
+        animation-duration: var(--tds-motion-loader);
     }
 }

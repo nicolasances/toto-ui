@@ -34,6 +34,12 @@ export function ShadowScale() {
     return <ScaleTable title="Shadow" entries={semanticTokens('shadow')} visual={cssVar => <span className="block h-10 w-16 rounded-md bg-surface-light" style={{ boxShadow: `var(${cssVar})` }} />} />
 }
 
+/** The animation durations, as the number only: a bar cannot show how long something takes. */
+export function MotionScale() {
+
+    return <ScaleTable title="Motion" entries={semanticTokens('motion')} visual={() => null} />
+}
+
 /** The z-index layers, in order, as the number only: stacking cannot be shown on its own. */
 export function ZIndexScale() {
 

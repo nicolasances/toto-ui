@@ -1,7 +1,7 @@
 import { Screen, Stack } from 'toto-design'
 import { ColorTable } from '../../../components/ColorTable'
 import { PrimitiveColors } from '../../../components/PrimitiveColors'
-import { BreakpointScale, RadiusScale, ShadowScale, SizeScale, SpacingScale, TypeScale, ZIndexScale } from '../../../components/Scales'
+import { BreakpointScale, MotionScale, RadiusScale, ShadowScale, SizeScale, SpacingScale, TypeScale, ZIndexScale } from '../../../components/Scales'
 import { PageTitle } from '../../../components/PageTitle'
 import { Panel } from '../../../components/Panel'
 import { semanticColorGroups, semanticTokens } from '../../../lib/tokenCatalog'
@@ -33,6 +33,10 @@ export default function TokensPage() {
                 <Panel id="spacing" title="Spacing"><SpacingScale /></Panel>
                 <Panel id="radius" title="Radius"><RadiusScale /></Panel>
                 <Panel id="shadow" title="Shadow"><ShadowScale /></Panel>
+                <Panel id="motion" title="Motion">
+                    <Note>Animation durations. Used as var(--tds-motion-*) or duration-* classes.</Note>
+                    <MotionScale />
+                </Panel>
                 <Panel id="z-index" title="Z-index"><ZIndexScale /></Panel>
                 <Panel id="breakpoints" title="Breakpoints">
                     <Note>Used as md:, lg:, xl: and 2xl: variants.</Note>

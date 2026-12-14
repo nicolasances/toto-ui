@@ -96,3 +96,17 @@ describe('approved layout tokens (F04)', () => {
         assert.ok(semanticValue(set, 'size.bottom-fade-height'))
     })
 })
+
+describe('approved motion tokens (F08)', () => {
+
+    it('provide the durations that components use', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'motion.fast'), '100ms')
+        assert.equal(semanticValue(set, 'motion.medium'), '300ms')
+        assert.equal(semanticValue(set, 'motion.spin'), '1s')
+        assert.equal(semanticValue(set, 'motion.pulse'), '800ms')
+        assert.equal(semanticValue(set, 'motion.shimmer'), '1.5s')
+        assert.equal(semanticValue(set, 'motion.loader'), '3s')
+    })
+})

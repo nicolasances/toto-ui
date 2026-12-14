@@ -50,7 +50,7 @@
     text-align: left;
     cursor: pointer;
     -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
-    transition: transform 100ms ease-out, background-color 100ms ease-out;
+    transition: transform var(--tds-motion-fast) ease-out, background-color var(--tds-motion-fast) ease-out;
 }
 
 .tds-list-item__row--clickable:hover {
@@ -119,7 +119,7 @@
 .tds-list__skeleton-bar {
     background: linear-gradient(90deg, var(--tds-color-surface-translucent), var(--tds-color-surface-subtle), var(--tds-color-surface-translucent));
     background-size: 200% 100%;
-    animation: tds-list-shimmer 1.5s ease-in-out infinite;
+    animation: tds-list-shimmer var(--tds-motion-shimmer) ease-in-out infinite;
 }
 
 /* As big as the icon frame of a ListItem: the icon, its padding and its ring. */

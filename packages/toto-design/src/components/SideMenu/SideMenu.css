@@ -37,7 +37,7 @@
     margin: 0;
     padding: var(--tds-spacing-3) var(--tds-spacing-3-5);
     border: 0;
-    border-radius: var(--tds-radius-xl);
+    border-radius: var(--tds-radius-lg);
     background: var(--tds-color-surface-transparent);
     color: inherit;
     font: inherit;

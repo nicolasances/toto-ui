@@ -1,0 +1,22 @@
+{
+  "name": "SideMenuFooter",
+  "family": "Navigation",
+  "purpose": "The bottom of a SideMenu, for the app's user block, e.g. tome's UserButton.",
+  "whenToUse": [
+    "The menu shows who is signed in."
+  ],
+  "whenNotToUse": [],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The app's user block." }
+  ],
+  "variants": [],
+  "dos": [
+    "Put it last in the SideMenu, after a SideMenuSpacer if the items above should stay at the top."
+  ],
+  "donts": [
+    "Do not put navigation items in it: use SideMenuItem."
+  ],
+  "examples": [
+    { "title": "Sidebar like tome's", "file": "SideMenuSidebar.tsx" }
+  ]
+}

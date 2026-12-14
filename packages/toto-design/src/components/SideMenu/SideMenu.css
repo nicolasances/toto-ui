@@ -1,0 +1,175 @@
+/* SideMenu: the navigation of an app. As a sidebar, a permanent column with tome's look. */
+.tds-side-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-1);
+    box-sizing: border-box;
+    color: var(--tds-color-text-inverse);
+}
+
+.tds-side-menu--sidebar {
+    width: var(--tds-size-sidebar-width);
+    min-height: 100%;
+    padding: var(--tds-spacing-6) var(--tds-spacing-4);
+    border-right: var(--tds-size-border-thin) solid var(--tds-color-border-subtle);
+    background: var(--tds-color-surface-subtle);
+}
+
+.tds-side-menu__header {
+    padding: 0 var(--tds-spacing-2) var(--tds-spacing-5);
+}
+
+.tds-side-menu__spacer {
+    flex: 1;
+}
+
+.tds-side-menu__footer {
+    padding-top: var(--tds-spacing-2);
+}
+
+/* An item, a link or a button: icon and label in a row. Buttons and links get the same look. */
+.tds-side-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-3-5);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--tds-spacing-3) var(--tds-spacing-3-5);
+    border: 0;
+    border-radius: var(--tds-radius-xl);
+    background: var(--tds-color-surface-transparent);
+    color: inherit;
+    font: inherit;
+    font-size: var(--tds-font-size-base);
+    font-weight: var(--tds-font-weight-semibold);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
+    transition: background-color var(--tds-motion-fast) ease-out;
+}
+
+.tds-side-menu-item:hover {
+    background: var(--tds-color-surface-glass);
+}
+
+.tds-side-menu-item:focus-visible {
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus);
+    outline-offset: var(--tds-size-border-thin);
+}
+
+/* The current page: a filled row and bold text, so it is not shown by color alone. */
+.tds-side-menu-item--active,
+.tds-side-menu-item--active:hover {
+    background: var(--tds-color-action-primary);
+    font-weight: var(--tds-font-weight-bold);
+}
+
+.tds-side-menu-item__icon {
+    display: inline-flex;
+    flex: none;
+    --tds-icon-size: var(--tds-size-icon-m);
+}
+
+.tds-side-menu-item__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The pill of a toggle: lime with dark text when on, translucent when off. */
+.tds-side-menu-toggle__pill {
+    flex: none;
+    padding: var(--tds-spacing-1) var(--tds-spacing-3);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-translucent);
+    color: var(--tds-color-text-accent);
+    font-size: var(--tds-font-size-sm);
+    font-weight: var(--tds-font-weight-semibold);
+    transition: background-color var(--tds-motion-fast) ease-out, color var(--tds-motion-fast) ease-out;
+}
+
+.tds-side-menu-toggle__pill--on {
+    background: var(--tds-color-surface-highlight);
+    color: var(--tds-color-text-brand);
+}
+
+/* A group: a small label, then its items indented. */
+.tds-side-menu-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-1);
+}
+
+.tds-side-menu-group__label {
+    padding: var(--tds-spacing-2) var(--tds-spacing-3-5) 0;
+    color: var(--tds-color-text-inverse);
+    font-size: var(--tds-font-size-sm);
+    font-weight: var(--tds-font-weight-bold);
+}
+
+.tds-side-menu-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-0-5);
+    padding-left: var(--tds-spacing-4);
+}
+
+/* Items in a group are denser, so long groups (every component of a library) stay easy to scan. */
+.tds-side-menu-group__items .tds-side-menu-item {
+    padding-top: var(--tds-spacing-2);
+    padding-bottom: var(--tds-spacing-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-side-menu-item,
+    .tds-side-menu-toggle__pill {
+        transition: none;
+    }
+}
+
+/* The overlay: a native modal dialog, full height on the right, over a dimmed backdrop. */
+.tds-side-menu-dialog {
+    box-sizing: border-box;
+    width: var(--tds-size-sidebar-width);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--tds-color-surface-page);
+    color: var(--tds-color-text-inverse);
+}
+
+.tds-side-menu-dialog::backdrop {
+    background: var(--tds-color-surface-backdrop);
+}
+
+.tds-side-menu-dialog[open] {
+    animation: tds-side-menu-slide var(--tds-motion-medium) ease-out;
+}
+
+.tds-side-menu--overlay {
+    min-height: 100%;
+    padding: calc(var(--tds-spacing-6) + env(safe-area-inset-top)) calc(var(--tds-spacing-4) + env(safe-area-inset-right)) calc(var(--tds-spacing-6) + env(safe-area-inset-bottom)) var(--tds-spacing-4);
+    background: var(--tds-color-surface-subtle);
+}
+
+@keyframes tds-side-menu-slide {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-side-menu-dialog[open] {
+        animation: none;
+    }
+}

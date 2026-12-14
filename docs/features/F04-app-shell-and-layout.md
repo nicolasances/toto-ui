@@ -115,7 +115,7 @@ The site itself now uses the components it documents.
 |---|----------|-------|
 | 1 | Two route groups in `apps/ds-site/app` | `(site)` pages get the frame from `(site)/layout.tsx`. `(bare)` holds the `AppShell` frames shown in the Layout page's iframes and the token test page, which must not be framed. |
 | 2 | Site frame = `AppShell` with `sidebar` and `header`, no footer | Background `surface.page`. Sidebar from `lg` up, header below. |
-| 3 | Navigation built from the manifests | `lib/siteNav.ts` (unit tested): the site name is the link home, then Tokens, Layout, Components; the sidebar also lists every component. Plain links until F09's `SideMenu`. |
+| 3 | Navigation built from the manifests | `lib/siteNav.ts` (unit tested): the site name is the link home, then Tokens, Layout, Components; the sidebar also lists every component. Plain links until F09's `SideMenu`; since #33 the sidebar is a `SideMenu` and phones get a menu button opening it as an overlay. |
 | 4 | Pages use `Screen` + `Stack`, blocks use `Panel` | `Panel` is a `Section` on `surface-light`: dark text on the light panel, white page titles on cyan. Only semantic token classes, no Tailwind defaults. |
 | 5 | Live example box height | `calc(var(--tds-spacing-16) * 6)` in `globals.css`. The preset replaces Tailwind's spacing scale, so `h-96` generated nothing. |
 | 6 | `AppShell` sidebar rules use child combinators (0.2.4) | With descendant selectors, a shell with a sidebar hid the header of an `AppShell` nested in it. |

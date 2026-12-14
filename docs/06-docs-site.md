@@ -21,7 +21,7 @@ The custom site renders the **same tokens JSON and component manifests that agen
 | Layout | `AppShell` and the layout primitives, shown in a phone-sized frame. |
 | Drift | Latest audit report for the Toto apps. |
 
-The site is built with `toto-design` itself, so it's also a working example of the design system. Every page is framed by `AppShell`: a sidebar on wide screens and a header on narrow ones, with the navigation generated from the manifests (`apps/ds-site/lib/siteNav.ts`). See [F04, section 8](features/F04-app-shell-and-layout.md#8-ds-site-built-on-appshell-23).
+The site is built with `toto-design` itself, so it's also a working example of the design system. Every page is framed by `AppShell`: a `SideMenu` sidebar on wide screens, and on narrow ones a header whose menu button opens the same `SideMenu` as an overlay. The navigation is generated from the manifests (`apps/ds-site/lib/siteNav.ts`). See [F04, section 8](features/F04-app-shell-and-layout.md#8-ds-site-built-on-appshell-23).
 
 ## Hosting
 Deployed like the other Toto apps. To be decided when we get there.

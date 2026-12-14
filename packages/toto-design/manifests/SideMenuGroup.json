@@ -1,0 +1,25 @@
+{
+  "name": "SideMenuGroup",
+  "family": "Navigation",
+  "purpose": "A named group of items in a SideMenu, shown indented under its label. Always open.",
+  "whenToUse": [
+    "Several items belong under one heading, e.g. every component under Components."
+  ],
+  "whenNotToUse": [
+    { "when": "Only one or two items.", "useInstead": "SideMenuItem" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "required": true, "description": "The name of the group, shown above its items and naming the group for screen readers." },
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The items of the group." }
+  ],
+  "variants": [],
+  "dos": [
+    "Keep groups one level deep."
+  ],
+  "donts": [
+    "Do not nest a SideMenuGroup in another."
+  ],
+  "examples": [
+    { "title": "Links and a group", "file": "SideMenuLinks.tsx" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "SideMenuHeader",
+  "family": "Navigation",
+  "purpose": "The top of a SideMenu, for the app's brand block (logo, name, a subtitle).",
+  "whenToUse": [
+    "The menu shows the app's name or logo."
+  ],
+  "whenNotToUse": [],
+  "props": [
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The app's brand block." }
+  ],
+  "variants": [],
+  "dos": [
+    "Put it first in the SideMenu."
+  ],
+  "donts": [
+    "Do not put navigation items in it: use SideMenuItem."
+  ],
+  "examples": [
+    { "title": "Sidebar like tome's", "file": "SideMenuSidebar.tsx" }
+  ]
+}

@@ -7,8 +7,12 @@ describe('buildSiteNav', () => {
         assert.deepEqual(buildSiteNav([]).home, { label: 'Toto design system', href: '/' })
     })
 
-    it('lists the sections in order', () => {
-        assert.deepEqual(buildSiteNav([]).sections.map(section => section.href), ['/tokens', '/layout', '/components'])
+    it('lists the sections in order, Components being a group of its own', () => {
+        assert.deepEqual(buildSiteNav([]).sections.map(section => section.href), ['/tokens', '/layout'])
+    })
+
+    it('opens the Components group with a link to the components overview', () => {
+        assert.deepEqual(buildSiteNav([]).componentsOverview, { label: 'Overview', href: '/components' })
     })
 
     it('links every component to its page, in the order given', () => {

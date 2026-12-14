@@ -1,5 +1,9 @@
 # F09 – Side menu
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#33), `toto-design` 0.7.0. Still to check by hand: side-by-side with `tome`'s sidebar, keyboard use of the overlay on a real device, screen reader (section 9).
+
 ## 1. Purpose & Scope
 Deliver `SideMenu` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
 
@@ -13,8 +17,9 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 
 | Interface type | Name | Description |
 |----------------|------|-------------|
-| Component | `SideMenu` | Navigation menu with regular and toggleable items. |
-| Manifest | `SideMenu` | |
+| Component | `SideMenu` | Navigation menu, as a permanent sidebar or an overlay. Built from its parts. |
+| Components | `SideMenuItem`, `SideMenuToggle`, `SideMenuGroup`, `SideMenuHeader`, `SideMenuSpacer`, `SideMenuFooter` | The parts of a `SideMenu` (composition, not item arrays). |
+| Manifests | One per exported part | |
 | Site page | SideMenu | Generated (F04 pipeline). |
 
 ### Interface: `SideMenu`
@@ -45,4 +50,25 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 | # | Question | Notes |
 |---|----------|-------|
 | 1 | ~~Does `AppShell` (F04) provide a slot for the side menu, or does the app place it?~~ | Answered in F04: `AppShell` has a `sidebar` slot (full-height column from `lg` up). F09 provides the content. `ds-site`'s sidebar uses plain links (#23); F09 switches it to `SideMenu`. |
-| 2 | Do toggleable items stay in the menu, or become a general `Switch` primitive? | |
+| 2 | ~~Do toggleable items stay in the menu, or become a general `Switch` primitive?~~ | They stay in the menu as `SideMenuToggle` (#33). No other app needs a switch yet; a general `Switch` gets its own issue when a settings screen does. |
+
+## 8. Decisions made while building (#33)
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Composition: `<SideMenu>` with `SideMenuItem`, `SideMenuToggle`, `SideMenuGroup`, `SideMenuHeader`, `SideMenuSpacer`, `SideMenuFooter` | Frontend standards prefer composition, and `tome`'s sidebar has parts that don't fit an item array (brand block, spacer, user button). The migration table shows the `map` from `toto-react`'s `items` / `toggleableItems`. |
+| 2 | `SideMenuItem` is a link with `href` (rendered with the app's link component through `as`, e.g. `as={Link}`), or a button with `onClick` only | Navigation should keep link behavior (new tab, copy link). `as` keeps `toto-design` free of Next. First use of the pattern F05 postponed for `Button`. |
+| 3 | `active` sets `aria-current="page"` plus a filled row and bold text | Announced to screen readers, and not shown by color alone. |
+| 4 | `SideMenuToggle` is a `<button role="switch" aria-checked>`; the ON/OFF pill is `aria-hidden` | The switch state is announced once. The "on" pill uses dark text on lime (`toto-react`'s white on lime is too faint). |
+| 5 | `variant="overlay"` with `open` / `onClose`, built on the native `<dialog>` with `showModal()`, sliding in from the right | The browser keeps focus inside, makes the page inert, closes on Escape and returns focus to the opener. The app owns `open` and opens it with a `Button` in `AppShell`'s header; there is no built-in fixed menu button. |
+| 6 | Close rule (`sideMenuClose.ts`, unit tested): in an overlay, item clicks close it unless `closeOnClick={false}`; toggle clicks keep it open unless `closeOnClick`; a sidebar never closes | Same defaults as `toto-react`. Passed to the parts through a context set only by the overlay. |
+| 7 | `SideMenu`, `SideMenuItem` and `SideMenuToggle` go through the `client` entry; `SideMenuGroup` and the slots are server-safe | Only the parts with state or context need `'use client'`. |
+| 8 | New token `color.surface.backdrop` (black at 50%) | The dimmed page behind the overlay, as `toto-react`'s `bg-black/50`. |
+| 9 | Items in a `SideMenuGroup` are denser than top-level items; overlay dialogs scroll | Long groups (every component in `ds-site`) stay easy to scan, and every item is reachable on a phone. |
+| 10 | `ds-site` uses `SideMenu`: a sidebar on desktop, and a menu `Button` plus the overlay on phones, with the same items; Components is a group opened by an Overview link | First real use of `SideMenu`. Replaces #23's plain links. |
+
+## 9. Checked while building, and still to check by hand
+
+Checked in headless Chrome with real key and mouse events: Enter on the menu button opens the overlay with focus on the first item; Tab stays inside the overlay (focus only steps out to the browser's own UI, never to the page); Escape, a backdrop click and an item click close it and focus returns to the menu button; a toggle click keeps it open and flips `aria-checked`; tapping a link in `ds-site`'s phone menu navigates, closes the menu and marks the new page as current; the overlay scrolls to its last item.
+
+Still to check by hand: side-by-side with `tome`'s `DesktopSidebar`; the overlay on a real iPhone (safe areas, slide, reduced motion); a screen reader pass (navigation landmark, current page, switch state).

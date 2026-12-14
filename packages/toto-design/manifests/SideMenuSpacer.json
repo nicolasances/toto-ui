@@ -1,0 +1,23 @@
+{
+  "name": "SideMenuSpacer",
+  "family": "Navigation",
+  "purpose": "Takes the free height of a SideMenu, pushing the parts after it to the bottom.",
+  "whenToUse": [
+    "Settings, toggles or the user block belong at the bottom of the menu."
+  ],
+  "whenNotToUse": [],
+  "props": [],
+  "variants": [],
+  "dos": [
+    "Use one per menu."
+  ],
+  "donts": [
+    "Do not use empty divs or margins to push items down."
+  ],
+  "migration": [
+    { "from": "`<div className=\"flex-1\" />` in a sidebar", "to": "`<SideMenuSpacer />`" }
+  ],
+  "examples": [
+    { "title": "Sidebar like tome's", "file": "SideMenuSidebar.tsx" }
+  ]
+}

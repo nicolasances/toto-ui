@@ -72,7 +72,7 @@ Based on a usage count in `tome`: `primary` ~45 uses, `filled` 1, `tome`'s `seco
 |---|----------|----------|
 | 1 | Final emphasis variant set | Three: `primary` (lime outline, default), `filled` (lime fill, also the "on" state of a toggle with `aria-pressed`), `ghost` (no border). The others map to these in the manifest's migration table. |
 | 2 | `car` size | Dropped: car mode is no longer needed. Sizes are `s` (16px icon) and `m` (24px icon). `car` and `xs` map to `m` and `s`. |
-| 3 | `Button` as a link | Out of scope. `Button` is always a `<button>`. If needed later: an `as` prop taking the app's link component, so `toto-design` doesn't import Next. |
+| 3 | `Button` as a link | Out of scope. `Button` is always a `<button>`. If needed later: an `as` prop taking the app's link component, so `toto-design` doesn't import Next. `SideMenuItem` (F09, #33) already uses this pattern (`href` + `as`); `Button` can follow it. |
 
 ## 8. Other decisions made while building
 

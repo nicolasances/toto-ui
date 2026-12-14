@@ -1,0 +1,111 @@
+{
+  "name": "SideMenu",
+  "family": "Navigation",
+  "purpose": "The navigation menu of an app, built from its parts (SideMenuHeader, SideMenuItem, SideMenuToggle, SideMenuGroup, SideMenuSpacer, SideMenuFooter). As a sidebar it is a permanent column for AppShell's sidebar slot; as an overlay it slides in from the right when the app opens it.",
+  "whenToUse": [
+    "An app has a main navigation: put a SideMenu in AppShell's sidebar slot.",
+    "On phones: put a menu Button in AppShell's header and open the same items in a SideMenu with variant overlay."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "A list of content the user picks from, e.g. sources or words.",
+      "useInstead": "List"
+    },
+    {
+      "when": "A single action in a screen.",
+      "useInstead": "Button"
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The name of the navigation, announced by screen readers, e.g. \"Main\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The parts of the menu, in the order they are shown."
+    },
+    {
+      "name": "variant",
+      "type": "'sidebar' | 'overlay'",
+      "required": false,
+      "default": "'sidebar'",
+      "description": "A permanent column, or a panel that slides in over the page."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Overlay only, required there: whether the menu is shown. The app owns this state."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": "Overlay only, required there: called on Escape, a click on the backdrop, or an item click. Set open to false in it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
+  ],
+  "variants": [
+    {
+      "name": "sidebar",
+      "description": "A permanent column, sidebar-width wide, with a subtle fill and a border on the right. Made for AppShell's sidebar slot, which shows it from the lg breakpoint up."
+    },
+    {
+      "name": "overlay",
+      "description": "A native modal dialog, sidebar-width wide, sliding in from the right over a dimmed backdrop. Focus stays inside, the page behind is inert, Escape and a backdrop click close it, and focus goes back to the button that opened it. Item clicks close it, toggle clicks do not (see closeOnClick)."
+    }
+  ],
+  "dos": [
+    "Build it by composition: one SideMenuItem per destination, SideMenuSpacer to push settings to the bottom.",
+    "Keep app data (user, level, progress) in the app and pass it as content of SideMenuHeader or SideMenuFooter.",
+    "Mark the item of the current page with active.",
+    "Render the same items in the sidebar and in the overlay (one fragment, two places): AppShell shows the sidebar from lg up and the header, with the menu Button, below it."
+  ],
+  "donts": [
+    "Do not hand-build sidebars with raw colors.",
+    "Do not navigate with router.push in onClick when a link would do: use href and as={Link}.",
+    "Do not build a fixed menu button inside the app's layout by hand: use a Button with aria-label=\"Menu\" in AppShell's header."
+  ],
+  "migration": [
+    {
+      "from": "tome `DesktopSidebar`",
+      "to": "`<SideMenu label=\"Main\">` in AppShell's `sidebar` slot, with `SideMenuHeader` (brand block), `SideMenuItem`s, `SideMenuSpacer`, `SideMenuFooter` (`UserButton`)"
+    },
+    {
+      "from": "toto-react `SideMenu` `items={[…]}`",
+      "to": "`items.map(i => <SideMenuItem key={i.id ?? i.label} icon={i.iconPath && <Icon src={i.iconPath} />} label={i.label} onClick={i.onClick} />)` as children"
+    },
+    {
+      "from": "toto-react `SideMenu` `toggleableItems={[…]}`",
+      "to": "`<SideMenuSpacer />` then `toggleableItems.map(t => <SideMenuToggle … />)`, see SideMenuToggle"
+    },
+    {
+      "from": "toto-react `SideMenu`'s built-in fixed menu button",
+      "to": "`<Button icon={<Icon src=\"/images/menu.svg\" />} aria-label=\"Menu\" variant=\"ghost\" onClick={() => setOpen(true)} />` in AppShell's `header`, and `<SideMenu variant=\"overlay\" open={open} onClose={() => setOpen(false)}>`"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Sidebar like tome's",
+      "file": "SideMenuSidebar.tsx"
+    },
+    {
+      "title": "Overlay opened by a menu button",
+      "file": "SideMenuOverlay.tsx"
+    },
+    {
+      "title": "Links and a group",
+      "file": "SideMenuLinks.tsx"
+    }
+  ]
+}

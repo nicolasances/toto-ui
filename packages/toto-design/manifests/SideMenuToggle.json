@@ -1,0 +1,99 @@
+{
+  "name": "SideMenuToggle",
+  "family": "Navigation",
+  "purpose": "An on/off setting in a SideMenu. It is a switch for screen readers and shows its state in a pill (ON/OFF by default).",
+  "whenToUse": [
+    "A setting the user switches from the menu, e.g. car mode."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "A destination or an action.",
+      "useInstead": "SideMenuItem"
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What the setting is."
+    },
+    {
+      "name": "on",
+      "type": "boolean",
+      "required": true,
+      "description": "Whether the setting is on."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the setting is switched. The app flips its own state."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown before the label, usually an Icon."
+    },
+    {
+      "name": "onText",
+      "type": "string",
+      "required": false,
+      "default": "'ON'",
+      "description": "The text of the pill when on. Pass it in the language of the app."
+    },
+    {
+      "name": "offText",
+      "type": "string",
+      "required": false,
+      "default": "'OFF'",
+      "description": "The text of the pill when off."
+    },
+    {
+      "name": "closeOnClick",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "In an overlay: whether a click closes the menu. Off by default so the new state can be seen. Ignored in a sidebar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
+  ],
+  "variants": [
+    {
+      "name": "on",
+      "description": "Lime pill with dark text."
+    },
+    {
+      "name": "off",
+      "description": "Translucent pill with light text."
+    }
+  ],
+  "dos": [
+    "Put toggles after a SideMenuSpacer, at the bottom, as toto-react did."
+  ],
+  "donts": [
+    "Do not use it outside a SideMenu. A general Switch does not exist yet."
+  ],
+  "migration": [
+    {
+      "from": "toto-react `ToggleableMenuItem` / `toggleableItems` `{ label, iconPath, isActive, activeText, inactiveText, onClick }`",
+      "to": "`<SideMenuToggle label={label} icon={<Icon src={iconPath} />} on={isActive} onText={activeText} offText={inactiveText} onClick={onClick} closeOnClick={closeOnClick} />`"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Sidebar like tome's",
+      "file": "SideMenuSidebar.tsx"
+    },
+    {
+      "title": "Overlay opened by a menu button",
+      "file": "SideMenuOverlay.tsx"
+    }
+  ]
+}

@@ -110,3 +110,12 @@ describe('approved motion tokens (F08)', () => {
         assert.equal(semanticValue(set, 'motion.loader'), '3s')
     })
 })
+
+describe('approved overlay tokens (F09)', () => {
+
+    it('provide a backdrop that dims the page behind an overlay', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticValue(set, 'color.surface.backdrop'), 'rgba(0, 0, 0, 0.5)')
+    })
+})

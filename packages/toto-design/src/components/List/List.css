@@ -115,19 +115,11 @@
     gap: var(--tds-spacing-3);
 }
 
-.tds-list__skeleton-icon,
-.tds-list__skeleton-bar {
-    background: linear-gradient(90deg, var(--tds-color-surface-translucent), var(--tds-color-surface-subtle), var(--tds-color-surface-translucent));
-    background-size: 200% 100%;
-    animation: tds-list-shimmer var(--tds-motion-shimmer) ease-in-out infinite;
-}
-
 /* As big as the icon frame of a ListItem: the icon, its padding and its ring. */
 .tds-list__skeleton-icon {
     flex: none;
     width: calc(var(--tds-size-icon-s) + 2 * var(--tds-spacing-2-5) + 2 * var(--tds-size-border-thin));
     height: calc(var(--tds-size-icon-s) + 2 * var(--tds-spacing-2-5) + 2 * var(--tds-size-border-thin));
-    border-radius: var(--tds-radius-full);
 }
 
 .tds-list__skeleton-text {
@@ -135,10 +127,6 @@
     flex: 1;
     flex-direction: column;
     gap: var(--tds-spacing-1-5);
-}
-
-.tds-list__skeleton-bar {
-    border-radius: var(--tds-radius-md);
 }
 
 .tds-list__skeleton-bar--title {
@@ -159,22 +147,7 @@
     width: 60%;
 }
 
-@keyframes tds-list-shimmer {
-    from {
-        background-position: 200% 0;
-    }
-
-    to {
-        background-position: -200% 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-
-    .tds-list__skeleton-icon,
-    .tds-list__skeleton-bar {
-        animation: none;
-    }
 
     .tds-list-item__row--clickable {
         transition: none;

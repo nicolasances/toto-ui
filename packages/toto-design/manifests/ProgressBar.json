@@ -1,0 +1,101 @@
+{
+  "name": "ProgressBar",
+  "family": "Feedback",
+  "purpose": "Shows how far something is: one value out of a maximum, as a bar.",
+  "whenToUse": [
+    "A known amount of progress: lessons completed, a level, a topic.",
+    "A compact bar inside a Row or a Card: use size s."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "You do not know how long it takes.",
+      "useInstead": "Loader"
+    },
+    {
+      "when": "The bar has several segments (mastered, remaining, deferred).",
+      "useInstead": "A domain widget in the app"
+    }
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "The current value. Clamped between 0 and max."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": true,
+      "description": "The value at which the bar is full. With max <= 0 the bar is empty."
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'm'",
+      "required": false,
+      "default": "'m'",
+      "description": "Thin (s) or regular (m)."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Shows value/max before the bar."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "The accessible name, announced with the value. Pass it in the language of the app."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
+  ],
+  "variants": [
+    {
+      "name": "size s",
+      "description": "A thin bar for rows and cards."
+    },
+    {
+      "name": "size m",
+      "description": "The regular bar. It can show the number with showValue."
+    }
+  ],
+  "dos": [
+    "Pass label, so screen readers say what the bar measures.",
+    "Keep app rules (such as hiding the fill below a threshold) in the app: pass the value you want shown."
+  ],
+  "donts": [
+    "Do not use it for indeterminate loading: use Loader.",
+    "Do not draw bars with d3 or hand-made divs."
+  ],
+  "migration": [
+    {
+      "from": "`ProgressBar` (d3) `current`",
+      "to": "`value`"
+    },
+    {
+      "from": "`ProgressBar` (d3) `hideNumber`",
+      "to": "omit `showValue` (it is off by default)"
+    },
+    {
+      "from": "`ProgressBar` (d3) size `m` showing the number",
+      "to": "`<ProgressBar size=\"m\" showValue />`"
+    },
+    {
+      "from": "`TopicProgressBar`",
+      "to": "`<Row>` with an `Icon` and `<ProgressBar size=\"s\" />`; the rule \"no fill while current <= 4\" stays in the app"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Both sizes, with and without the number",
+      "file": "ProgressBarBasic.tsx"
+    }
+  ]
+}

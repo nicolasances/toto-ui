@@ -1,0 +1,68 @@
+{
+  "name": "Skeleton",
+  "family": "Feedback",
+  "purpose": "A placeholder with a shimmer, shown where content is loading.",
+  "whenToUse": [
+    "Content with a known shape is loading: text lines, cards, images, avatars.",
+    "Any screen that would otherwise show a blank area or a spinner while data arrives."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "A List is loading.",
+      "useInstead": "List with loading, which has skeleton rows built in"
+    },
+    {
+      "when": "The shape of the content is unknown, or the whole screen waits.",
+      "useInstead": "Loader"
+    }
+  ],
+  "props": [
+    {
+      "name": "shape",
+      "type": "'line' | 'block' | 'circle'",
+      "required": false,
+      "default": "'line'",
+      "description": "The corner radius: line for text, block for cards and images, circle for avatars and icons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Width and height, e.g. \"h-4 w-1/2\". Mirror the real content."
+    }
+  ],
+  "variants": [
+    {
+      "name": "shape line",
+      "description": "Text lines, with radius.md."
+    },
+    {
+      "name": "shape block",
+      "description": "Cards and images, with radius.xl."
+    },
+    {
+      "name": "shape circle",
+      "description": "Avatars and icons, with radius.full."
+    }
+  ],
+  "dos": [
+    "Set width and height with classes so the skeleton has the size of the real content.",
+    "Put aria-busy=\"true\" and an aria-label on the container around the skeletons."
+  ],
+  "donts": [
+    "Do not make a skeleton focusable or give it text: it is always hidden from screen readers.",
+    "Do not copy the shimmer CSS into the app."
+  ],
+  "migration": [
+    {
+      "from": "`.skeleton-shimmer` with radius classes",
+      "to": "`<Skeleton shape=\"line|block|circle\" className=\"h-… w-…\" />`"
+    }
+  ],
+  "examples": [
+    {
+      "title": "An avatar and two lines, in a busy container",
+      "file": "SkeletonBasic.tsx"
+    }
+  ]
+}

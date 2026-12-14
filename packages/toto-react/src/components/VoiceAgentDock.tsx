@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { AgentVoiceState } from "../hooks/useAgentVoiceInteraction";
 import { AudioVisualizer } from "./AudioVisualizer";
-import RoundButton from "./buttons/RoundButton";
+import RoundButton from "../compat/RoundButton";
 
 export interface VoiceAgentDockProps {
     state: AgentVoiceState;

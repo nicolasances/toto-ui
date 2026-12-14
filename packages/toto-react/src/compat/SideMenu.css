@@ -1,0 +1,10 @@
+/* The menu button of the deprecated SideMenu: fixed in the top right corner, centered in the header height. */
+.ttr-side-menu-trigger {
+    position: fixed;
+    top: 0;
+    right: var(--tds-spacing-4);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    height: var(--tds-size-header-height);
+}

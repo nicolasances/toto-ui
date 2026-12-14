@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, useCallback } from "react";
-import RoundButton from "./buttons/RoundButton";
+import RoundButton from "../compat/RoundButton";
 import { MediaRecorderEvent, useVoiceRecording } from "../hooks/useVoiceRecording";
 import { WhisperAPI } from "../api/WhisperAPI";
 import { AudioVisualizer } from "./AudioVisualizer";

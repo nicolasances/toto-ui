@@ -4,52 +4,22 @@
  * Re-exports all client-side components, hooks, contexts, and API clients.
  */
 
-// Components
-export { AgentConversationView } from './components/AgentConversationView';
-export type { AgentConversationViewProps } from './components/AgentConversationView';
+// Client components, hooks and contexts (see client.ts)
+export { AgentConversationView, AudioVisualizer, ChatDock, ChatInput, VoiceAgentDock, SideMenu, useAgentVoiceInteraction, useSpeechRecognition, useVoiceRecording, AudioProvider, useAudio, CarModeContextProvider, useCarMode } from './client';
+export type { AgentConversationViewProps, AudioVisualizerProps, AudioVisualizerTheme, ChatDockProps, ChatInputHandlers, VoiceAgentDockProps, SideMenuItem, AgentVoiceState, UseAgentVoiceInteractionOptions, UseAgentVoiceInteractionResult, MediaRecorderEvent } from './client';
 
-export { AudioVisualizer } from './components/AudioVisualizer';
-export type { AudioVisualizerProps, AudioVisualizerTheme } from './components/AudioVisualizer';
+// Deprecated compatibility exports, built on toto-design. Removed in 2.0.0.
+export { MaskedSvgIcon } from './compat/MaskedSvgIcon';
+export type { MaskedSvgIconProps } from './compat/MaskedSvgIcon';
 
-export { ChatDock } from './components/ChatDock';
-export type { ChatDockProps } from './components/ChatDock';
+export { TotoList } from './compat/TotoList';
+export type { TotoListItem, TotoListProps } from './compat/TotoList';
 
-export { default as ChatInput } from './components/ChatInput';
-export type { ChatInputHandlers } from './components/ChatInput';
+export { default as ToggleableMenuItem } from './compat/ToggleableMenuItem';
+export type { ToggleableMenuItemProps, SideMenuToggleableItem } from './compat/ToggleableMenuItem';
 
-export { MaskedSvgIcon } from './components/MaskedSvgIcon';
-
-export { TotoList } from './components/TotoList';
-export type { TotoListItem, TotoListProps } from './components/TotoList';
-
-export { VoiceAgentDock } from './components/VoiceAgentDock';
-export type { VoiceAgentDockProps } from './components/VoiceAgentDock';
-
-export { default as SideMenu } from './components/SideMenu';
-export type { SideMenuItem, SideMenuToggleableItem } from './components/SideMenu';
-
-export { default as ToggleableMenuItem } from './components/ToggleableMenuItem';
-export type { ToggleableMenuItemProps } from './components/ToggleableMenuItem';
-
-export { default as RoundButton } from './components/buttons/RoundButton';
-
-// Hooks
-export { useAgentVoiceInteraction } from './hooks/useAgentVoiceInteraction';
-export type {
-  AgentVoiceState,
-  UseAgentVoiceInteractionOptions,
-  UseAgentVoiceInteractionResult,
-} from './hooks/useAgentVoiceInteraction';
-
-export { useSpeechRecognition } from './hooks/useSpeechRecognition';
-
-export { useVoiceRecording } from './hooks/useVoiceRecording';
-export type { MediaRecorderEvent } from './hooks/useVoiceRecording';
-
-// Contexts
-export { AudioProvider, useAudio } from './context/AudioContext';
-
-export { CarModeContextProvider, useCarMode } from './context/CarModeContext';
+export { default as RoundButton } from './compat/RoundButton';
+export type { RoundButtonProps } from './compat/RoundButton';
 
 // API clients
 export { TotoAPI, cid } from './api/TotoAPI';

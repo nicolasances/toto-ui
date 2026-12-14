@@ -1,5 +1,6 @@
 import { Children, type ReactNode } from 'react'
 import { classNames } from '../../internal/classNames'
+import { Skeleton } from '../Skeleton/Skeleton'
 
 /** How many skeleton rows a loading list shows. */
 const SKELETON_ROWS = 3
@@ -35,10 +36,10 @@ function SkeletonRow() {
 
     return (
         <li className="tds-list__skeleton" aria-hidden="true">
-            <span className="tds-list__skeleton-icon" />
+            <Skeleton shape="circle" className="tds-list__skeleton-icon" />
             <span className="tds-list__skeleton-text">
-                <span className="tds-list__skeleton-bar tds-list__skeleton-bar--title" />
-                <span className="tds-list__skeleton-bar tds-list__skeleton-bar--subtitle" />
+                <Skeleton className="tds-list__skeleton-bar tds-list__skeleton-bar--title" />
+                <Skeleton className="tds-list__skeleton-bar tds-list__skeleton-bar--subtitle" />
             </span>
         </li>
     )

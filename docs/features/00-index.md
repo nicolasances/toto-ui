@@ -20,7 +20,7 @@ Each feature uses the microservice template, with "Key Endpoints" replaced by **
 | [F05](F05-buttons-and-icons.md) | Buttons and icons (implemented) | F04 | 3 |
 | [F06](F06-text-inputs.md) | Text inputs (implemented) | F04 | 3 |
 | [F07](F07-cards-and-lists.md) | Cards and lists (implemented) | F05 | 3 |
-| [F08](F08-progress-and-loading.md) | Progress and loading | F04 | 3 |
+| [F08](F08-progress-and-loading.md) | Progress and loading (implemented) | F04 | 3 |
 | [F09](F09-side-menu.md) | Side menu | F05 | 3 |
 | [F10](F10-toto-react-on-toto-design.md) | `toto-react` builds on `toto-design` | F01, F05, F07, F09 | 0 (second half) |
 | [F11](F11-audit-drift.md) | Audit: drift detection | F02, F03, F04 | after v1 in the docs, pulled into v1 here (see below) |

@@ -1,0 +1,85 @@
+.tds-loader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tds-spacing-1);
+    color: var(--tds-color-text-brand);
+    font-size: var(--tds-font-size-lg);
+}
+
+.tds-loader__label--hidden {
+    position: absolute;
+    width: var(--tds-size-border-thin);
+    height: var(--tds-size-border-thin);
+    margin: calc(-1 * var(--tds-size-border-thin));
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* The bar: a thin line that grows and shrinks. */
+.tds-loader__bar {
+    display: block;
+    width: 100%;
+    height: var(--tds-spacing-1);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-highlight);
+    transform-origin: left center;
+    animation: tds-loader-sweep var(--tds-motion-loader) ease-in-out infinite;
+}
+
+/* The spinner: a ring with one lit side. */
+.tds-loader--spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tds-loader__ring {
+    display: block;
+    box-sizing: border-box;
+    border: var(--tds-size-border-thick) solid var(--tds-color-border-subtle);
+    border-top-color: var(--tds-color-border-highlight);
+    border-radius: var(--tds-radius-full);
+    animation: tds-loader-spin var(--tds-motion-spin) linear infinite;
+}
+
+.tds-loader--s .tds-loader__ring {
+    width: var(--tds-spacing-5);
+    height: var(--tds-spacing-5);
+}
+
+.tds-loader--m .tds-loader__ring {
+    width: var(--tds-spacing-10);
+    height: var(--tds-spacing-10);
+}
+
+@keyframes tds-loader-sweep {
+    0%, 100% {
+        transform: scaleX(0.1);
+    }
+
+    50% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes tds-loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Nothing moves: a full bar and a static ring. The label still says it is loading. */
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-loader__bar,
+    .tds-loader__ring {
+        animation: none;
+    }
+
+    .tds-loader__bar {
+        transform: none;
+    }
+}

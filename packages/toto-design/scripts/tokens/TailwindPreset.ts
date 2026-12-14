@@ -31,6 +31,7 @@ const SCALES: Record<string, ScaleMapping> = {
     shadow: { themeKey: 'boxShadow', utility: 'shadow' },
     fontFamily: { themeKey: 'fontFamily', utility: 'font' },
     zIndex: { themeKey: 'zIndex', utility: 'z' },
+    motion: { themeKey: 'transitionDuration', utility: 'duration' },
 }
 
 /** The breakpoints go to `screens` with their literal value, because media queries cannot use var(). */

@@ -97,6 +97,7 @@ describe('TailwindPreset', () => {
             assert.equal(className('shadow.md'), 'shadow-md')
             assert.equal(className('fontFamily.base'), 'font-base')
             assert.equal(className('zIndex.modal'), 'z-modal')
+            assert.equal(className('motion.fast'), 'duration-fast')
             assert.equal(className('breakpoint.md'), 'md:')
         })
 

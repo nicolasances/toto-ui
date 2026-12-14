@@ -42,7 +42,7 @@
     text-align: left;
     cursor: pointer;
     -webkit-tap-highlight-color: var(--tds-color-surface-transparent);
-    transition: transform 100ms ease-out, background-color 100ms ease-out, border-color 100ms ease-out;
+    transition: transform var(--tds-motion-fast) ease-out, background-color var(--tds-motion-fast) ease-out, border-color var(--tds-motion-fast) ease-out;
 }
 
 .tds-card--clickable.tds-card--subtle:hover,

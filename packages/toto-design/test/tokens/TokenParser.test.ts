@@ -31,9 +31,9 @@ describe('TokenParser', () => {
     })
 
     it('fails naming the token when its $type is unknown', () => {
-        const tree = { motion: { fast: { $type: 'duration', $value: '100ms' } } }
+        const tree = { motion: { easing: { $type: 'cubicBezier', $value: '0.4, 0, 0.2, 1' } } }
 
-        assert.throws(() => new TokenParser().parse(tree, 'primitive'), (error: Error) => error instanceof UnknownTypeError && error.message.includes('motion.fast') && error.message.includes('duration'))
+        assert.throws(() => new TokenParser().parse(tree, 'primitive'), (error: Error) => error instanceof UnknownTypeError && error.message.includes('motion.easing') && error.message.includes('cubicBezier'))
     })
 
     it('fails naming the token when it has no $type', () => {

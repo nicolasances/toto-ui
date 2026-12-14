@@ -28,6 +28,7 @@ describe('List', () => {
 
         assert.match(html, /^<ul class="tds-list" aria-busy="true" aria-label="Loading">/)
         assert.equal(html.match(/class="tds-list__skeleton"/g)?.length, 3)
+        assert.match(html, /<span class="tds-skeleton tds-skeleton--circle tds-list__skeleton-icon" aria-hidden="true">/)
         assert.doesNotMatch(html, /Hej/)
     })
 

@@ -144,5 +144,14 @@
     "icon-m": { "$value": "{size.24}" },
     "border-thick": { "$value": "{size.2}" },
     "border-thin": { "$value": "{size.1}" }
+  },
+  "motion": {
+    "$type": "duration",
+    "fast": { "$value": "{duration.100}" },
+    "medium": { "$value": "{duration.300}" },
+    "spin": { "$value": "{duration.1000}" },
+    "pulse": { "$value": "{duration.800}" },
+    "shimmer": { "$value": "{duration.1500}" },
+    "loader": { "$value": "{duration.3000}" }
   }
 }

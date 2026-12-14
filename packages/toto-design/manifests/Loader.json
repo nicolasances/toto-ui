@@ -1,0 +1,41 @@
+{
+  "name": "Loader",
+  "family": "Feedback",
+  "purpose": "Shows that something is loading when it is not known how long it takes: a bar under a label, or a spinner.",
+  "whenToUse": [
+    "A whole screen or section waits for data: use the bar with a label, or the spinner at size m.",
+    "A small action is running next to other content: use the spinner at size s."
+  ],
+  "whenNotToUse": [
+    { "when": "You know how far along it is.", "useInstead": "ProgressBar" },
+    { "when": "You know the shape of the content that is coming.", "useInstead": "Skeleton" },
+    { "when": "A Button is working.", "useInstead": "Button with loading" }
+  ],
+  "props": [
+    { "name": "form", "type": "'bar' | 'spinner'", "required": false, "default": "'bar'", "description": "A bar that grows and shrinks under its label, or a ring." },
+    { "name": "size", "type": "'s' | 'm'", "required": false, "default": "'m'", "description": "Of the spinner only: s is 20px and inline, m is 40px and fills a screen." },
+    { "name": "label", "type": "string", "required": false, "default": "'Loading…'", "description": "What the loader says. Pass it in the language of the app." },
+    { "name": "hideLabel", "type": "boolean", "required": false, "description": "Hides the label visually, keeping it for screen readers. Defaults to false for the bar and to true for the spinner." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "form bar", "description": "A thin bar that grows and shrinks over a few seconds, with the label above it." },
+    { "name": "form spinner", "description": "A ring, at size s (20px) or m (40px). The label is hidden visually." }
+  ],
+  "dos": [
+    "Pass label in the language of the app.",
+    "With reduced motion enabled nothing moves: the bar is full and the ring static. Keep the label so it still says it is loading."
+  ],
+  "donts": [
+    "Do not hand-build spinners with animate-spin.",
+    "Do not show a Loader and Skeletons for the same content."
+  ],
+  "migration": [
+    { "from": "`LoadingBar` `label`", "to": "`<Loader label=\"…\" />`" },
+    { "from": "Full-page ring: `animate-spin h-10 w-10 border-t-2 border-b-2`", "to": "`<Loader form=\"spinner\" size=\"m\" />`" },
+    { "from": "Small ring (e.g. `AIVerifyTray`)", "to": "`<Loader form=\"spinner\" size=\"s\" />`" }
+  ],
+  "examples": [
+    { "title": "The bar and both spinner sizes", "file": "LoaderForms.tsx" }
+  ]
+}

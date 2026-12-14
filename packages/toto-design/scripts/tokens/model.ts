@@ -1,5 +1,5 @@
 /** The token types supported in v1 (W3C DTCG names). The group a token lives in tells what it is used for (spacing, radius...). */
-export const TOKEN_TYPES = ['color', 'dimension', 'number', 'fontFamily', 'fontWeight', 'shadow'] as const
+export const TOKEN_TYPES = ['color', 'dimension', 'number', 'fontFamily', 'fontWeight', 'shadow', 'duration'] as const
 
 export type TokenType = typeof TOKEN_TYPES[number]
 

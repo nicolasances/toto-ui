@@ -1,5 +1,8 @@
 # How to use `ToggleableMenuItem`
 
+> **Deprecated.** `ToggleableMenuItem` is built on `toto-design` and is removed in `toto-react` 2.0.0. Use SideMenuToggle from `toto-design` instead; see the `migration` table in SideMenuToggle.json.
+
+
 ## What it does
 
 `ToggleableMenuItem` renders a clickable setting row with ON/OFF-style status text.

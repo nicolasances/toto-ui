@@ -1,5 +1,8 @@
 # How to use `TotoList`
 
+> **Deprecated.** `TotoList` is built on `toto-design` and is removed in `toto-react` 2.0.0. Use List and ListItem from `toto-design` instead; see the `migration` table in List.json and ListItem.json.
+
+
 ## What it does
 
 `TotoList` displays a clickable list of items with icon, title, and optional subtitle, plus a loading skeleton mode.

@@ -1,5 +1,8 @@
 # How to use `SideMenu`
 
+> **Deprecated.** `SideMenu` is built on `toto-design` and is removed in `toto-react` 2.0.0. Use SideMenu with variant="overlay", SideMenuItem and SideMenuToggle from `toto-design` instead; see the `migration` table in SideMenu.json.
+
+
 ## What it does
 
 `SideMenu` renders a top-right menu button that opens a slide-out panel with regular and toggleable menu items.

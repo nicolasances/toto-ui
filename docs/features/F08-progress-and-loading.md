@@ -1,5 +1,9 @@
 # F08 – Progress and loading
 
+![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
+
+> **Status:** Implemented (#31), `toto-design` 0.6.0. Still to check by hand: side-by-side with `tome`, reduced motion, screen reader (section 6).
+
 ## 1. Purpose & Scope
 Deliver `ProgressBar` and `Loader` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
 
@@ -44,10 +48,20 @@ Sources today in `tome`: `ProgressBar` (drawn with d3), `SessionProgressBar`, `T
 | 2 | `toto-design` has no dependency on d3. | |
 | 3 | With reduced motion enabled, nothing animates. | |
 
-## 7. Open Questions
+## 7. Decisions on the open questions (implemented, #31)
 
 | # | Question | Notes |
 |---|----------|-------|
 | 1 | Is a circular / spinner form of `Loader` needed in v1? | `Button`'s loading state may need a small spinner. |
 | 2 | Do `SessionProgressBar` and `TopicProgressBar` differ from `ProgressBar` only in styling, or in behavior too? | If only styling, they become `ProgressBar` variants. |
 | 3 | Should F08's skeletons share `List`'s shimmer (F07, #29)? | `List`'s loading rows already use a token shimmer (`tds-list-shimmer`, `surface.translucent` → `surface.subtle`). A shared skeleton should reuse or replace it, not add a second one. |
+
+Decisions: (1) `Loader` has a spinner form; (2) `SessionProgressBar` and `TopicProgressBar` stay app code (`TopicProgressBar` migrates to `Row` + `Icon` + `ProgressBar size="s"`); (3) one shared shimmer, in the new `Skeleton`, which `List`'s loading rows now use.
+
+## 8. Other decisions made while building
+
+| # | Decision | Rationale |
+|---|----------|-----------|
+| 1 | Motion tokens: primitives `duration.*`, semantic `motion.fast/medium/spin/pulse/shimmer/loader`, new `duration` token type, Tailwind `duration-*` | No component CSS has a hardcoded duration any more. Timings are unchanged. |
+| 2 | `ProgressBar` colors: fill `surface.highlight`, track `surface.card`; heights `spacing.3` (m) and `spacing.1-5` (s) | Closest tokens to `tome`'s lime on cyan. To confirm side by side. |
+| 3 | `Loader` spinner hides its label visually by default; the bar shows it | The spinner is often inline or full screen, the bar always had a label. |

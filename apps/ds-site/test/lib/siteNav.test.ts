@@ -4,7 +4,7 @@ import { buildSiteNav, isCurrentLink } from '../../lib/siteNav'
 describe('buildSiteNav', () => {
 
     it('links the site name to the home page', () => {
-        assert.deepEqual(buildSiteNav([]).home, { label: 'Toto design system', href: '/' })
+        assert.deepEqual(buildSiteNav([]).home, { label: 'Toto Design System', href: '/' })
     })
 
     it('lists the sections in order, Components being a group of its own', () => {

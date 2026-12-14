@@ -4,7 +4,7 @@ import { PageTitle } from '../../../components/PageTitle'
 import { Panel } from '../../../components/Panel'
 import { manifestsByFamily } from '../../../lib/componentManifests'
 
-export const metadata = { title: 'Components - Toto design system' }
+export const metadata = { title: 'Components - Toto Design System' }
 
 /**
  * The Components page. Generated at build time from the component manifests of toto-design.

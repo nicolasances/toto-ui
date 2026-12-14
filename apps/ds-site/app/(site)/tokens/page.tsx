@@ -6,7 +6,7 @@ import { PageTitle } from '../../../components/PageTitle'
 import { Panel } from '../../../components/Panel'
 import { semanticColorGroups, semanticTokens } from '../../../lib/tokenCatalog'
 
-export const metadata = { title: 'Tokens - Toto design system' }
+export const metadata = { title: 'Tokens - Toto Design System' }
 
 /**
  * The Tokens page. Generated at build time from the token catalog of toto-design, so nothing here is written by hand.

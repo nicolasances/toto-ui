@@ -28,7 +28,7 @@ export default function HomePage() {
     return (
         <Screen>
             <Stack gap="6">
-                <PageTitle title="Toto design system">The tokens and React components every Toto app is built from. toto-design {totoDesignVersion()}.</PageTitle>
+                <PageTitle title="Toto Design System">The tokens and React components every Toto app is built from. toto-design {totoDesignVersion()}.</PageTitle>
 
                 <Panel title="Getting started">
                     <ol className="flex list-decimal flex-col gap-4 pl-6 text-lg">

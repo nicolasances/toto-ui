@@ -14,7 +14,7 @@ export interface SiteNav {
 }
 
 /** The link home: the site name. */
-const HOME: NavLinkItem = { label: 'Toto design system', href: '/' }
+const HOME: NavLinkItem = { label: 'Toto Design System', href: '/' }
 
 /** The sections, in the order they are shown. */
 const SECTIONS: NavLinkItem[] = [

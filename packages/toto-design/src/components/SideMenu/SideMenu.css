@@ -41,7 +41,7 @@
     background: var(--tds-color-surface-transparent);
     color: inherit;
     font: inherit;
-    font-size: var(--tds-font-size-base);
+    font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-semibold);
     text-align: left;
     text-decoration: none;
@@ -107,7 +107,7 @@
 .tds-side-menu-group__label {
     padding: var(--tds-spacing-2) var(--tds-spacing-3-5) 0;
     color: var(--tds-color-text-inverse);
-    font-size: var(--tds-font-size-sm);
+    font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-bold);
 }
 

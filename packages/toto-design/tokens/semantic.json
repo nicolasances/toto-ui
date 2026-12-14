@@ -139,7 +139,7 @@
     "$type": "dimension",
     "header-height": { "$value": "{size.56}" },
     "footer-height": { "$value": "{size.82}" },
-    "sidebar-width": { "$value": "{size.240}" },
+    "sidebar-width": { "$value": "{size.290}" },
     "bottom-fade-height": { "$value": "{size.48}" },
     "icon-s": { "$value": "{size.16}" },
     "icon-m": { "$value": "{size.24}" },

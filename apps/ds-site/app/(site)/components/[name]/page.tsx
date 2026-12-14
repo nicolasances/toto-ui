@@ -17,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ name: string }> }) {
 
-    return { title: `${(await params).name} - Toto design system` }
+    return { title: `${(await params).name} - Toto Design System` }
 }
 
 /**

@@ -3,7 +3,7 @@ import { PageTitle } from '../../../components/PageTitle'
 import { Panel } from '../../../components/Panel'
 import { AgentConversationViewDemo, AudioVisualizerDemo, ChatDockDemo, ChatInputDemo, VoiceAgentDockDemo } from '../../../components/TotoReactDemos'
 
-export const metadata = { title: 'toto-react - Toto design system' }
+export const metadata = { title: 'toto-react - Toto Design System' }
 
 /**
  * The toto-react page: the feature components of toto-react, with demo data. No API and no microphone are used.

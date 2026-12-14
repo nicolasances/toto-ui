@@ -37,11 +37,11 @@
     margin: 0;
     padding: var(--tds-spacing-3) var(--tds-spacing-3-5);
     border: 0;
-    border-radius: var(--tds-radius-xl);
+    border-radius: var(--tds-radius-lg);
     background: var(--tds-color-surface-transparent);
     color: inherit;
     font: inherit;
-    font-size: var(--tds-font-size-base);
+    font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-semibold);
     text-align: left;
     text-decoration: none;
@@ -107,15 +107,16 @@
 .tds-side-menu-group__label {
     padding: var(--tds-spacing-2) var(--tds-spacing-3-5) 0;
     color: var(--tds-color-text-inverse);
-    font-size: var(--tds-font-size-sm);
+    font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-bold);
 }
 
 .tds-side-menu-group__items {
     display: flex;
     flex-direction: column;
-    gap: var(--tds-spacing-0-5);
+    gap: var(--tds-spacing-1-5);
     padding-left: var(--tds-spacing-4);
+    margin-top: var(--tds-spacing-3);
 }
 
 /* Items in a group are denser, so long groups (every component of a library) stay easy to scan. */

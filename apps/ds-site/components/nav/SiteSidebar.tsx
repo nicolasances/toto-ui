@@ -11,7 +11,7 @@ export function SiteSidebar({ nav }: { nav: SiteNav }) {
     return (
         <SideMenu label="Site">
             <SideMenuHeader>
-                <Link href={nav.home.href} className="text-xl font-bold text-inverse no-underline">{nav.home.label}</Link>
+                <Link href={nav.home.href} className="text-2xl font-bold text-inverse no-underline">{nav.home.label}</Link>
             </SideMenuHeader>
             <SiteMenuParts nav={nav} />
         </SideMenu>

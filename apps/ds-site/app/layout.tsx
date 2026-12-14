@@ -4,7 +4,7 @@ import 'toto-design/styles.css'
 import 'toto-react/styles.css'
 import './globals.css'
 
-export const metadata = { title: 'Toto design system' }
+export const metadata = { title: 'Toto Design System' }
 
 /** viewport-fit=cover lets AppShell respect the safe areas (notch, home indicator). */
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }

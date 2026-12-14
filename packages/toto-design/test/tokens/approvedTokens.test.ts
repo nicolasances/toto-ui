@@ -92,7 +92,7 @@ describe('approved layout tokens (F04)', () => {
     it('provide the sidebar width and the bottom fade height', () => {
         const set = buildApprovedTokens()
 
-        assert.equal(semanticValue(set, 'size.sidebar-width'), '240px')
+        assert.equal(semanticValue(set, 'size.sidebar-width'), '290px')
         assert.ok(semanticValue(set, 'size.bottom-fade-height'))
     })
 })

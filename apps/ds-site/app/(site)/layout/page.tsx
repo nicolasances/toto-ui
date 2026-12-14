@@ -4,7 +4,7 @@ import { LiveExample } from '../../../components/LiveExample'
 import { PageTitle } from '../../../components/PageTitle'
 import { Panel } from '../../../components/Panel'
 
-export const metadata = { title: 'Layout - Toto design system' }
+export const metadata = { title: 'Layout - Toto Design System' }
 
 /** A device-sized iframe, scaled down to fit the page. The page inside has its own viewport, so media queries react to the frame size. */
 function DeviceFrame({ title, src, width, height, scale }: { title: string, src: string, width: number, height: number, scale: number }) {

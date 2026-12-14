@@ -116,6 +116,7 @@
     flex-direction: column;
     gap: var(--tds-spacing-1-5);
     padding-left: var(--tds-spacing-4);
+    margin-top: var(--tds-spacing-3);
 }
 
 /* Items in a group are denser, so long groups (every component of a library) stay easy to scan. */

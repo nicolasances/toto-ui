@@ -125,3 +125,43 @@
         transition: none;
     }
 }
+
+/* The overlay: a native modal dialog, full height on the right, over a dimmed backdrop. */
+.tds-side-menu-dialog {
+    box-sizing: border-box;
+    width: var(--tds-size-sidebar-width);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--tds-color-surface-page);
+    color: var(--tds-color-text-inverse);
+}
+
+.tds-side-menu-dialog::backdrop {
+    background: var(--tds-color-surface-backdrop);
+}
+
+.tds-side-menu-dialog[open] {
+    animation: tds-side-menu-slide var(--tds-motion-medium) ease-out;
+}
+
+.tds-side-menu--overlay {
+    min-height: 100%;
+    padding: calc(var(--tds-spacing-6) + env(safe-area-inset-top)) calc(var(--tds-spacing-4) + env(safe-area-inset-right)) calc(var(--tds-spacing-6) + env(safe-area-inset-bottom)) var(--tds-spacing-4);
+    background: var(--tds-color-surface-subtle);
+}
+
+@keyframes tds-side-menu-slide {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-side-menu-dialog[open] {
+        animation: none;
+    }
+}

@@ -24,7 +24,8 @@
       "translucent": { "$value": "{color.cyan-800-a60}" },
       "shade": { "$value": "{color.black-a10}" },
       "glass": { "$value": "{color.white-a30}" },
-      "transparent": { "$value": "{color.transparent}" }
+      "transparent": { "$value": "{color.transparent}" },
+      "backdrop": { "$value": "{color.black-a50}" }
     },
     "action": {
       "primary": { "$value": "{color.cyan.800}" },

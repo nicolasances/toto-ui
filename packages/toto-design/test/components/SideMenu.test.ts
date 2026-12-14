@@ -104,3 +104,14 @@ describe('SideMenu slots', () => {
         assert.equal(renderToStaticMarkup(createElement(SideMenuSpacer)), '<div class="tds-side-menu__spacer" aria-hidden="true"></div>')
     })
 })
+
+describe('SideMenu as an overlay', () => {
+
+    it('is a dialog holding the navigation, closed until the page opens it', () => {
+
+        const html = renderToStaticMarkup(createElement(SideMenu, { label: 'Main', variant: 'overlay', open: false, onClose: () => {} }))
+
+        assert.match(html, /^<dialog class="tds-side-menu-dialog" aria-label="Main"><nav class="tds-side-menu tds-side-menu--overlay" aria-label="Main">/)
+        assert.doesNotMatch(html, /<dialog[^>]* open/)
+    })
+})

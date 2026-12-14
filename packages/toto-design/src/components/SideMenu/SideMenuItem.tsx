@@ -1,11 +1,13 @@
 import type { ElementType, ReactNode } from 'react'
 import { classNames } from '../../internal/classNames'
+import { useSideMenuClick } from './SideMenuContext'
 
 /** Props shared by every SideMenuItem. */
 interface SideMenuItemBaseProps {
     label: string               // The text of the item.
     icon?: ReactNode            // Shown before the label, usually an Icon.
     active?: boolean            // The item of the page being shown. It is highlighted and announced as the current page.
+    closeOnClick?: boolean      // In an overlay: whether a click closes the menu. Defaults to true.
     className?: string          // Extra class names.
 }
 
@@ -31,7 +33,8 @@ export type SideMenuItemProps = SideMenuActionItemProps | SideMenuLinkItemProps
  */
 export function SideMenuItem(props: SideMenuItemProps) {
 
-    const { label, icon, active, className, onClick } = props
+    const { label, icon, active, closeOnClick, className } = props
+    const onClick = useSideMenuClick('item', props.onClick, closeOnClick)
     const shared = { className: classNames('tds-side-menu-item', active && 'tds-side-menu-item--active', className), 'aria-current': active ? 'page' as const : undefined, onClick }
     const content = (
         <>

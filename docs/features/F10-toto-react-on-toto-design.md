@@ -51,5 +51,5 @@ Make `toto-react` depend on `toto-design`, so the UI primitives exist in one pla
 | # | Question | Notes |
 |---|----------|-------|
 | 1 | `toto-design` as a dependency or a peer dependency of `toto-react`? | Peer avoids two copies in an app that installs both. |
-| 2 | Does `ToggleableMenuItem` stay in `toto-react` or move into `toto-design` with `SideMenu`? | Depends on F09. |
+| 2 | Does `ToggleableMenuItem` stay in `toto-react` or move into `toto-design` with `SideMenu`? | F09 (#33) added `SideMenuToggle` to `toto-design`. The compatibility `ToggleableMenuItem` / `toggleableItems` map onto it; see the migration tables in the `SideMenu` and `SideMenuToggle` manifests. |
 | 3 | When are the compatibility exports removed? | |

@@ -118,6 +118,12 @@
     padding-left: var(--tds-spacing-4);
 }
 
+/* Items in a group are denser, so long groups (every component of a library) stay easy to scan. */
+.tds-side-menu-group__items .tds-side-menu-item {
+    padding-top: var(--tds-spacing-2);
+    padding-bottom: var(--tds-spacing-2);
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     .tds-side-menu-item,
@@ -136,6 +142,8 @@
     margin: 0 0 0 auto;
     padding: 0;
     border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--tds-color-surface-page);
     color: var(--tds-color-text-inverse);
 }

@@ -4,11 +4,12 @@ export interface NavLinkItem {
     href: string        // The path the link goes to.
 }
 
-/** The navigation of the site: the site name (the link home), the sections, and one link per component. */
+/** The navigation of the site: the site name (the link home), the sections, and the Components group. */
 export interface SiteNav {
-    home: NavLinkItem           // The site name, linking to the home page. Shown in the sidebar and in the mobile header.
-    sections: NavLinkItem[]     // Tokens, Layout, Components. Shown in the sidebar and in the mobile header.
-    components: NavLinkItem[]   // One link per component page. Shown in the sidebar only, under Components.
+    home: NavLinkItem                   // The site name, linking to the home page. Shown at the top of the sidebar and in the mobile header.
+    sections: NavLinkItem[]             // Tokens, Layout.
+    componentsOverview: NavLinkItem     // The first link of the Components group: the page listing every component.
+    components: NavLinkItem[]           // One link per component page, in the Components group.
 }
 
 /** The link home: the site name. */
@@ -18,19 +19,21 @@ const HOME: NavLinkItem = { label: 'Toto design system', href: '/' }
 const SECTIONS: NavLinkItem[] = [
     { label: 'Tokens', href: '/tokens' },
     { label: 'Layout', href: '/layout' },
-    { label: 'Components', href: '/components' },
 ]
+
+/** The link to the page listing every component. */
+const COMPONENTS_OVERVIEW: NavLinkItem = { label: 'Overview', href: '/components' }
 
 /**
  * Builds the navigation of the site.
  *
  * @param {string[]} componentNames - The names of the components that have a page, in the order to show them.
  *
- * @returns {SiteNav} The link home, the sections and the component links.
+ * @returns {SiteNav} The link home, the sections, the components overview and the component links.
  */
 export function buildSiteNav(componentNames: string[]): SiteNav {
 
-    return { home: HOME, sections: SECTIONS, components: componentNames.map(name => ({ label: name, href: `/components/${name}` })) }
+    return { home: HOME, sections: SECTIONS, componentsOverview: COMPONENTS_OVERVIEW, components: componentNames.map(name => ({ label: name, href: `/components/${name}` })) }
 }
 
 /**

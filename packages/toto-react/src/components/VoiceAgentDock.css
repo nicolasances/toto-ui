@@ -1,0 +1,62 @@
+/*
+ * The voice dock, fixed at the bottom. Idle, the button is centered. Recording, the button slides to the right and the visualizer fills the rest.
+ * --ttr-voice-button-size is the outer size of a medium Button: its icon, its padding and its border.
+ */
+.ttr-voice-dock {
+    --ttr-voice-button-size: calc(var(--tds-size-icon-m) + 2 * var(--tds-spacing-2) + 2 * var(--tds-size-border-thick));
+
+    position: fixed;
+    right: 0;
+    bottom: var(--tds-spacing-4);
+    left: 0;
+    height: calc(var(--tds-spacing-16) + var(--tds-spacing-4));
+}
+
+.ttr-voice-dock__visualizer {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    right: 100%;
+    opacity: 0;
+    transition: right var(--tds-motion-medium) ease-in-out, opacity var(--tds-motion-medium) ease-in-out;
+}
+
+.ttr-voice-dock__button {
+    position: absolute;
+    top: 50%;
+    right: calc(50% - var(--ttr-voice-button-size) / 2);
+    transform: translateY(-50%);
+    transition: right var(--tds-motion-medium) ease-in-out;
+}
+
+.ttr-voice-dock--recording .ttr-voice-dock__visualizer {
+    right: calc(var(--ttr-voice-button-size) + 2 * var(--tds-spacing-3));
+    opacity: 1;
+}
+
+.ttr-voice-dock--recording .ttr-voice-dock__button {
+    right: var(--tds-spacing-3);
+}
+
+.ttr-voice-dock__transcribing {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: var(--tds-spacing-8);
+}
+
+.ttr-voice-dock__transcribing-text {
+    padding-inline: var(--tds-spacing-4);
+    color: var(--tds-color-text-subtle);
+    font-size: var(--tds-font-size-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ttr-voice-dock__visualizer,
+    .ttr-voice-dock__button {
+        transition: none;
+    }
+}

@@ -1,0 +1,70 @@
+/* The chat input: a pill that becomes a rounded box when the text grows over one line. */
+.ttr-chat-input {
+    width: 100%;
+    max-width: calc(var(--tds-spacing-16) * 14);
+    margin-inline: auto;
+}
+
+.ttr-chat-input__box {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: var(--tds-spacing-2);
+    padding: var(--tds-spacing-3) var(--tds-spacing-4) var(--tds-spacing-3) var(--tds-spacing-6);
+    border: var(--tds-size-border-thin) solid var(--tds-color-border-default);
+    border-radius: var(--tds-radius-full);
+    box-shadow: var(--tds-shadow-md);
+}
+
+.ttr-chat-input__box--expanded {
+    border-radius: var(--tds-radius-3xl);
+}
+
+/* The field is the frame of the textarea: the transcribing text and the visualizer are drawn over it. */
+.ttr-chat-input__field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.ttr-chat-input__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--tds-spacing-8);
+    max-height: calc(var(--tds-spacing-16) * 4);
+    padding: var(--tds-spacing-1) var(--tds-spacing-2) 0 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--tds-font-size-2xl);
+    outline: none;
+    resize: none;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.ttr-chat-input__textarea::-webkit-scrollbar {
+    display: none;
+}
+
+.ttr-chat-input__textarea:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.ttr-chat-input__transcribing {
+    position: absolute;
+    inset: 0;
+    margin-top: var(--tds-spacing-1);
+    color: var(--tds-color-text-subtle);
+    font-style: italic;
+}
+
+.ttr-chat-input__actions {
+    flex: none;
+}
+
+/* The box shows focus, since the textarea inside has no outline of its own. */
+.ttr-chat-input__box:focus-within {
+    border-color: var(--tds-color-border-highlight);
+}

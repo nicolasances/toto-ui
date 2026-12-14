@@ -1,0 +1,36 @@
+/* The wrapper carries the app's Tailwind size and color classes. Its Icon fills it. */
+.ttr-tinted-icon {
+    position: relative;
+    display: inline-block;
+    flex: none;
+}
+
+/* Without a size class the wrapper is as big as the icon of the container, like an Icon is. */
+.ttr-tinted-icon--container-size {
+    width: var(--tds-icon-size, var(--tds-size-icon-m));
+    height: var(--tds-icon-size, var(--tds-size-icon-m));
+}
+
+.ttr-tinted-icon > .tds-icon {
+    width: 100%;
+    height: 100%;
+}
+
+/*
+ * A color class (bg-*) paints the wrapper's background. The wrapper must not show it, only pass it on: its background is
+ * clipped to its (nonexistent) text, and the Icon's glyph layers inherit the color through the Icon's box.
+ */
+.ttr-tinted-icon--tinted,
+.ttr-tinted-icon--tinted > .tds-icon {
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.ttr-tinted-icon--tinted > .tds-icon {
+    background-color: inherit;
+}
+
+.ttr-tinted-icon--tinted .tds-icon__glyph,
+.ttr-tinted-icon--tinted .tds-icon__background {
+    background-color: inherit;
+}

@@ -1,0 +1,63 @@
+/* The chat dock: fixed at the bottom. Only its input section takes clicks, so the page stays usable above it. */
+.ttr-chat-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--tds-z-index-sticky);
+    pointer-events: none;
+}
+
+.ttr-chat-dock__bubble-row {
+    padding-inline: var(--tds-spacing-3);
+    padding-bottom: var(--tds-spacing-1);
+    opacity: 0;
+    transition: opacity var(--tds-motion-medium) ease;
+}
+
+.ttr-chat-dock__bubble-row--visible {
+    opacity: 1;
+}
+
+.ttr-chat-dock__bubble-frame {
+    position: relative;
+    width: fit-content;
+    padding-inline: var(--tds-spacing-3) var(--tds-spacing-10);
+    opacity: 0.9;
+}
+
+.ttr-chat-dock__bubble-dot {
+    position: absolute;
+    top: 0;
+    left: var(--tds-spacing-1);
+    width: var(--tds-spacing-2);
+    height: var(--tds-spacing-2);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-card);
+}
+
+.ttr-chat-dock__bubble {
+    display: flex;
+    padding: var(--tds-spacing-2) var(--tds-spacing-4);
+    border-radius: var(--tds-radius-3xl);
+    background: var(--tds-color-surface-card);
+    font-size: var(--tds-font-size-xl);
+}
+
+.ttr-chat-dock__waiting {
+    padding-inline: var(--tds-spacing-8);
+    padding-bottom: var(--tds-spacing-1);
+}
+
+.ttr-chat-dock__input {
+    padding: var(--tds-spacing-3);
+    padding-bottom: max(var(--tds-spacing-3), env(safe-area-inset-bottom));
+    background: var(--tds-color-surface-page);
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ttr-chat-dock__bubble-row {
+        transition: none;
+    }
+}

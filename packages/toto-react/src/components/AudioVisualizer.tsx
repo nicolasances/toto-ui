@@ -2,10 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Pixel width of each bar */
-const BAR_WIDTH = 3;
-/** Pixel gap between bars */
-const BAR_GAP = 2;
 /** Multiplier applied to the normalised amplitude (0–1) to amplify quiet
  *  microphone signals and make the bars visually prominent. The raw average
  *  frequency value from `getByteFrequencyData` is divided by 255 (max byte
@@ -23,12 +19,6 @@ interface Bar {
 
 export type AudioVisualizerTheme = "default" | "dark" | "light" | "accent";
 
-const THEME_CLASS: Record<AudioVisualizerTheme, string> = {
-  default: "bg-cyan-600",
-  dark: "bg-cyan-800",
-  light: "bg-cyan-200",
-  accent: "bg-lime-200",
-};
 
 export interface AudioVisualizerProps {
   /** The live microphone MediaStream; null when not recording. */
@@ -37,7 +27,7 @@ export interface AudioVisualizerProps {
   isRecording: boolean;
   /** Height of the visualizer container in pixels. */
   height: number;
-  /** Color theme for the bars. Defaults to "default" (cyan-600). */
+  /** Color theme for the bars. Defaults to "default". */
   theme?: AudioVisualizerTheme;
 }
 
@@ -52,18 +42,21 @@ export function AudioVisualizer({ stream, isRecording, height, theme = "default"
   const [bars, setBars] = useState<Bar[]>([]);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const probeRef = useRef<HTMLSpanElement>(null);
   const animFrameRef = useRef<number | null>(null);
   const barCounterRef = useRef(0);
   const maxBarsRef = useRef(50);
 
   // Keep maxBars in sync with the container width so bars always fill it exactly.
+  // The width of a bar and its gap come from the CSS: the probe element has their sum as its width.
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    const probe = probeRef.current;
+    if (!el || !probe) return;
 
     const update = () => {
-      const width = el.offsetWidth;
-      maxBarsRef.current = Math.max(1, Math.floor(width / (BAR_WIDTH + BAR_GAP)));
+      const barPitch = probe.offsetWidth;
+      if (barPitch > 0) maxBarsRef.current = Math.max(1, Math.floor(el.offsetWidth / barPitch));
     };
 
     update();
@@ -133,25 +126,10 @@ export function AudioVisualizer({ stream, isRecording, height, theme = "default"
   }, [isRecording, stream]);
 
   return (
-    <div
-      ref={containerRef}
-      className="absolute inset-0 flex items-center overflow-hidden pointer-events-none"
-      style={{ paddingLeft: 2, paddingRight: BAR_GAP * 3, height: `${height}px`, maxHeight: `${height}px`, marginRight: BAR_GAP * 3 }}
-      aria-hidden="true"
-    >
+    <div ref={containerRef} className="ttr-visualizer" style={{ height: `${height}px`, maxHeight: `${height}px` }} aria-hidden="true">
+      <span ref={probeRef} className="ttr-visualizer__probe" />
       {bars.map((bar) => (
-        <div
-          key={bar.id}
-          className={THEME_CLASS[theme]}
-          style={{
-            width: BAR_WIDTH,
-            height: `${bar.height}%`,
-            maxHeight: `${height}px`,
-            borderRadius: 2,
-            flexShrink: 0,
-            marginRight: BAR_GAP,
-          }}
-        />
+        <div key={bar.id} className={`ttr-visualizer__bar ttr-visualizer__bar--${theme}`} style={{ height: `${bar.height}%`, maxHeight: `${height}px` }} />
       ))}
     </div>
   );

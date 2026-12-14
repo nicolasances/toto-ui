@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, useCallback } from "react";
-import RoundButton from "./buttons/RoundButton";
+import { Button, Icon, Row } from "toto-design";
 import { MediaRecorderEvent, useVoiceRecording } from "../hooks/useVoiceRecording";
 import { WhisperAPI } from "../api/WhisperAPI";
 import { AudioVisualizer } from "./AudioVisualizer";
@@ -25,9 +25,6 @@ export default function ChatInput({ handlers, disabled = false, whisperAPI }: Ch
   const [isExpanded, setIsExpanded] = useState(false);
   const [voiceState, setVoiceState] = useState<VoiceRecordingState>('idle');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  const maxTextAreaHeight = 240;
-  const minTextAreaHeight = 32;
 
   const onRecordingComplete = useCallback(async (audioBlob: Blob) => {
     if (!whisperAPI) return;
@@ -58,10 +55,16 @@ export default function ChatInput({ handlers, disabled = false, whisperAPI }: Ch
       return;
     }
 
-    textareaRef.current.style.height = "auto";
-    const newHeight = Math.min(textareaRef.current.scrollHeight, maxTextAreaHeight);
-    textareaRef.current.style.height = `${newHeight}px`;
-    setIsExpanded(newHeight > minTextAreaHeight);
+    // The minimum and maximum heights are set in the CSS: the script only grows the textarea between them.
+    const textarea = textareaRef.current;
+    const { minHeight, maxHeight } = getComputedStyle(textarea);
+    const maxTextAreaHeight = parseFloat(maxHeight);
+
+    textarea.style.height = "auto";
+    const newHeight = Math.min(textarea.scrollHeight, maxTextAreaHeight);
+    textarea.style.height = `${newHeight}px`;
+    textarea.style.overflowY = textarea.scrollHeight > maxTextAreaHeight ? "auto" : "hidden";
+    setIsExpanded(newHeight > parseFloat(minHeight));
   }, [message]);
 
   const onChangeHandler = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -106,57 +109,48 @@ export default function ChatInput({ handlers, disabled = false, whisperAPI }: Ch
   const isRecordingActive = voiceState === 'recordingStarted';
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className={`flex items-end border border-cyan-700 pl-6 pr-4 py-3 mb-2 shadow ${isExpanded ? "rounded-3xl" : "rounded-full"}`}>
-        <div className="relative flex-1 min-w-0">
+    <div className="ttr-chat-input">
+      <div className={`ttr-chat-input__box ${isExpanded ? "ttr-chat-input__box--expanded" : ""}`}>
+        <div className="ttr-chat-input__field">
           <textarea
             ref={textareaRef}
             onChange={onChangeHandler}
             onKeyDown={onKeyDownHandler}
             value={message}
             disabled={disabled || isVoiceBusy}
-            className="bg-transparent border-0 focus:outline-none w-full text-xl no-scrollbar pr-2 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="ttr-chat-input__textarea"
             rows={1}
-            style={{
-              resize: "none",
-              overflowY: message.length > 0 && (textareaRef.current?.scrollHeight ?? 0) > maxTextAreaHeight ? "auto" : "hidden",
-              minHeight: `${minTextAreaHeight}px`,
-              maxHeight: `${maxTextAreaHeight}px`,
-              paddingTop: "4px",
-            }}
+            aria-label="Message"
           ></textarea>
-          {voiceState === 'transcribing' && <div className="absolute inset-0 mt-[4px] italic text-cyan-700">Transcribing...</div>}
+          {voiceState === 'transcribing' && <div className="ttr-chat-input__transcribing">Transcribing...</div>}
           <AudioVisualizer stream={stream} isRecording={isRecordingActive} height={32} />
         </div>
-        <div className="flex justify-end fill-cyan-800 gap-2">
+        <Row gap="2" justify="end" className="ttr-chat-input__actions">
           {!message && !isSending && !disabled && !isRecordingActive && whisperAPI && (
-            <RoundButton
-              svgIconPath={{ src: "/images/microphone.svg", alt: "Talk" }}
+            <Button
+              icon={<Icon src="/images/microphone.svg" />}
+              aria-label="Talk"
               onClick={() => void toggleRecording()}
               size="s"
-              type="filledSecondary"
+              variant="filled"
               disabled={voiceState === 'recordingRequested' || voiceState === 'stoppingRecording' || voiceState === 'transcribing'}
               loading={voiceState === 'transcribing'}
             />
           )}
           {isRecordingActive && (
-            <RoundButton
-              svgIconPath={{ src: "/images/stop-recording.svg", alt: "Stop Recording" }}
-              onClick={() => void toggleRecording()}
-              size="s"
-              type="filledSecondary"
-            />
+            <Button icon={<Icon src="/images/stop-recording.svg" />} aria-label="Stop Recording" onClick={() => void toggleRecording()} size="s" variant="filled" />
           )}
           {!isSending && (
-            <RoundButton
-              svgIconPath={{ src: "/images/send.svg", alt: "Send" }}
+            <Button
+              icon={<Icon src="/images/send.svg" />}
+              aria-label="Send"
               onClick={() => void sendMessage()}
               size="s"
               disabled={disabled || message.trim().length === 0 || isVoiceBusy}
-              type="filled"
+              variant="filled"
             />
           )}
-        </div>
+        </Row>
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button, Icon } from "toto-design";
 import type { AgentVoiceState } from "../hooks/useAgentVoiceInteraction";
 import { AudioVisualizer } from "./AudioVisualizer";
-import RoundButton from "./buttons/RoundButton";
 
 export interface VoiceAgentDockProps {
     state: AgentVoiceState;
@@ -21,38 +21,18 @@ export function VoiceAgentDock({ state, stream, onToggleRecording }: VoiceAgentD
         <>
             {/* Fixed bottom: mic/stop button + audio visualizer */}
             {(state === 'idle' || state === 'recordingRequested' || state === 'recordingStarted' || state === 'stoppingRecording') && (
-                <div className="fixed bottom-4 left-0 right-0 h-20">
+                <div className={`ttr-voice-dock ${isRecordingLayout ? 'ttr-voice-dock--recording' : ''}`}>
                     {/* AudioVisualizer: slides in from the left when recording starts */}
-                    <div
-                        className="absolute inset-y-0 left-0 transition-all duration-500 ease-in-out"
-                        style={{
-                            right: isRecordingLayout ? '68px' : '100%',
-                            opacity: isRecordingLayout ? 1 : 0,
-                        }}
-                    >
+                    <div className="ttr-voice-dock__visualizer">
                         <AudioVisualizer stream={stream} isRecording={isRecordingActive} height={80} theme="dark" />
                     </div>
 
                     {/* Button: slides from center to bottom-right when recording starts */}
-                    <div
-                        className="absolute top-1/2 -translate-y-1/2 transition-all duration-500 ease-in-out"
-                        style={{ right: isRecordingLayout ? '12px' : 'calc(50% - 22px)' }}
-                    >
+                    <div className="ttr-voice-dock__button">
                         {!isRecordingActive ? (
-                            <RoundButton
-                                svgIconPath={{ src: "/images/microphone.svg", alt: "Talk" }}
-                                onClick={() => void onToggleRecording()}
-                                size="m"
-                                type="filledSecondary"
-                                disabled={state === 'recordingRequested' || state === 'stoppingRecording'}
-                            />
+                            <Button icon={<Icon src="/images/microphone.svg" />} aria-label="Talk" variant="filled" onClick={() => void onToggleRecording()} disabled={state === 'recordingRequested' || state === 'stoppingRecording'} />
                         ) : (
-                            <RoundButton
-                                svgIconPath={{ src: "/images/stop-recording.svg", alt: "Stop Recording" }}
-                                onClick={() => void onToggleRecording()}
-                                size="m"
-                                type="filledSecondary"
-                            />
+                            <Button icon={<Icon src="/images/stop-recording.svg" />} aria-label="Stop Recording" variant="filled" onClick={() => void onToggleRecording()} />
                         )}
                     </div>
                 </div>
@@ -60,7 +40,7 @@ export function VoiceAgentDock({ state, stream, onToggleRecording }: VoiceAgentD
 
             {/* Fixed bottom: Transcribing indicator */}
             {state === 'transcribing' && (
-                <div className="fixed bottom-0 left-0 right-0 flex justify-start pb-8">
+                <div className="ttr-voice-dock__transcribing">
                     <TranscribingIndicator />
                 </div>
             )}
@@ -79,7 +59,7 @@ function TranscribingIndicator() {
     }, []);
 
     return (
-        <div className="text-cyan-700 text-lg px-4">
+        <div className="ttr-voice-dock__transcribing-text" role="status">
             Transcribing{'.'.repeat(dotCount)}
         </div>
     );

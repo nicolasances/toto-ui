@@ -20,7 +20,7 @@
       "card": { "$value": "{color.cyan.400}" },
       "light": { "$value": "{color.cyan.200}" },
       "highlight": { "$value": "{color.lime.200}" },
-      "subtle": { "$value": "{color.cyan-700-a20}" },
+      "subtle": { "$value": "{color.cyan.700}" },
       "translucent": { "$value": "{color.cyan-800-a60}" },
       "shade": { "$value": "{color.black-a10}" },
       "glass": { "$value": "{color.white-a30}" },

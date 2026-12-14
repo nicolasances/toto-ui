@@ -136,7 +136,8 @@
     "48": { "$value": "48px" },
     "56": { "$value": "56px" },
     "82": { "$value": "82px" },
-    "240": { "$value": "240px" }
+    "240": { "$value": "240px" },
+    "290": { "$value": "290px" }
   },
   "duration": {
     "$type": "duration",

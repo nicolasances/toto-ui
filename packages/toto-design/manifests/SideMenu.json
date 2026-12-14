@@ -1,0 +1,38 @@
+{
+  "name": "SideMenu",
+  "family": "Navigation",
+  "purpose": "The navigation menu of an app, built from its parts (SideMenuHeader, SideMenuItem, SideMenuToggle, SideMenuGroup, SideMenuSpacer, SideMenuFooter). As a sidebar it is a permanent column for AppShell's sidebar slot.",
+  "whenToUse": [
+    "An app has a main navigation: put a SideMenu in AppShell's sidebar slot."
+  ],
+  "whenNotToUse": [
+    { "when": "A list of content the user picks from, e.g. sources or words.", "useInstead": "List" },
+    { "when": "A single action in a screen.", "useInstead": "Button" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "required": true, "description": "The name of the navigation, announced by screen readers, e.g. \"Main\"." },
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The parts of the menu, in the order they are shown." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "sidebar", "description": "A permanent column, sidebar-width wide, with a subtle fill and a border on the right. Made for AppShell's sidebar slot, which shows it from the lg breakpoint up." }
+  ],
+  "dos": [
+    "Build it by composition: one SideMenuItem per destination, SideMenuSpacer to push settings to the bottom.",
+    "Keep app data (user, level, progress) in the app and pass it as content of SideMenuHeader or SideMenuFooter.",
+    "Mark the item of the current page with active."
+  ],
+  "donts": [
+    "Do not hand-build sidebars with raw colors.",
+    "Do not navigate with router.push in onClick when a link would do: use href and as={Link}."
+  ],
+  "migration": [
+    { "from": "tome `DesktopSidebar`", "to": "`<SideMenu label=\"Main\">` in AppShell's `sidebar` slot, with `SideMenuHeader` (brand block), `SideMenuItem`s, `SideMenuSpacer`, `SideMenuFooter` (`UserButton`)" },
+    { "from": "toto-react `SideMenu` `items={[…]}`", "to": "`items.map(i => <SideMenuItem key={i.id ?? i.label} icon={i.iconPath && <Icon src={i.iconPath} />} label={i.label} onClick={i.onClick} />)` as children" },
+    { "from": "toto-react `SideMenu` `toggleableItems={[…]}`", "to": "`<SideMenuSpacer />` then `toggleableItems.map(t => <SideMenuToggle … />)`, see SideMenuToggle" }
+  ],
+  "examples": [
+    { "title": "Sidebar like tome's", "file": "SideMenuSidebar.tsx" },
+    { "title": "Links and a group", "file": "SideMenuLinks.tsx" }
+  ]
+}

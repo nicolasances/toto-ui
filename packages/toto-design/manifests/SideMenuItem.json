@@ -1,0 +1,38 @@
+{
+  "name": "SideMenuItem",
+  "family": "Navigation",
+  "purpose": "One item of a SideMenu: an icon and a label. With href it is a link (rendered with the app's link component when as is given); with onClick only, a button.",
+  "whenToUse": [
+    "A destination or an action in a SideMenu."
+  ],
+  "whenNotToUse": [
+    { "when": "An on/off setting.", "useInstead": "SideMenuToggle" }
+  ],
+  "props": [
+    { "name": "label", "type": "string", "required": true, "description": "The text of the item." },
+    { "name": "href", "type": "string", "required": false, "description": "Where the item goes. Makes it a link. Give either href or onClick." },
+    { "name": "as", "type": "ElementType", "required": false, "default": "'a'", "description": "With href: the app's link component, e.g. Next's Link, so toto-design never imports a router." },
+    { "name": "onClick", "type": "() => void", "required": false, "description": "What the item does. Without href it makes the item a button; with href it also runs when the link is followed." },
+    { "name": "icon", "type": "ReactNode", "required": false, "description": "Shown before the label, usually an Icon." },
+    { "name": "active", "type": "boolean", "required": false, "description": "The item of the page being shown: a filled row with bold text, announced as the current page (aria-current=\"page\")." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
+  ],
+  "variants": [
+    { "name": "link", "description": "With href: an <a>, or the component given in as." },
+    { "name": "action", "description": "With onClick only: a <button>." }
+  ],
+  "dos": [
+    "Use href for navigation, so users can open it in a new tab or copy the link.",
+    "In a Next app, pass as={Link}."
+  ],
+  "donts": [
+    "Do not mark more than one item active."
+  ],
+  "migration": [
+    { "from": "toto-react `SideMenuItem` `{ label, iconPath, iconAlt, onClick }`", "to": "`<SideMenuItem label={label} icon={<Icon src={iconPath} />} onClick={onClick} />` (the label names the item, so iconAlt is not needed)" },
+    { "from": "tome `NavItem` with `router.push(href)`", "to": "`<SideMenuItem label=\"…\" icon={<Icon src=… />} href={href} as={Link} active={…} />`" }
+  ],
+  "examples": [
+    { "title": "Links and a group", "file": "SideMenuLinks.tsx" }
+  ]
+}

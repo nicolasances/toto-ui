@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Comfortaa } from 'next/font/google'
 import 'toto-design/styles.css'
+import 'toto-react/styles.css'
 import './globals.css'
 
 export const metadata = { title: 'Toto design system' }

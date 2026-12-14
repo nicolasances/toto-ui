@@ -23,6 +23,13 @@ describe('buildSiteNav', () => {
     })
 })
 
+describe('buildSiteNav, toto-react', () => {
+
+    it('links the toto-react page after the Components group', () => {
+        assert.deepEqual(buildSiteNav(['AppShell']).afterComponents, [{ label: 'toto-react', href: '/toto-react' }])
+    })
+})
+
 describe('isCurrentLink', () => {
 
     it('marks Home as current on the home page only', () => {

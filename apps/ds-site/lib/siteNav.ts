@@ -10,6 +10,7 @@ export interface SiteNav {
     sections: NavLinkItem[]             // Tokens, Layout.
     componentsOverview: NavLinkItem     // The first link of the Components group: the page listing every component.
     components: NavLinkItem[]           // One link per component page, in the Components group.
+    afterComponents: NavLinkItem[]      // The sections shown after the Components group: toto-react.
 }
 
 /** The link home: the site name. */
@@ -21,6 +22,11 @@ const SECTIONS: NavLinkItem[] = [
     { label: 'Layout', href: '/layout' },
 ]
 
+/** The sections shown after the Components group. */
+const AFTER_COMPONENTS: NavLinkItem[] = [
+    { label: 'toto-react', href: '/toto-react' },
+]
+
 /** The link to the page listing every component. */
 const COMPONENTS_OVERVIEW: NavLinkItem = { label: 'Overview', href: '/components' }
 
@@ -29,11 +35,11 @@ const COMPONENTS_OVERVIEW: NavLinkItem = { label: 'Overview', href: '/components
  *
  * @param {string[]} componentNames - The names of the components that have a page, in the order to show them.
  *
- * @returns {SiteNav} The link home, the sections, the components overview and the component links.
+ * @returns {SiteNav} The link home, the sections, the components overview, the component links and the sections after them.
  */
 export function buildSiteNav(componentNames: string[]): SiteNav {
 
-    return { home: HOME, sections: SECTIONS, componentsOverview: COMPONENTS_OVERVIEW, components: componentNames.map(name => ({ label: name, href: `/components/${name}` })) }
+    return { home: HOME, sections: SECTIONS, componentsOverview: COMPONENTS_OVERVIEW, components: componentNames.map(name => ({ label: name, href: `/components/${name}` })), afterComponents: AFTER_COMPONENTS }
 }
 
 /**

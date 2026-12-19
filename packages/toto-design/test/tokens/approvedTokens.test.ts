@@ -74,7 +74,9 @@ describe('approved tokens (tokens/*.json)', () => {
             return 0.2126 * r + 0.7152 * g + 0.0722 * b
         }
         const ratio = (name: string): number => {
-            const [hi, lo] = [lum(blend(semanticValue(set, name))), lum(page)].sort((a, b) => b - a)
+            const value = semanticValue(set, name)
+            assert.ok(value, `missing ${name}`)
+            const [hi, lo] = [lum(blend(value)), lum(page)].sort((a, b) => b - a)
             return (hi + 0.05) / (lo + 0.05)
         }
 

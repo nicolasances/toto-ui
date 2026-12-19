@@ -4,10 +4,10 @@
     "$type": "color",
     "text": {
       "default": { "$value": "{color.black}" },
-      "secondary": { "$value": "{color.black-a70}" },
-      "muted": { "$value": "{color.black-a70}" },
+      "secondary": { "$value": "{color.black-a80}" },
+      "muted": { "$value": "{color.black-a80}" },
       "inverse": { "$value": "{color.white}" },
-      "inverse-muted": { "$value": "{color.white-a50}" },
+      "inverse-muted": { "$value": "{color.white-a60}" },
       "brand": { "$value": "{color.cyan.950}" },
       "accent": { "$value": "{color.cyan.200}" },
       "on-action": { "$value": "{color.cyan.100}" },
@@ -21,13 +21,13 @@
       "card": { "$value": "{color.cyan.400}" },
       "light": { "$value": "{color.cyan.200}" },
       "highlight": { "$value": "{color.lime.200}" },
-      "subtle": { "$value": "{color.cyan-700-a20}" },
+      "subtle": { "$value": "{color.cyan.600}" },
       "sidebar": { "$value": "{color.cyan.700}" },
-      "translucent": { "$value": "{color.cyan-800-a60}" },
+      "translucent": { "$value": "{color.cyan.800}" },
       "shade": { "$value": "{color.black-a10}" },
-      "glass": { "$value": "{color.white-a30}" },
+      "glass": { "$value": "{color.white-a20}" },
       "transparent": { "$value": "{color.transparent}" },
-      "backdrop": { "$value": "{color.black-a50}" }
+      "backdrop": { "$value": "{color.black-a60}" }
     },
     "action": {
       "primary": { "$value": "{color.cyan.800}" },
@@ -39,7 +39,7 @@
       "default": { "$value": "{color.cyan.800}" },
       "medium": { "$value": "{color.cyan.600}" },
       "light": { "$value": "{color.cyan.300}" },
-      "subtle": { "$value": "{color.cyan-500-a30}" },
+      "subtle": { "$value": "{color.cyan.400}" },
       "highlight": { "$value": "{color.lime.200}" },
       "inverse": { "$value": "{color.white-a40}" },
       "focus": { "$value": "{color.cyan.950}" },
@@ -48,8 +48,8 @@
     "status": {
       "error": { "$value": "{color.red.600}" },
       "error-strong": { "$value": "{color.red.800}" },
-      "success": { "$value": "{color.lime.500}" },
-      "info": { "$value": "{color.blue.800}" }
+      "success": { "$value": "{color.green.600}" },
+      "info": { "$value": "{color.cyan.800}" }
     }
   },
   "fontFamily": {

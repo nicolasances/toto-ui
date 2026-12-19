@@ -69,7 +69,7 @@ Sources today: shadcn's `input` and `label` in `tome`'s `components/ui`, `tome`'
 | 1 | Two variants: `box` (default) and `underline` | The two looks `tome` repeats. Date-digit boxes and `AnswerBox`'s positioned input stay in the app. |
 | 2 | `label`, `helperText` and `error` are props of the inputs, wired with `useId` | The label's `for`, `aria-describedby` and `aria-invalid` are always right. `Label` is exported for custom layouts. |
 | 3 | Invalid = `error` is set; no `invalid` boolean | One source of truth, and an error always has a message, so it's never color alone. |
-| 4 | The error uses `status.error-strong` (red-800), not `text.error` (red-600) | red-600 is about 2:1 on the cyan page, too low for text and borders; red-800 is about 4.7:1. |
+| 4 | The error uses `status.error-strong` and `text.error`, both red-950 (`#450a0a`, 5.9:1 on the cyan page) | red-600 is 1.76:1 and red-800 is 3.04:1 on `#00acc1`; neither reaches 4.5:1. The placeholder uses `text.secondary` instead of `text.accent` (issue #39). |
 | 5 | Focus wins over the error color (lime border while focused) | Focus is always visible; the error stays in the message. |
 | 6 | `leadingIcon` and a `trailing` slot | Covers icons and a send `Button` (as in `TranslationInput`). In a `TextArea` they align to the bottom edge. |
 | 7 | Sizes in rows, not pixels | The height follows the font tokens. The `rows` attribute gives the right height before hydration. |

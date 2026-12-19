@@ -1,4 +1,5 @@
 import { ComponentManifest } from '../manifests/model.js'
+import { TokenMigrationRule } from '../tokens/model.js'
 
 const RULES = `## Rules
 
@@ -24,10 +25,11 @@ export class AgentsMdGenerator {
      * Writes the rules followed by an index of the components.
      *
      * @param {ComponentManifest[]} manifests - The validated manifests.
+     * @param {TokenMigrationRule[]} tokenRules - The renamed color tokens. Without any, the section is left out.
      *
      * @returns {string} The content of AGENTS.md. Components are ordered by name.
      */
-    generate(manifests: ComponentManifest[]): string {
+    generate(manifests: ComponentManifest[], tokenRules: TokenMigrationRule[] = []): string {
 
         const sorted = [...manifests].sort((a, b) => a.name.localeCompare(b.name))
         const index = sorted.map(manifest => `- **${manifest.name}** - ${manifest.purpose} (\`manifests/${manifest.name}.json\`)`)
@@ -43,6 +45,7 @@ export class AgentsMdGenerator {
             ...index,
             '',
             ...this.migrationSection(sorted),
+            ...this.tokenMigrationSection(tokenRules),
         ].join('\n')
     }
 
@@ -65,6 +68,29 @@ export class AgentsMdGenerator {
             'When you change code that uses an older component (from `toto-react` or the app itself), write it with the toto-design component instead:',
             '',
             ...migrating.flatMap(manifest => [`### ${manifest.name}`, '', '| Before | After |', '|---|---|', ...manifest.migration!.map(rule => `| ${tableCell(rule.from)} | ${tableCell(rule.to)} |`), '']),
+        ]
+    }
+
+    /**
+     * Writes the table from the old color token names to the new ones.
+     *
+     * @param {TokenMigrationRule[]} rules - The renamed tokens.
+     *
+     * @returns {string[]} The lines of the section, or no line when there is no rule.
+     */
+    private tokenMigrationSection(rules: TokenMigrationRule[]): string[] {
+
+        if (rules.length === 0) return []
+
+        return [
+            '## Migrating from older color tokens',
+            '',
+            'The semantic color tokens are named by role. When you change code that uses an old name, write the new one. The CSS variable is `--tds-` plus the token name with dashes (`color.text.primary` is `--tds-color-text-primary`):',
+            '',
+            '| Before | After | Note |',
+            '|---|---|---|',
+            ...rules.map(rule => `| \`${rule.from}\` | \`${rule.to}\` | ${tableCell(rule.note ?? '')} |`),
+            '',
         ]
     }
 }

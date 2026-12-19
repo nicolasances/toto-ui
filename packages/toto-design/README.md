@@ -9,13 +9,13 @@ The tokens are the only hand-maintained source of the design system. They live i
 | File | Layer | Rule |
 |------|-------|------|
 | `tokens/primitives.json` | Raw values: the palette, the scales | Never used by apps or components. |
-| `tokens/semantic.json` | Roles: `color.text.muted`, `spacing.4`, `radius.md`... | Every token is **exactly one reference** to a primitive, like `{color.cyan.800}`. No raw values. |
+| `tokens/semantic.json` | Roles: `color.text.secondary`, `spacing.4`, `radius.md`... | Every token is **exactly one reference** to a primitive, like `{color.cyan.800}`. No raw values. |
 
 Supported `$type` values: `color`, `dimension`, `number`, `fontWeight`, `fontFamily`, `shadow`. What a token is used for comes from its top-level group: `color`, `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, `spacing`, `radius`, `shadow`, `zIndex`, `breakpoint`, `size`. A `shadow` value is a CSS `box-shadow` string, which can embed references (`0 1px 2px {color.black-a50}`). A `fontFamily` value is a list of families.
 
 `npm run build` reads the two files and writes, in `dist/`:
 
-- `styles.css` (`toto-design/styles.css`): one `--tds-*` custom property on `:root` for every **semantic** token, plus the base font on `body`. `color.text.muted` becomes `--tds-color-text-muted`.
+- `styles.css` (`toto-design/styles.css`): one `--tds-*` custom property on `:root` for every **semantic** token, plus the base font on `body`. `color.text.secondary` becomes `--tds-color-text-secondary`.
 - `tailwind-preset.js` (`toto-design/tailwind-preset`): the Tailwind 3 preset.
 - `tokens/*.json` (`toto-design/tokens/primitives.json`, `.../semantic.json`): a copy of the token files, for agents and the audit.
 
@@ -37,11 +37,11 @@ The preset **replaces** Tailwind's colors, font sizes, font weights, line height
 
 | Semantic group | Utility | Example |
 |----------------|---------|---------|
-| `color.text.*` | `textColor` | `text-muted` |
-| `color.border.*` | `borderColor` | `border-subtle` |
-| `color.surface.*`, `color.action.*` | `backgroundColor` | `bg-surface-card`, `bg-action-primary` |
+| `color.text.*` | `textColor` | `text-secondary` |
+| `color.border.*` | `borderColor` | `border-default` |
+| `color.surface.*`, `color.state.*` | `backgroundColor` | `bg-surface-raised`, `bg-state-hover` |
 
-Not exposed in the preset: primitives, `color.status.*` and `size.*` (use their CSS variables). Opacity modifiers (`bg-surface-card/50`) are not supported: the colors are `var()` references, so Tailwind generates no class for them. Tailwind 4 is not supported yet.
+Not exposed in the preset: primitives, `color.feedback.*` and `size.*` (use their CSS variables). Opacity modifiers (`bg-surface-raised/50`) are not supported: the colors are `var()` references, so Tailwind generates no class for them. Tailwind 4 is not supported yet.
 
 ## Loading Comfortaa in a Next.js app
 

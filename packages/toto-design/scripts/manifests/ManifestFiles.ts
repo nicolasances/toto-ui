@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ComponentManifest } from './model.js'
+import { TokenMigrationRule } from '../tokens/model.js'
 import { ManifestValidator } from './ManifestValidator.js'
 
 /**
@@ -23,6 +24,16 @@ export class ManifestFiles {
         const files = readdirSync(join(this.packageRoot, 'manifests')).filter(file => file.endsWith('.json')).sort()
 
         return files.map(file => validator.validate(JSON.parse(readFileSync(join(this.packageRoot, 'manifests', file), 'utf8')), file))
+    }
+
+    /**
+     * Reads the old to new names of the renamed color tokens from tokens/migration.json.
+     *
+     * @returns {TokenMigrationRule[]} The rules, in file order.
+     */
+    readTokenMigration(): TokenMigrationRule[] {
+
+        return JSON.parse(readFileSync(join(this.packageRoot, 'tokens', 'migration.json'), 'utf8')).color
     }
 
     /**

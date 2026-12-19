@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { TokenFiles } from '../../scripts/tokens/TokenFiles.js'
 import { TokenSetBuilder } from '../../scripts/tokens/TokenSetBuilder.js'
@@ -283,5 +284,31 @@ describe('semantic color tokens named by role (#41)', () => {
         const set = buildApprovedTokens()
 
         assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 40)
+    })
+})
+
+describe('color token migration (tokens/migration.json)', () => {
+
+    const migration = JSON.parse(readFileSync(fileURLToPath(new URL('../../tokens/migration.json', import.meta.url)), 'utf8')) as { color: { from: string, to: string }[] }
+
+    it('only points to tokens that exist', () => {
+        const set = buildApprovedTokens()
+        const missing = migration.color.filter(rule => !semanticValue(set, rule.to)).map(rule => `${rule.from} -> ${rule.to}`)
+
+        assert.deepEqual(missing, [])
+    })
+
+    it('names each old token once', () => {
+        const names = migration.color.map(rule => rule.from)
+
+        assert.equal(new Set(names).size, names.length)
+    })
+
+    it('leaves no token of the new set unreachable', () => {
+        const set = buildApprovedTokens()
+        const targets = new Set(migration.color.map(rule => rule.to))
+        const unreachable = set.semantic.filter(token => token.path[0] === 'color' && token.path[1] !== 'feedback' && token.path[1] !== 'state').map(token => token.name).filter(name => !targets.has(name))
+
+        assert.deepEqual(unreachable, [])
     })
 })

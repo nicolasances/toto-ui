@@ -32,3 +32,10 @@ export interface TokenSet {
     primitives: Token[]     // The primitive layer. Never exposed to apps.
     semantic: Token[]       // The semantic layer. The only tokens that apps and components use.
 }
+
+/** How an old semantic color token is called now. */
+export interface TokenMigrationRule {
+    from: string            // The old token, e.g. 'color.text.default'.
+    to: string              // The token to use now, e.g. 'color.text.primary'.
+    note?: string           // What changes besides the name, e.g. a different value.
+}

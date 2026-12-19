@@ -82,7 +82,7 @@ Based on a usage count in `tome`: `primary` ~45 uses, `filled` 1, `tome`'s `seco
 | 2 | Icon-only buttons require `aria-label` in the props type, with a development warning as a fallback. | The label can't be forgotten in TypeScript, and JS callers still get told. |
 | 3 | `Button` takes `icon` as a React node; no `svgIconPath` object. | Composition (`icon={<Icon src=… />}`) keeps one input instead of two. |
 | 4 | Pressed, loading, disabled and focus are CSS only. | No state or hooks, so `Button` and `Icon` work in server components. |
-| 5 | `ghost` uses `text.brand` (cyan-900), not `tome`'s cyan-600. | cyan-600 on the cyan page is about 1.3:1 contrast, which is almost invisible. cyan-600 (`text.subtle`) is kept for disabled. |
+| 5 | `ghost` and `primary` use `text.brand` (cyan-950, 4.89:1 on the page), not `tome`'s cyan-600 or lime. | cyan-600 on the cyan page is about 1.3:1 and lime-200 is 2.3:1. `text.subtle` is now cyan-950 too (issue #39); `border.focus` is cyan-950 (4.89:1, needs 3:1). |
 | 6 | Disabled uses colors only (no extra opacity); the loading ring is lime. | With both, disabled buttons nearly disappeared and the ring matched the disabled border. |
 | 7 | Round buttons show a spinning arc while loading; pills show a pulsing ring. | Rotating a pill-shaped ring would swing it out of the button. |
 | 8 | `Icon` takes the current color by default (`color` is a typed text color token). Glyph and background are sibling mask layers. | Inside a `Button` the icon follows the variant and state. A child of the masked glyph would be clipped by its mask. |

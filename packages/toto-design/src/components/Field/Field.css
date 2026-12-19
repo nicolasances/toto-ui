@@ -61,7 +61,7 @@
 }
 
 .tds-field__input::placeholder {
-    color: var(--tds-color-text-accent);
+    color: var(--tds-color-text-secondary);
     opacity: 1;
 }
 

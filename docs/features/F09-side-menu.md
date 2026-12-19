@@ -27,6 +27,7 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 
 ## 4. Business Logic
 - All values from semantic tokens.
+- The menu background is its own token, `surface.sidebar` (opaque `cyan.700`), not `surface.subtle` (a 20% tint shared by `Card`, `List` and `Skeleton`). A token has one role (#38).
 - The active item is visually distinct and announced to screen readers.
 - When open as an overlay, it can be closed with the Escape key and by clicking outside, and focus is kept inside it while open.
 - The manifest documents the mapping from `toto-react`'s `SideMenu` props.

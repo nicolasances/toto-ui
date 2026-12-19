@@ -53,6 +53,19 @@ describe('AgentsMdGenerator', () => {
         assert.doesNotMatch(new AgentsMdGenerator().generate([manifestOf('Stack', 's')]), /Migrating/)
     })
 
+    it('lists the renamed color tokens in a table, with the note when there is one', () => {
+        const rules = [{ from: 'color.text.default', to: 'color.text.primary' }, { from: 'color.text.muted', to: 'color.text.secondary', note: 'Merged.' }]
+
+        const text = new AgentsMdGenerator().generate([manifestOf('Stack', 's')], rules)
+
+        assert.match(text, /## Migrating from older color tokens/)
+        assert.match(text, /\| Before \| After \| Note \|\n\|[-|\s]+\|\n\| `color\.text\.default` \| `color\.text\.primary` \| {2}\|\n\| `color\.text\.muted` \| `color\.text\.secondary` \| Merged\. \|/)
+    })
+
+    it('has no color token section when no token was renamed', () => {
+        assert.doesNotMatch(new AgentsMdGenerator().generate([manifestOf('Stack', 's')]), /older color tokens/)
+    })
+
     it('says it is generated and must not be edited', () => {
         assert.match(new AgentsMdGenerator().generate([]), /generated/i)
     })

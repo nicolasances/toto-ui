@@ -20,7 +20,7 @@ function main(): void {
         coverage.checkExports(new ExportReader().read(files.readEntrySource()), manifests)
         coverage.checkExamples(manifests, files.readExampleFiles())
 
-        files.writeAgentsMd(new AgentsMdGenerator().generate(manifests))
+        files.writeAgentsMd(new AgentsMdGenerator().generate(manifests, files.readTokenMigration()))
     }
     catch (error) {
         if (!(error instanceof ManifestError)) throw error

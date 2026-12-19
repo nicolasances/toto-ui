@@ -3,5 +3,5 @@
  */
 export function CodeBlock({ code }: { code: string }) {
 
-    return <pre className="overflow-x-auto rounded-lg bg-surface-shade p-4 text-base text-default">{code}</pre>
+    return <pre className="overflow-x-auto rounded-lg bg-state-hover p-4 text-base text-primary">{code}</pre>
 }

@@ -7,5 +7,5 @@
 
 .tds-label__required {
     margin-left: var(--tds-spacing-0-5);
-    color: var(--tds-color-status-error-strong);
+    color: var(--tds-color-feedback-danger-border);
 }

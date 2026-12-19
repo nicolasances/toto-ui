@@ -14,7 +14,7 @@ export function PrimitiveColors() {
                     <ul className="grid grid-cols-3 gap-3 md:grid-cols-6 lg:grid-cols-8">
                         {entries.map(entry => (
                             <li key={entry.name} className="text-sm">
-                                <span aria-hidden className="block h-10 rounded-md border border-default" style={{ background: entry.value }} />
+                                <span aria-hidden className="block h-10 rounded-md border border-strong" style={{ background: entry.value }} />
                                 <span className="mt-1 block font-semibold">{shortName(entry)}</span>
                                 <span className="block break-all text-secondary">{entry.value}</span>
                             </li>

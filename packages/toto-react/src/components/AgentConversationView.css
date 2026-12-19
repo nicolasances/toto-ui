@@ -15,7 +15,7 @@
 .ttr-conversation__message {
     padding: var(--tds-spacing-2) var(--tds-spacing-4);
     border-radius: var(--tds-radius-3xl);
-    color: var(--tds-color-text-subtle);
+    color: var(--tds-color-text-brand);
     font-size: var(--tds-font-size-xl);
     opacity: 0.9;
 }

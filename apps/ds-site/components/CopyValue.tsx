@@ -16,7 +16,7 @@ export function CopyValue({ value }: { value: string }) {
     }
 
     return (
-        <button type="button" onClick={copy} title="Copy" className="rounded-sm bg-surface-shade px-1-5 py-0-5 text-left text-sm font-medium text-default hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2">
+        <button type="button" onClick={copy} title="Copy" className="rounded-sm bg-state-hover px-1-5 py-0-5 text-left text-sm font-medium text-primary hover:bg-surface-sunken focus-visible:outline focus-visible:outline-2">
             {value}
             <span role="status" className="ml-1-5 text-secondary">{copied ? 'Copied' : ''}</span>
         </button>

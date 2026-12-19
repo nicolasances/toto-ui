@@ -20,17 +20,17 @@
 
 .tds-field__control--box {
     padding: var(--tds-spacing-3) var(--tds-spacing-4);
-    border: var(--tds-size-border-thick) solid var(--tds-color-border-light);
+    border: var(--tds-size-border-thick) solid var(--tds-color-border-default);
     border-radius: var(--tds-radius-lg);
 }
 
 .tds-field__control--underline {
     padding: var(--tds-spacing-1) var(--tds-spacing-2);
-    border-bottom: var(--tds-size-border-thick) solid var(--tds-color-border-light);
+    border-bottom: var(--tds-size-border-thick) solid var(--tds-color-border-default);
 }
 
 .tds-field__control--invalid {
-    border-color: var(--tds-color-status-error-strong);
+    border-color: var(--tds-color-feedback-danger-border);
 }
 
 /* Focus wins over the error color, so focus is always visible. The error stays in the message. */
@@ -39,7 +39,7 @@
 }
 
 .tds-field__control--disabled {
-    border-color: var(--tds-color-border-medium);
+    border-color: var(--tds-color-border-strong);
     color: var(--tds-color-text-disabled);
     cursor: not-allowed;
 }
@@ -56,7 +56,7 @@
     font-family: inherit;
     font-size: var(--tds-font-size-xl);
     line-height: var(--tds-line-height-snug);
-    color: var(--tds-color-text-default);
+    color: var(--tds-color-text-primary);
     touch-action: manipulation;
 }
 
@@ -86,5 +86,5 @@
 
 .tds-field__message--error {
     font-weight: var(--tds-font-weight-semibold);
-    color: var(--tds-color-text-error);
+    color: var(--tds-color-text-danger);
 }

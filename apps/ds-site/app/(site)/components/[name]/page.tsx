@@ -33,7 +33,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         <Screen>
             <Stack gap="6">
                 <Stack gap="2">
-                    <Link href="/components" className="text-lg text-inverse underline">Components</Link>
+                    <Link href="/components" className="text-lg text-on-accent underline">Components</Link>
                     <PageTitle title={manifest.name}>{manifest.purpose}</PageTitle>
                 </Stack>
 

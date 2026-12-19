@@ -4,14 +4,14 @@
     flex-direction: column;
     gap: var(--tds-spacing-1);
     box-sizing: border-box;
-    color: var(--tds-color-text-inverse);
+    color: var(--tds-color-text-on-accent);
 }
 
 .tds-side-menu--sidebar {
     width: var(--tds-size-sidebar-width);
     min-height: 100%;
     padding: var(--tds-spacing-6) var(--tds-spacing-4);
-    border-right: var(--tds-size-border-thin) solid var(--tds-color-border-subtle);
+    border-right: var(--tds-size-border-thin) solid var(--tds-color-border-default);
     background: var(--tds-color-surface-sidebar);
 }
 
@@ -51,19 +51,19 @@
 }
 
 .tds-side-menu-item:hover {
-    background: var(--tds-color-surface-glass);
+    background: var(--tds-color-state-hover-inverse);
 }
 
 /* Items sit on surface.sidebar (cyan-700), where border.focus is only 2.5:1: use the inverse ring (WCAG 1.4.11). */
 .tds-side-menu-item:focus-visible {
-    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus-inverse);
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus-on-accent);
     outline-offset: var(--tds-size-border-thin);
 }
 
 /* The current page: a filled row and bold text, so it is not shown by color alone. */
 .tds-side-menu-item--active,
 .tds-side-menu-item--active:hover {
-    background: var(--tds-color-action-primary);
+    background: var(--tds-color-surface-accent);
     font-weight: var(--tds-font-weight-bold);
 }
 
@@ -86,7 +86,7 @@
     flex: none;
     padding: var(--tds-spacing-1) var(--tds-spacing-3);
     border-radius: var(--tds-radius-full);
-    background: var(--tds-color-surface-translucent);
+    background: var(--tds-color-surface-accent);
     color: var(--tds-color-text-accent);
     font-size: var(--tds-font-size-sm);
     font-weight: var(--tds-font-weight-semibold);
@@ -107,7 +107,7 @@
 
 .tds-side-menu-group__label {
     padding: var(--tds-spacing-2) var(--tds-spacing-3-5) 0;
-    color: var(--tds-color-text-inverse);
+    color: var(--tds-color-text-on-accent);
     font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-bold);
 }
@@ -147,11 +147,11 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--tds-color-surface-page);
-    color: var(--tds-color-text-inverse);
+    color: var(--tds-color-text-on-accent);
 }
 
 .tds-side-menu-dialog::backdrop {
-    background: var(--tds-color-surface-backdrop);
+    background: var(--tds-color-surface-overlay);
 }
 
 .tds-side-menu-dialog[open] {

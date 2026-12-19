@@ -11,10 +11,10 @@ function semantic(name: string, type: TokenType, value: string): Token {
 const set: TokenSet = {
     primitives: [{ path: ['color', 'cyan', '800'], name: 'color.cyan.800', type: 'color', layer: 'primitive', value: '#006064' }],
     semantic: [
-        semantic('color.text.muted', 'color', 'rgba(0, 0, 0, 0.5)'),
-        semantic('color.surface.card', 'color', '#ffffff'),
-        semantic('color.action.primary', 'color', '#006064'),
-        semantic('color.border.subtle', 'color', '#eeeeee'),
+        semantic('color.text.secondary', 'color', 'rgba(0, 0, 0, 0.5)'),
+        semantic('color.surface.raised', 'color', '#ffffff'),
+        semantic('color.state.hover', 'color', '#006064'),
+        semantic('color.border.default', 'color', '#eeeeee'),
         semantic('fontSize.base', 'dimension', '12px'),
         semantic('spacing.2', 'dimension', '8px'),
         semantic('radius.md', 'dimension', '6px'),
@@ -30,15 +30,15 @@ describe('TailwindPreset', () => {
     const theme = new TailwindPreset().build(set).theme
 
     it('maps text colors to textColor only, without the group in the key', () => {
-        assert.deepEqual(theme.textColor, { muted: 'var(--tds-color-text-muted)' })
+        assert.deepEqual(theme.textColor, { secondary: 'var(--tds-color-text-secondary)' })
     })
 
-    it('maps surface and action colors to backgroundColor, keeping the group in the key', () => {
-        assert.deepEqual(theme.backgroundColor, { 'surface-card': 'var(--tds-color-surface-card)', 'action-primary': 'var(--tds-color-action-primary)' })
+    it('maps surface and state colors to backgroundColor, keeping the group in the key', () => {
+        assert.deepEqual(theme.backgroundColor, { 'surface-raised': 'var(--tds-color-surface-raised)', 'state-hover': 'var(--tds-color-state-hover)' })
     })
 
     it('maps border colors to borderColor only', () => {
-        assert.deepEqual(theme.borderColor, { subtle: 'var(--tds-color-border-subtle)' })
+        assert.deepEqual(theme.borderColor, { default: 'var(--tds-color-border-default)' })
     })
 
     it('maps the scales to their Tailwind theme keys with var() values', () => {
@@ -82,10 +82,10 @@ describe('TailwindPreset', () => {
         const className = (name: string) => new TailwindPreset().className(semantic(name, 'color', 'x'))
 
         it('names the utility of each color group', () => {
-            assert.equal(className('color.text.muted'), 'text-muted')
-            assert.equal(className('color.border.subtle'), 'border-subtle')
-            assert.equal(className('color.surface.card'), 'bg-surface-card')
-            assert.equal(className('color.action.primary'), 'bg-action-primary')
+            assert.equal(className('color.text.secondary'), 'text-secondary')
+            assert.equal(className('color.border.default'), 'border-default')
+            assert.equal(className('color.surface.raised'), 'bg-surface-raised')
+            assert.equal(className('color.state.hover'), 'bg-state-hover')
         })
 
         it('names the utility of each scale', () => {
@@ -102,7 +102,7 @@ describe('TailwindPreset', () => {
         })
 
         it('has no class for tokens that are only CSS variables', () => {
-            assert.equal(className('color.status.error'), undefined)
+            assert.equal(className('color.feedback.danger.fg'), undefined)
             assert.equal(className('size.header-height'), undefined)
         })
 

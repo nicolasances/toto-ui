@@ -7,7 +7,7 @@ import { Section } from 'toto-design'
 export function Panel({ id, title, children }: { id?: string, title?: string, children: ReactNode }) {
 
     return (
-        <div id={id} className="scroll-mt-6 overflow-x-auto rounded-lg bg-surface-light px-4 text-default">
+        <div id={id} className="scroll-mt-6 overflow-x-auto rounded-lg bg-surface-raised px-4 text-primary">
             <Section title={title}>{children}</Section>
         </div>
     )

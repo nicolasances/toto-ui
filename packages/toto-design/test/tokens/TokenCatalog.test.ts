@@ -8,7 +8,7 @@ const set: TokenSet = {
         { path: ['spacing', '8px'], name: 'spacing.8px', type: 'dimension', layer: 'primitive', value: '0.5rem' },
     ],
     semantic: [
-        { path: ['color', 'action', 'primary'], name: 'color.action.primary', type: 'color', layer: 'semantic', value: '#155e75', reference: 'color.cyan.800' },
+        { path: ['color', 'state', 'hover'], name: 'color.state.hover', type: 'color', layer: 'semantic', value: '#155e75', reference: 'color.cyan.800' },
         { path: ['spacing', '2'], name: 'spacing.2', type: 'dimension', layer: 'semantic', value: '0.5rem', reference: 'spacing.8px' },
         { path: ['color', 'status', 'error'], name: 'color.status.error', type: 'color', layer: 'semantic', value: '#dc2626', reference: 'color.red.600' },
     ] as Token[],
@@ -20,13 +20,13 @@ describe('TokenCatalog', () => {
 
     it('lists the semantic tokens with their CSS variable, Tailwind class and primitive', () => {
         assert.deepEqual(catalog.semantic[0], {
-            name: 'color.action.primary', group: 'color.action', type: 'color', value: '#155e75',
-            reference: 'color.cyan.800', cssVar: '--tds-color-action-primary', tailwindClass: 'bg-action-primary',
+            name: 'color.state.hover', group: 'color.state', type: 'color', value: '#155e75',
+            reference: 'color.cyan.800', cssVar: '--tds-color-state-hover', tailwindClass: 'bg-state-hover',
         })
     })
 
     it('groups colors by use and the other tokens by their first path segment', () => {
-        assert.deepEqual(catalog.semantic.map(entry => entry.group), ['color.action', 'spacing', 'color.status'])
+        assert.deepEqual(catalog.semantic.map(entry => entry.group), ['color.state', 'spacing', 'color.status'])
     })
 
     it('leaves the Tailwind class out for tokens that are only CSS variables', () => {

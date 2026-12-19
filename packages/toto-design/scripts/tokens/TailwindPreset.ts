@@ -8,12 +8,12 @@ interface ColorGroupMapping {
     utility: string         // The class prefix of the theme key, e.g. 'text' for textColor.
 }
 
-/** The color groups. A group that is not here (status) is only available as CSS variable. */
+/** The color groups. A group that is not here (feedback) is only available as CSS variable. */
 const COLOR_GROUPS: Record<string, ColorGroupMapping> = {
     text: { themeKey: 'textColor', keepGroup: false, utility: 'text' },
     border: { themeKey: 'borderColor', keepGroup: false, utility: 'border' },
     surface: { themeKey: 'backgroundColor', keepGroup: true, utility: 'bg' },
-    action: { themeKey: 'backgroundColor', keepGroup: true, utility: 'bg' },
+    state: { themeKey: 'backgroundColor', keepGroup: true, utility: 'bg' },
 }
 
 /** A token group that maps one to one to a Tailwind theme key, with var() values. */

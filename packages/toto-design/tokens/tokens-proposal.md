@@ -100,6 +100,7 @@ The test page's `text-default` and `text-muted` keep working.
 | `color.surface.light` | `color.cyan.200` | `#a5f3fc` ×10; `#cffafe` ×3; `#bfdbfe` ×2 (merged, used twice) |
 | `color.surface.highlight` | `color.lime.200` | `#d9f99d` ×19; `#bef264` ×2; `#a3e635` ×1 |
 | `color.surface.subtle` | `color.cyan-700-a20` | `rgb(14 116 144 / 0.2)` ×5; `rgb(21 94 117 / 0.2)` ×1; `rgb(22 78 99 / 0.2)` ×1; `rgb(103 232 249 / 0.2)` ×1; `rgb(103 232 249 / 0.3)` ×1; `rgb(14 116 144 / 0.4)` ×1; `rgb(21 94 117 / 0.4)` ×1 |
+| `color.surface.sidebar` | `color.cyan.700` | Side menu background (split out of `surface.subtle`) |
 | `color.surface.translucent` | `color.cyan-800-a60` | `rgb(21 94 117 / 0.6)` ×6; `rgb(21 94 117 / 0.8)` ×1 |
 | `color.surface.shade` | `color.black-a10` | `rgb(0 0 0 / 0.1)` ×5 |
 | `color.surface.glass` | `color.white-a30` | `rgb(255 255 255 / 0.3)` ×3 |

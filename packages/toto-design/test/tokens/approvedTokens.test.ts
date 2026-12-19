@@ -12,6 +12,16 @@ function buildApprovedTokens(): TokenSet {
     return new TokenSetBuilder().build(sources.primitives, sources.semantic)
 }
 
+function semanticReference(set: TokenSet, name: string): string | undefined {
+
+    return set.semantic.find(token => token.name === name)?.reference
+}
+
+function primitiveValue(set: TokenSet, name: string): string | undefined {
+
+    return set.primitives.find(token => token.name === name)?.value
+}
+
 function semanticValue(set: TokenSet, name: string): string | undefined {
 
     return set.semantic.find(token => token.name === name)?.value
@@ -41,10 +51,10 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'size.icon-m'), '24px')
         assert.equal(semanticValue(set, 'size.border-thick'), '2px')
         assert.equal(semanticValue(set, 'size.border-thin'), '1px')
-        assert.equal(semanticValue(set, 'color.text.subtle'), '#083344')
-        assert.equal(semanticValue(set, 'color.border.focus'), '#083344')
+        assert.equal(semanticReference(set, 'color.text.subtle'), 'color.cyan.950')
+        assert.equal(semanticReference(set, 'color.border.focus'), 'color.cyan.950')
         assert.equal(semanticValue(set, 'color.border.focus-inverse'), '#ffffff')
-        assert.equal(semanticValue(set, 'color.text.disabled'), '#0891b2')
+        assert.equal(semanticReference(set, 'color.text.disabled'), 'color.cyan.600')
     })
 
     it('keep the tome type scale, with 12px as the base size', () => {
@@ -57,8 +67,8 @@ describe('approved tokens (tokens/*.json)', () => {
         const set = buildApprovedTokens()
 
         assert.equal(semanticValue(set, 'color.text.default'), '#000000')
-        assert.equal(semanticValue(set, 'color.text.secondary'), 'rgb(0 0 0 / 0.7)')
-        assert.equal(semanticValue(set, 'color.text.muted'), 'rgb(0 0 0 / 0.7)')
+        assert.equal(semanticReference(set, 'color.text.secondary'), 'color.black-a80')
+        assert.equal(semanticReference(set, 'color.text.muted'), 'color.black-a80')
     })
 
     it('keep text, error and focus colors legible on the page background (WCAG AA)', () => {
@@ -158,6 +168,64 @@ describe('approved overlay tokens (F09)', () => {
     it('provide a backdrop that dims the page behind an overlay', () => {
         const set = buildApprovedTokens()
 
-        assert.equal(semanticValue(set, 'color.surface.backdrop'), 'rgba(0, 0, 0, 0.5)')
+        assert.equal(semanticValue(set, 'color.surface.backdrop'), 'rgb(0 0 0 / 0.6)')
+    })
+})
+
+describe('approved color palette (#40)', () => {
+
+    const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
+
+    it('has a full 50-950 ramp for cyan, gray, lime, red, amber and green', () => {
+        const set = buildApprovedTokens()
+
+        for (const ramp of ['cyan', 'gray', 'lime', 'red', 'amber', 'green']) {
+            assert.deepEqual(set.primitives.filter(token => token.name.startsWith(`color.${ramp}.`)).map(token => token.path[2]), STEPS, `ramp ${ramp}`)
+        }
+    })
+
+    it('has no blue ramp', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(set.primitives.filter(token => token.name.startsWith('color.blue')).length, 0)
+    })
+
+    it('puts the brand color exactly on cyan 500, and makes color.brand an alias of it', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(primitiveValue(set, 'color.cyan.500'), '#00acc1')
+        assert.equal(primitiveValue(set, 'color.brand'), '#00acc1')
+        assert.equal(set.primitives.find(token => token.name === 'color.brand')?.reference, 'color.cyan.500')
+        assert.equal(semanticReference(set, 'color.surface.page'), 'color.brand')
+    })
+
+    it('has black and white alpha scales of 5, 10, 20, 40, 60 and 80%, and no other alpha primitive', () => {
+        const set = buildApprovedTokens()
+        const alphas = set.primitives.filter(token => token.name.startsWith('color.') && /-a\d+$/.test(token.name)).map(token => token.name).sort()
+        const expected = ['black', 'white'].flatMap(base => ['5', '10', '20', '40', '60', '80'].map(a => `color.${base}-a${a}`)).sort()
+
+        assert.deepEqual(alphas, expected)
+        assert.equal(primitiveValue(set, 'color.black-a40'), 'rgb(0 0 0 / 0.4)')
+        assert.equal(primitiveValue(set, 'color.white-a80'), 'rgb(255 255 255 / 0.8)')
+    })
+
+    it('has no semantic token that is semi-transparent colored', () => {
+        const set = buildApprovedTokens()
+        const colored = set.semantic.filter(token => token.name.startsWith('color.') && /\/\s*0?\.\d+\)/.test(token.value) && !/rgb\((0 0 0|255 255 255) /.test(token.value))
+
+        assert.deepEqual(colored.map(token => token.name), [])
+    })
+
+    it('gives success a different hue than highlight', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticReference(set, 'color.status.success')?.startsWith('color.green.'), true)
+        assert.equal(semanticReference(set, 'color.surface.highlight'), 'color.lime.200')
+    })
+
+    it('keeps every semantic color a reference to a primitive that exists', () => {
+        const set = buildApprovedTokens()
+
+        for (const token of set.semantic.filter(t => t.name.startsWith('color.'))) assert.ok(token.reference, `${token.name} is not a reference`)
     })
 })

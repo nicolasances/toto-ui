@@ -12,8 +12,8 @@ export async function LiveExample({ title, file }: { title: string, file: string
 
     return (
         <figure className="flex flex-col gap-2">
-            <figcaption className="text-lg font-semibold text-default">{title}</figcaption>
-            <div className="ds-example relative overflow-hidden rounded-lg border border-light"><Example /></div>
+            <figcaption className="text-lg font-semibold text-primary">{title}</figcaption>
+            <div className="ds-example relative overflow-hidden rounded-lg border border-default"><Example /></div>
             <CodeBlock code={exampleSource(file)} />
         </figure>
     )

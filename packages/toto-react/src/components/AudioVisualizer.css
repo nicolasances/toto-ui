@@ -28,11 +28,11 @@
 }
 
 .ttr-visualizer__bar--default {
-    background: var(--tds-color-text-subtle);
+    background: var(--tds-color-text-brand);
 }
 
 .ttr-visualizer__bar--dark {
-    background: var(--tds-color-action-primary);
+    background: var(--tds-color-surface-accent);
 }
 
 .ttr-visualizer__bar--light {

@@ -39,7 +39,7 @@ describe('approved tokens (tokens/*.json)', () => {
     it('provide every semantic token that the ds-site test page uses', () => {
         const set = buildApprovedTokens()
 
-        for (const name of ['color.text.default', 'color.text.muted', 'color.border.subtle', 'color.surface.card', 'fontSize.lg', 'spacing.4']) {
+        for (const name of ['color.text.primary', 'color.text.secondary', 'color.border.default', 'color.surface.raised', 'fontSize.lg', 'spacing.4']) {
             assert.ok(semanticValue(set, name), `missing ${name}`)
         }
     })
@@ -51,9 +51,9 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'size.icon-m'), '24px')
         assert.equal(semanticValue(set, 'size.border-thick'), '2px')
         assert.equal(semanticValue(set, 'size.border-thin'), '1px')
-        assert.equal(semanticReference(set, 'color.text.subtle'), 'color.cyan.950')
+        assert.equal(semanticReference(set, 'color.text.brand'), 'color.cyan.950')
         assert.equal(semanticReference(set, 'color.border.focus'), 'color.cyan.950')
-        assert.equal(semanticValue(set, 'color.border.focus-inverse'), '#ffffff')
+        assert.equal(semanticValue(set, 'color.border.focus-on-accent'), '#ffffff')
         assert.equal(semanticReference(set, 'color.text.disabled'), 'color.cyan.600')
     })
 
@@ -63,12 +63,11 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'fontSize.base'), '12px')
     })
 
-    it('give the three text levels as opacity roles on black', () => {
+    it('give the two text levels as opacity roles on black', () => {
         const set = buildApprovedTokens()
 
-        assert.equal(semanticValue(set, 'color.text.default'), '#000000')
+        assert.equal(semanticValue(set, 'color.text.primary'), '#000000')
         assert.equal(semanticReference(set, 'color.text.secondary'), 'color.black-a80')
-        assert.equal(semanticReference(set, 'color.text.muted'), 'color.black-a80')
     })
 
     it('keep text, error and focus colors legible on the page background (WCAG AA)', () => {
@@ -92,11 +91,11 @@ describe('approved tokens (tokens/*.json)', () => {
             return (hi + 0.05) / (lo + 0.05)
         }
 
-        for (const name of ['color.text.default', 'color.text.secondary', 'color.text.muted', 'color.text.brand', 'color.text.subtle', 'color.text.error']) {
+        for (const name of ['color.text.primary', 'color.text.secondary', 'color.text.brand', 'color.text.danger']) {
             assert.ok(ratio(name) >= 4.5, `${name} is ${ratio(name).toFixed(2)}:1`)
         }
         // text.disabled (cyan-600) is left out on purpose: WCAG 1.4.3 exempts inactive components from the contrast minimum.
-        assert.ok(ratio('color.status.error-strong') >= 3, `color.status.error-strong is ${ratio('color.status.error-strong').toFixed(2)}:1`)
+        assert.ok(ratio('color.feedback.danger.border') >= 3, `color.feedback.danger.border is ${ratio('color.feedback.danger.border').toFixed(2)}:1`)
         assert.ok(ratio('color.border.focus') >= 3, `color.border.focus is ${ratio('color.border.focus').toFixed(2)}:1`)
     })
 
@@ -106,7 +105,7 @@ describe('approved tokens (tokens/*.json)', () => {
             const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
             return 0.2126 * r + 0.7152 * g + 0.0722 * b
         }
-        const [hi, lo] = [lum(semanticValue(set, 'color.border.focus-inverse')!), lum(semanticValue(set, 'color.surface.sidebar')!)].sort((a, b) => b - a)
+        const [hi, lo] = [lum(semanticValue(set, 'color.border.focus-on-accent')!), lum(semanticValue(set, 'color.surface.sidebar')!)].sort((a, b) => b - a)
 
         assert.ok((hi + 0.05) / (lo + 0.05) >= 3)
     })
@@ -168,7 +167,7 @@ describe('approved overlay tokens (F09)', () => {
     it('provide a backdrop that dims the page behind an overlay', () => {
         const set = buildApprovedTokens()
 
-        assert.equal(semanticValue(set, 'color.surface.backdrop'), 'rgb(0 0 0 / 0.6)')
+        assert.equal(semanticValue(set, 'color.surface.overlay'), 'rgb(0 0 0 / 0.6)')
     })
 })
 
@@ -219,7 +218,7 @@ describe('approved color palette (#40)', () => {
     it('gives success a different hue than highlight', () => {
         const set = buildApprovedTokens()
 
-        assert.equal(semanticReference(set, 'color.status.success')?.startsWith('color.green.'), true)
+        assert.equal(semanticReference(set, 'color.feedback.success.border')?.startsWith('color.green.'), true)
         assert.equal(semanticReference(set, 'color.surface.highlight'), 'color.lime.200')
     })
 
@@ -227,5 +226,62 @@ describe('approved color palette (#40)', () => {
         const set = buildApprovedTokens()
 
         for (const token of set.semantic.filter(t => t.name.startsWith('color.'))) assert.ok(token.reference, `${token.name} is not a reference`)
+    })
+})
+
+describe('semantic color tokens named by role (#41)', () => {
+
+    const roleGroups = ['text', 'surface', 'border', 'feedback', 'state']
+
+    it('has only the role groups under color', () => {
+        const set = buildApprovedTokens()
+        const groups = new Set(set.semantic.filter(token => token.path[0] === 'color').map(token => token.path[1]))
+
+        assert.deepEqual([...groups].sort(), [...roleGroups].sort())
+    })
+
+    it('has no token named by its appearance', () => {
+        const set = buildApprovedTokens()
+        const appearance = ['light', 'shade', 'glass', 'translucent', 'medium', 'dark', 'subtle', 'inverse', 'inverse-muted', 'muted', 'default-text']
+        const offenders = set.semantic.filter(token => token.path[0] === 'color' && token.path[1] !== 'border' && appearance.includes(token.path[2])).map(token => token.name)
+
+        assert.deepEqual(offenders, [])
+    })
+
+    it('gives each role one token: no two tokens of a group share a primitive', () => {
+        const set = buildApprovedTokens()
+        const seen = new Map<string, string>()
+        const duplicates: string[] = []
+
+        for (const token of set.semantic.filter(token => token.path[0] === 'color' && token.path[1] !== 'feedback')) {
+            const key = `${token.path[1]}:${token.reference}`
+            if (seen.has(key)) duplicates.push(`${token.name} = ${seen.get(key)}`)
+            else seen.set(key, token.name)
+        }
+
+        // surface.highlight and text.highlight are different groups, so they may share lime.200.
+        assert.deepEqual(duplicates, [])
+    })
+
+    it('gives every feedback kind a fg, bg and border', () => {
+        const set = buildApprovedTokens()
+
+        for (const kind of ['danger', 'success', 'warning', 'info']) {
+            for (const part of ['fg', 'bg', 'border']) assert.ok(semanticValue(set, `color.feedback.${kind}.${part}`), `missing color.feedback.${kind}.${part}`)
+        }
+    })
+
+    it('gives hover and pressed states as overlays on the black or white alpha scale', () => {
+        const set = buildApprovedTokens()
+
+        for (const name of ['color.state.hover', 'color.state.pressed', 'color.state.hover-inverse']) {
+            assert.match(semanticReference(set, name)!, /^color\.(black|white)-a\d+$/, name)
+        }
+    })
+
+    it('keeps the number of color tokens within reach of a reader', () => {
+        const set = buildApprovedTokens()
+
+        assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 40)
     })
 })

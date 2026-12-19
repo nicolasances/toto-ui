@@ -16,7 +16,7 @@ export function SiteHeader({ nav }: { nav: SiteNav }) {
     return (
         <div className="w-full px-2">
             <Row gap="2" justify="between">
-                <Link href={nav.home.href} className="text-lg font-bold text-inverse no-underline">{nav.home.label}</Link>
+                <Link href={nav.home.href} className="text-lg font-bold text-on-accent no-underline">{nav.home.label}</Link>
                 <Button icon={<Icon src="/icons/menu.svg" />} aria-label="Menu" variant="ghost" onClick={() => setOpen(true)} />
             </Row>
             <SideMenu label="Site" variant="overlay" open={open} onClose={() => setOpen(false)}>

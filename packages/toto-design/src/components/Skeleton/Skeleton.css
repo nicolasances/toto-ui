@@ -1,6 +1,6 @@
 .tds-skeleton {
     display: block;
-    background: linear-gradient(90deg, var(--tds-color-surface-translucent), var(--tds-color-surface-subtle), var(--tds-color-surface-translucent));
+    background: linear-gradient(90deg, var(--tds-color-surface-accent), var(--tds-color-surface-sunken), var(--tds-color-surface-accent));
     background-size: 200% 100%;
     animation: tds-skeleton-shimmer var(--tds-motion-shimmer) ease-in-out infinite;
 }

@@ -38,7 +38,7 @@ export function ChatDockDemo() {
 
     return (
         <DemoFrame height="h-64">
-            <div style={{ paddingBottom: dockHeight }} className="p-4 text-inverse">Page content. The dock reports its height, so the content can keep clear of it.</div>
+            <div style={{ paddingBottom: dockHeight }} className="p-4 text-on-accent">Page content. The dock reports its height, so the content can keep clear of it.</div>
             <ChatDock sendMessage={async () => 'demo-conversation'} onHeightChange={setDockHeight} />
         </DemoFrame>
     )
@@ -73,7 +73,7 @@ export function AudioVisualizerDemo() {
         <div className="flex flex-col gap-2">
             {VISUALIZER_THEMES.map(theme => (
                 <div key={theme} className="relative rounded-lg bg-surface-page">
-                    <div className="h-8 p-2 text-sm text-inverse">{theme}</div>
+                    <div className="h-8 p-2 text-sm text-on-accent">{theme}</div>
                     <AudioVisualizer stream={null} isRecording={false} height={32} theme={theme} />
                 </div>
             ))}

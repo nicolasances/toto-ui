@@ -24,7 +24,7 @@
     min-width: 0;
     overflow: hidden;
     border-radius: var(--tds-radius-full);
-    background: var(--tds-color-surface-card);
+    background: var(--tds-color-surface-raised);
 }
 
 .tds-progress--m .tds-progress__track {

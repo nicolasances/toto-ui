@@ -39,7 +39,7 @@
 .tds-loader__ring {
     display: block;
     box-sizing: border-box;
-    border: var(--tds-size-border-thick) solid var(--tds-color-border-subtle);
+    border: var(--tds-size-border-thick) solid var(--tds-color-border-default);
     border-top-color: var(--tds-color-border-highlight);
     border-radius: var(--tds-radius-full);
     animation: tds-loader-spin var(--tds-motion-spin) linear infinite;

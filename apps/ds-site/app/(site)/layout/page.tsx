@@ -11,9 +11,9 @@ function DeviceFrame({ title, src, width, height, scale }: { title: string, src:
 
     return (
         <Stack gap="2">
-            <h3 className="text-xl font-semibold text-default">{title} ({width} x {height})</h3>
+            <h3 className="text-xl font-semibold text-primary">{title} ({width} x {height})</h3>
             <div style={{ width: width * scale, height: height * scale }}>
-                <iframe title={title} src={src} style={{ width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }} className="rounded-lg border border-light" />
+                <iframe title={title} src={src} style={{ width, height, transform: `scale(${scale})`, transformOrigin: 'top left' }} className="rounded-lg border border-default" />
             </div>
         </Stack>
     )

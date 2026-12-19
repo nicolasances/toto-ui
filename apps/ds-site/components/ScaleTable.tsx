@@ -13,7 +13,7 @@ export function ScaleTable({ title, entries, visual }: { title: string, entries:
         <table className="mb-6 w-full border-collapse text-left text-base last:mb-0">
             <caption className="pb-2 text-left text-xl font-semibold">{title}</caption>
             <thead>
-                <tr className="border-b border-default text-sm text-secondary">
+                <tr className="border-b border-strong text-sm text-secondary">
                     <th scope="col">Token</th>
                     <th scope="col">Value</th>
                     <th scope="col">Primitive</th>
@@ -23,7 +23,7 @@ export function ScaleTable({ title, entries, visual }: { title: string, entries:
             </thead>
             <tbody>
                 {entries.map(entry => (
-                    <tr key={entry.name} className="border-b border-subtle align-middle">
+                    <tr key={entry.name} className="border-b border-default align-middle">
                         <th scope="row" className="py-2 pr-4 font-semibold">{shortName(entry)}</th>
                         <td className="pr-4">{entry.value}</td>
                         <td className="pr-4">{entry.reference}</td>

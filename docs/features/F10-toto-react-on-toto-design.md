@@ -64,3 +64,5 @@ Make `toto-react` depend on `toto-design`, so the UI primitives exist in one pla
 | 1 | `toto-design` as a dependency or a peer dependency of `toto-react`? | **Answered:** peer dependency (decision 4). |
 | 2 | Does `ToggleableMenuItem` stay in `toto-react` or move into `toto-design` with `SideMenu`? | **Answered:** it is a compatibility export mapped onto `SideMenuToggle`. F09 (#33) added `SideMenuToggle` to `toto-design`. The compatibility `ToggleableMenuItem` / `toggleableItems` map onto it; see the migration tables in the `SideMenu` and `SideMenuToggle` manifests. |
 | 3 | When are the compatibility exports removed? | **Answered:** `toto-react` 2.0.0 (decision 5). |
+
+**Issue #46:** the "transcribing…" texts in `ChatInput` and `VoiceAgentDock` use `text.secondary` instead of `text.subtle`, so they are lighter than the content around them. This is a visible change, so it ships as `toto-react` 2.0.0, which needs `toto-design` >= 0.8.0 (new tokens `text.disabled`, `border.focus-inverse`).

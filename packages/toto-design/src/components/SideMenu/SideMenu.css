@@ -54,8 +54,9 @@
     background: var(--tds-color-surface-glass);
 }
 
+/* Items sit on surface.sidebar (cyan-700), where border.focus is only 2.5:1: use the inverse ring (WCAG 1.4.11). */
 .tds-side-menu-item:focus-visible {
-    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus);
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus-inverse);
     outline-offset: var(--tds-size-border-thin);
 }
 

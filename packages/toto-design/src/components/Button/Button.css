@@ -88,7 +88,7 @@
 .tds-button:disabled {
     border-color: var(--tds-color-border-medium);
     background: var(--tds-color-surface-transparent);
-    color: var(--tds-color-text-subtle);
+    color: var(--tds-color-text-disabled);
     cursor: not-allowed;
 }
 

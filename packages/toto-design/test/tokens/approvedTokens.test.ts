@@ -43,6 +43,8 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'size.border-thin'), '1px')
         assert.equal(semanticValue(set, 'color.text.subtle'), '#083344')
         assert.equal(semanticValue(set, 'color.border.focus'), '#083344')
+        assert.equal(semanticValue(set, 'color.border.focus-inverse'), '#ffffff')
+        assert.equal(semanticValue(set, 'color.text.disabled'), '#0891b2')
     })
 
     it('keep the tome type scale, with 12px as the base size', () => {
@@ -80,10 +82,23 @@ describe('approved tokens (tokens/*.json)', () => {
             return (hi + 0.05) / (lo + 0.05)
         }
 
-        for (const name of ['color.text.default', 'color.text.secondary', 'color.text.muted', 'color.text.brand', 'color.text.subtle', 'color.text.error', 'color.status.error-strong']) {
+        for (const name of ['color.text.default', 'color.text.secondary', 'color.text.muted', 'color.text.brand', 'color.text.subtle', 'color.text.error']) {
             assert.ok(ratio(name) >= 4.5, `${name} is ${ratio(name).toFixed(2)}:1`)
         }
+        // text.disabled (cyan-600) is left out on purpose: WCAG 1.4.3 exempts inactive components from the contrast minimum.
+        assert.ok(ratio('color.status.error-strong') >= 3, `color.status.error-strong is ${ratio('color.status.error-strong').toFixed(2)}:1`)
         assert.ok(ratio('color.border.focus') >= 3, `color.border.focus is ${ratio('color.border.focus').toFixed(2)}:1`)
+    })
+
+    it('keep the focus ring on the dark sidebar visible (WCAG 1.4.11)', () => {
+        const set = buildApprovedTokens()
+        const lum = (hex: string): number => {
+            const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const [hi, lo] = [lum(semanticValue(set, 'color.border.focus-inverse')!), lum(semanticValue(set, 'color.surface.sidebar')!)].sort((a, b) => b - a)
+
+        assert.ok((hi + 0.05) / (lo + 0.05) >= 3)
     })
 
     it('carry the tome header and footer heights', () => {

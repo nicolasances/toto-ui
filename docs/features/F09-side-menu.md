@@ -62,6 +62,7 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 | 3 | `active` sets `aria-current="page"` plus a filled row and bold text | Announced to screen readers, and not shown by color alone. |
 | 4 | `SideMenuToggle` is a `<button role="switch" aria-checked>`; the ON/OFF pill is `aria-hidden` | The switch state is announced once. The "on" pill uses dark text on lime (`toto-react`'s white on lime is too faint). |
 | 5 | `variant="overlay"` with `open` / `onClose`, built on the native `<dialog>` with `showModal()`, sliding in from the right | The browser keeps focus inside, makes the page inert, closes on Escape and returns focus to the opener. The app owns `open` and opens it with a `Button` in `AppShell`'s header; there is no built-in fixed menu button. |
+| 6 | Issue #46: menu item focus ring uses `border.focus-inverse` (white, 5.36:1 on `surface.sidebar`) | `border.focus` is 2.5:1 on cyan-700, below the 3:1 of WCAG 1.4.11. |
 | 6 | Close rule (`sideMenuClose.ts`, unit tested): in an overlay, item clicks close it unless `closeOnClick={false}`; toggle clicks keep it open unless `closeOnClick`; a sidebar never closes | Same defaults as `toto-react`. Passed to the parts through a context set only by the overlay. |
 | 7 | `SideMenu`, `SideMenuItem` and `SideMenuToggle` go through the `client` entry; `SideMenuGroup` and the slots are server-safe | Only the parts with state or context need `'use client'`. |
 | 8 | New token `color.surface.backdrop` (black at 50%) | The dimmed page behind the overlay, as `toto-react`'s `bg-black/50`. |

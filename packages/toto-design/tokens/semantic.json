@@ -13,6 +13,7 @@
       "on-action": { "$value": "{color.cyan.100}" },
       "highlight": { "$value": "{color.lime.200}" },
       "subtle": { "$value": "{color.cyan.950}" },
+      "disabled": { "$value": "{color.cyan.600}" },
       "error": { "$value": "{color.red.950}" }
     },
     "surface": {
@@ -41,11 +42,12 @@
       "subtle": { "$value": "{color.cyan-500-a30}" },
       "highlight": { "$value": "{color.lime.200}" },
       "inverse": { "$value": "{color.white-a40}" },
-      "focus": { "$value": "{color.cyan.950}" }
+      "focus": { "$value": "{color.cyan.950}" },
+      "focus-inverse": { "$value": "{color.white}" }
     },
     "status": {
       "error": { "$value": "{color.red.600}" },
-      "error-strong": { "$value": "{color.red.950}" },
+      "error-strong": { "$value": "{color.red.800}" },
       "success": { "$value": "{color.lime.500}" },
       "info": { "$value": "{color.blue.800}" }
     }

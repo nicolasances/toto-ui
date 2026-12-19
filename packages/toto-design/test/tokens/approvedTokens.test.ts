@@ -41,8 +41,8 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticValue(set, 'size.icon-m'), '24px')
         assert.equal(semanticValue(set, 'size.border-thick'), '2px')
         assert.equal(semanticValue(set, 'size.border-thin'), '1px')
-        assert.equal(semanticValue(set, 'color.text.subtle'), '#0891b2')
-        assert.equal(semanticValue(set, 'color.border.focus'), '#ffffff')
+        assert.equal(semanticValue(set, 'color.text.subtle'), '#083344')
+        assert.equal(semanticValue(set, 'color.border.focus'), '#083344')
     })
 
     it('keep the tome type scale, with 12px as the base size', () => {
@@ -56,7 +56,32 @@ describe('approved tokens (tokens/*.json)', () => {
 
         assert.equal(semanticValue(set, 'color.text.default'), '#000000')
         assert.equal(semanticValue(set, 'color.text.secondary'), 'rgb(0 0 0 / 0.7)')
-        assert.equal(semanticValue(set, 'color.text.muted'), 'rgba(0, 0, 0, 0.5)')
+        assert.equal(semanticValue(set, 'color.text.muted'), 'rgb(0 0 0 / 0.7)')
+    })
+
+    it('keep text, error and focus colors legible on the page background (WCAG AA)', () => {
+        const set = buildApprovedTokens()
+        const page = '#00acc1'
+        const blend = (value: string): string => {
+            const m = value.match(/rgba?\(([\d.\s,\/]+)\)/)
+            if (!m) return value
+            const [r, g, b, a = 1] = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number)
+            const bg = [0, 2, 4].map(i => parseInt(page.slice(1 + i, 3 + i), 16))
+            return '#' + [r, g, b].map((c, i) => Math.round(a * c + (1 - a) * bg[i]).toString(16).padStart(2, '0')).join('')
+        }
+        const lum = (hex: string): number => {
+            const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const ratio = (name: string): number => {
+            const [hi, lo] = [lum(blend(semanticValue(set, name))), lum(page)].sort((a, b) => b - a)
+            return (hi + 0.05) / (lo + 0.05)
+        }
+
+        for (const name of ['color.text.default', 'color.text.secondary', 'color.text.muted', 'color.text.brand', 'color.text.subtle', 'color.text.error', 'color.status.error-strong']) {
+            assert.ok(ratio(name) >= 4.5, `${name} is ${ratio(name).toFixed(2)}:1`)
+        }
+        assert.ok(ratio('color.border.focus') >= 3, `color.border.focus is ${ratio('color.border.focus').toFixed(2)}:1`)
     })
 
     it('carry the tome header and footer heights', () => {

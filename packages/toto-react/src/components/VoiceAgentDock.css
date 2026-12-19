@@ -50,7 +50,7 @@
 
 .ttr-voice-dock__transcribing-text {
     padding-inline: var(--tds-spacing-4);
-    color: var(--tds-color-text-subtle);
+    color: var(--tds-color-text-secondary);
     font-size: var(--tds-font-size-xl);
 }
 

@@ -56,7 +56,7 @@
     position: absolute;
     inset: 0;
     margin-top: var(--tds-spacing-1);
-    color: var(--tds-color-text-subtle);
+    color: var(--tds-color-text-secondary);
     font-style: italic;
 }
 

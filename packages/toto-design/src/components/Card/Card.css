@@ -14,7 +14,6 @@
 }
 
 .tds-card--subtle {
-    border-color: var(--tds-color-border-default);
     background: var(--tds-color-surface-sunken);
 }
 

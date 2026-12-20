@@ -17,9 +17,9 @@ export function SideMenuGroup({ label, children, icon }: SideMenuGroupProps) {
 
     return (
         <div role="group" aria-labelledby={labelId} className="tds-side-menu-group">
-            <div className="flex items-center">
-                {icon && <Icon src={icon} />}
-                <span id={labelId} className="tds-side-menu-group__label">{label}</span>
+            <div className="tds-side-menu-item">
+                <span className="tds-side-menu-item__icon">{icon && <Icon src={icon} />}</span>
+                <span id={labelId} className="tds-side-menu-item__label">{label}</span>
             </div>
             <div className="tds-side-menu-group__items">{children}</div>
         </div>

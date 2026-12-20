@@ -4,15 +4,15 @@ import { Icon, Row, Stack } from 'toto-design'
 /**
  * The title of a site page and the sentence under it, on the cyan page.
  */
-export function PageTitle({ title, children, icon }: { title: string, children?: ReactNode, icon?: { src: string, size: "s" | "m" | "l" | "xl" } }) {
+export function PageTitle({ title, children, icon }: { title: string, children?: ReactNode, icon?: { src: string, size: "s" | "m" | "l" | "xl" | "2xl" | "3xl"  } }) {
 
     return (
         <Stack gap="2">
-            <Row>
+            <Row gap='0'>
                 {icon && <Icon src={icon.src} size={icon.size} />}
-                <h1 className="text-4xl font-bold text-on-accent">{title}</h1>
+                <h1 className="text-4xl font-bold">{title}</h1>
             </Row>
-            {children && <div className="text-lg text-on-accent">{children}</div>}
+            {children && <div className="text-lg">{children}</div>}
         </Stack>
     )
 }

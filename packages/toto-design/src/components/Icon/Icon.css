@@ -15,6 +15,14 @@
     --tds-icon-size: var(--tds-size-icon-m);
 }
 
+.tds-icon--l {
+    --tds-icon-size: var(--tds-size-icon-l);
+}
+
+.tds-icon--xl {
+    --tds-icon-size: var(--tds-size-icon-xl);
+}
+
 /* Each layer is an SVG used as a mask over its color: the glyph, and behind it the optional background, faded by its inline opacity. */
 .tds-icon__glyph,
 .tds-icon__background {

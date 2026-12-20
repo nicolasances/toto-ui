@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { SideMenu, SideMenuHeader } from 'toto-design'
+import { Icon, SideMenu, SideMenuHeader } from 'toto-design'
 import type { SiteNav } from '../../lib/siteNav'
 import { SiteMenuParts } from './SiteMenuParts'
 
@@ -11,7 +11,12 @@ export function SiteSidebar({ nav }: { nav: SiteNav }) {
     return (
         <SideMenu label="Site">
             <SideMenuHeader>
-                <Link href={nav.home.href} className="text-2xl font-bold text-on-accent no-underline">{nav.home.label}</Link>
+                <Link href={nav.home.href} className="text-2xl font-bold text-on-accent no-underline">
+                    <div className='flex'>
+                        <span><Icon src="logos/fire-monkey.svg" size='m'/></span>
+                        <span>Toto DS</span>
+                    </div>
+                </Link>
             </SideMenuHeader>
             <SiteMenuParts nav={nav} />
         </SideMenu>

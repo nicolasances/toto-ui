@@ -12,9 +12,9 @@ export function SiteSidebar({ nav }: { nav: SiteNav }) {
         <SideMenu label="Site">
             <SideMenuHeader>
                 <Link href={nav.home.href} className="text-2xl font-bold text-on-accent no-underline">
-                    <div className='flex'>
-                        <span><Icon src="logos/fire-monkey.svg" size='m'/></span>
-                        <span>Toto DS</span>
+                    <div className='flex items-center'>
+                        <span><Icon src="logos/fire-monkey.svg" size='xl' color="highlight"/></span>
+                        <span className='pb-2 text-highlight'>Toto Design</span>
                     </div>
                 </Link>
             </SideMenuHeader>

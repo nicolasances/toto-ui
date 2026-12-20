@@ -10,7 +10,7 @@ const STEPS = [
     { title: 'Install the package', code: 'npm install toto-design' },
     { title: 'Import the styles once, in the root layout', code: "import 'toto-design/styles.css'" },
     { title: 'Add the Tailwind preset, to style app code with the tokens', code: "// tailwind.config.js\nmodule.exports = {\n    presets: [require('toto-design/tailwind-preset')],\n    content: ['./app/**/*.{ts,tsx}'],\n}" },
-    { title: 'Start every screen from AppShell', code: "import { AppShell, Screen } from 'toto-design'\n\n<AppShell header={<Screen>Title</Screen>}>\n    <Screen>Content</Screen>\n</AppShell>" },
+    { title: 'Start every screen (layout.tsx) from AppShell', code: "import { AppShell, Screen } from 'toto-design'\n\n<AppShell header={<Screen>Title</Screen>}>\n    <Screen>Content</Screen>\n</AppShell>" },
 ]
 
 /** The pages to explore from the home page. */

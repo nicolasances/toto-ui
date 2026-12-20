@@ -24,7 +24,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 
 | Interface type | Name | Description |
 |----------------|------|-------------|
-| Repo layout | `packages/toto-design`, `packages/toto-react`, `apps/ds-site` | Workspace folders, as in [architecture](../02-architecture.md). `packages/toto-design-audit` is created in F02. |
+| Repo layout | `packages/toto-design`, `packages/toto-react`, `apps/ds-site` | Workspace folders, as in [architecture](../02-architecture.md). `packages/toto-design-audit` is created in F02. `templates/next-app` (the template of a new Toto app, #51) is a workspace too, so CI builds and tests it against the current packages; it is private and never published. |
 | npm package | `toto-design` | Name reserved and published (empty, pre-1.0 version). Exposes an empty JS entry and an empty `styles.css` entry, so apps can already install and import it. |
 | npm package | `toto-react` | Same name, same exports, same consumers as today. Published from the monorepo. |
 | Root scripts | build / test / typecheck across all workspaces, and per workspace | Single entry point for developers and agents. |

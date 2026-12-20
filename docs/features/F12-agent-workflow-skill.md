@@ -8,7 +8,7 @@ Also part of this feature: the standard line that each Toto app adds to its `CLA
 **Out of scope**:
 - An MCP server (after v1)
 - Lint rules (after v1)
-- Adding the `CLAUDE.md` line to each app's repo (done when each app adopts `toto-design`)
+- Adding the `CLAUDE.md` line to each app's repo (done when each app adopts `toto-design`). New apps get it from the app template: `templates/next-app/CLAUDE.md` (#51).
 
 ## 2. Key Interfaces
 
@@ -54,4 +54,4 @@ Also part of this feature: the standard line that each Toto app adds to its `CLA
 |---|----------|-------|
 | 1 | Where does the skill live: in `toto-ui`, or in the skills repos (`skills-coding`, `skills-local`)? | |
 | 2 | Should the skill be packaged as a Claude Code plugin so it's easy to install in each app? | |
-| 3 | Which app is the test bed for success criterion 1? | `tome` migration is out of scope; a sample app in `ds-site` or a new Toto app. |
+| 3 | Which app is the test bed for success criterion 1? | `tome` migration is out of scope. Candidate: an app created from `templates/next-app` (#51), which already ships the standard `CLAUDE.md` line. |

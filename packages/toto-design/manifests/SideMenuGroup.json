@@ -10,7 +10,8 @@
   ],
   "props": [
     { "name": "label", "type": "string", "required": true, "description": "The name of the group, shown above its items and naming the group for screen readers." },
-    { "name": "children", "type": "ReactNode", "required": false, "description": "The items of the group." }
+    { "name": "children", "type": "ReactNode", "required": false, "description": "The items of the group." }, 
+    { "name": "icon", "type": "string", "required": false, "description": "Optional icon for the group. Path to the icon in the 'public' folder. E.g. '/icons/group.svg', if 'icons' is a folder in the 'public' folder."}
   ],
   "variants": [],
   "dos": [

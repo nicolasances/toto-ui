@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "mocha"
+    "test": "TSX_TSCONFIG_PATH=test/tsconfig.json mocha"
   },
   "dependencies": {
     "jwt-decode": "^4.0.0",

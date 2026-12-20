@@ -14,7 +14,9 @@ export default function ComponentsPage() {
     return (
         <Screen>
             <Stack gap="6">
-                <PageTitle title="Components">Check here before writing any UI. Each component has its own page with live examples.</PageTitle>
+                <PageTitle title="Components" icon={{src: "/icons/puzzle.svg", size: "xl"}}>
+                    Check here before writing any UI. Each component has its own page with live examples.
+                </PageTitle>
 
                 {manifestsByFamily().map(({ family, manifests }) => (
                     <Panel key={family} title={family}>

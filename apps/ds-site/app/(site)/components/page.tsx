@@ -21,8 +21,8 @@ export default function ComponentsPage() {
                         <ul className="flex flex-col gap-3 text-lg">
                             {manifests.map(manifest => (
                                 <li key={manifest.name}>
-                                    <Link href={`/components/${manifest.name}`} className="text-xl font-semibold underline">{manifest.name}</Link>
-                                    <p>{manifest.purpose}</p>
+                                    <Link href={`/components/${manifest.name}`} className="text-xl font-semibold text-secondary">{manifest.name}</Link>
+                                    <p className='text-base'>{manifest.purpose}</p>
                                 </li>
                             ))}
                         </ul>

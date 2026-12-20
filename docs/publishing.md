@@ -3,6 +3,7 @@
 Workspace packages (`packages/*`) are published to npm by the `Publish` workflow (`.github/workflows/publish.yml`) on every push to `main`.
 
 ## How it works
+- The workflow builds, typechecks and tests every workspace first. If any of them fails, nothing is published. This matters because `ci.yml` runs only on pull requests: a commit pushed straight to `main` is checked here (#53).
 - `scripts/publish-packages.sh` goes through every non-private package in `packages/`.
 - If the version in its `package.json` is already on npm, the package is skipped. The workflow doesn't fail.
 - Otherwise the package is published.

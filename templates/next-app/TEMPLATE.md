@@ -1,6 +1,6 @@
 # Toto Next.js app template
 
-The starting point of a new Toto web app: Next.js, built on toto-design, with Google sign-in through toto-ms-auth, the side menu, a home page, a settings page, error pages, the PWA manifest, and deployment to Cloud Run.
+The starting point of a new Toto web app: Next.js, built on toto-design, with Google sign-in through toto-ms-auth, the side menu, a home page, a settings page, error pages, the PWA manifest, a health check, and deployment to Cloud Run and GKE.
 
 ## Start a new app
 
@@ -30,7 +30,7 @@ The starting point of a new Toto web app: Next.js, built on toto-design, with Go
 
    Commit the `package-lock.json` that `npm install` creates: the Docker build installs from it (`npm ci`).
 
-4. Set up deployment: see `DEPLOY.md`.
+4. Set up deployment: see `DEPLOY.md`. It has you rename the placeholders in `terraform/` and copy the files to toto-terra and toto-terra-gke. Then delete `terraform/`: the files live in those repos from then on.
 
 ## Keeping it working
 

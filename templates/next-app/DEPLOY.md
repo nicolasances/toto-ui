@@ -1,13 +1,19 @@
 # Deploying
 
-The app runs on Google Cloud Run, as a Docker image in Artifact Registry. GitHub Actions builds and deploys it:
+The app runs on Google Cloud Run and on the Toto GKE cluster, from one Docker image in Artifact Registry. GitHub Actions builds and deploys it:
 
 | Workflow | Runs on a push to | Deploys with the GitHub environment |
 |---|---|---|
 | `release-dev.yml` | `feature/**`, `dev` | `dev` |
 | `release-prod.yml` | `release/**`, `main` | `prod` |
 
-Both call `deploy.yml`, which builds the image, pushes it as `<region>-docker.pkg.dev/<project>/<app>/<app>:<version>` and deploys the Cloud Run service `<app>`. The app name and version come from `package.json`: bump the version for each release, or the new image overwrites the old tag.
+Both call `deploy.yml`, which:
+
+1. builds the image and pushes it as `<region>-docker.pkg.dev/<project>/<app>/<app>:<version>-<short sha>`. Each commit gets its own tag, so there is no tag to overwrite. If the image of the commit already exists (a re-run), it skips the build and only redeploys.
+2. deploys the Cloud Run service `<app>`.
+3. sets the image of the GKE Deployment `<app>` in the environment's namespace and waits for the rollout.
+
+The app name and version come from `package.json`. One deploy runs at a time per environment: a second push waits for the first.
 
 ## One-time setup
 

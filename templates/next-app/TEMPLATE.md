@@ -1,6 +1,6 @@
 # Toto Next.js app template
 
-The starting point of a new Toto web app: Next.js, built on toto-design, with the side menu, a home page, a settings page, error pages and the PWA manifest.
+The starting point of a new Toto web app: Next.js, built on toto-design, with Google sign-in through toto-ms-auth, the side menu, a home page, a settings page, error pages, the PWA manifest, and deployment to Cloud Run.
 
 ## Start a new app
 
@@ -24,8 +24,13 @@ The starting point of a new Toto web app: Next.js, built on toto-design, with th
 
    ```sh
    npm install
+   cp .env.example .env.local   # then fill in the values
    npm run dev
    ```
+
+   Commit the `package-lock.json` that `npm install` creates: the Docker build installs from it (`npm ci`).
+
+4. Set up deployment: see `DEPLOY.md`.
 
 ## Keeping it working
 

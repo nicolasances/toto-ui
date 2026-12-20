@@ -16,7 +16,7 @@ export default function TokensPage() {
     return (
         <Screen>
             <Stack gap="6">
-                <PageTitle title="Tokens">Use the semantic tokens only. Each one is available as a CSS variable and, where it has one, as a Tailwind class. Click a name to copy it.</PageTitle>
+                <PageTitle title="Tokens" icon={{src: "/icons/token.svg", size: "xl"}}>Use the semantic tokens only. Each one is available as a CSS variable and, where it has one, as a Tailwind class. Click a name to copy it.</PageTitle>
 
                 <Panel id="colors" title="Colors">
                     <Note>Semantic colors, grouped by use.</Note>

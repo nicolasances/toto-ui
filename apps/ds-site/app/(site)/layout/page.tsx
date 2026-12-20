@@ -27,7 +27,7 @@ export default function LayoutPage() {
     return (
         <Screen>
             <Stack gap="6">
-                <PageTitle title="Layout">Every screen starts from AppShell. Inside it, Screen, Section, Stack and Row arrange the content. <Link href="/components/AppShell" className="underline">AppShell reference</Link></PageTitle>
+                <PageTitle title="Layout" icon={{src: "/icons/layout.svg", size: "xl"}}>Every screen starts from AppShell. Inside it, Screen, Section, Stack and Row arrange the content. <Link href="/components/AppShell" className="underline">AppShell reference</Link></PageTitle>
 
                 <Panel title="AppShell">
                     <Row gap="6" align="start" wrap>

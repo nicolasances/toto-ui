@@ -27,7 +27,7 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 
 ## 4. Business Logic
 - All values from semantic tokens.
-- The menu background is its own token, `surface.sidebar` (opaque `cyan.700`), not `surface.subtle` (a 20% tint shared by `Card`, `List` and `Skeleton`). A token has one role (#38).
+- The menu background is its own token, `surface.sidebar` (opaque `cyan-sidebar`, `#0499ae`, tome's `bg-cyan-900/20` over the page blended; see decision 12), not `surface.subtle` (a 20% tint shared by `Card`, `List` and `Skeleton`). A token has one role (#38).
 - The active item is visually distinct and announced to screen readers.
 - When open as an overlay, it can be closed with the Escape key and by clicking outside, and focus is kept inside it while open.
 - The manifest documents the mapping from `toto-react`'s `SideMenu` props.
@@ -69,6 +69,8 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 | 9 | Items in a `SideMenuGroup` are denser than top-level items; overlay dialogs scroll | Long groups (every component in `ds-site`) stay easy to scan, and every item is reachable on a phone. |
 | 10 | `ds-site` uses `SideMenu`: a sidebar on desktop, and a menu `Button` plus the overlay on phones, with the same items; Components is a group opened by an Overview link | First real use of `SideMenu`. Replaces #23's plain links. |
 | 11 | A `SideMenuGroup`'s label is a row styled like an item (`tds-side-menu-item`), with an optional icon; it is not clickable | The group reads as part of the menu, aligned with the items around it (634a838). The test checks this markup and the group's accessible name (#53). |
+| 12 | Issue #57: the menu looks like tome's. `surface.sidebar` points to the new primitive `color.cyan-sidebar` (`#0499ae`, opaque, no translucent tint, no right border). Inactive item labels, icons, group labels and toggle labels use `font-size.base` (12px), semibold, and the new token `text.on-sidebar-dim` (`white-a70`, a new primitive). The active item is unchanged (`surface.accent` row, full white, bold) apart from the 12px size. The sidebar and the overlay look the same. | The menu was darker and louder than tome's `DesktopSidebar`. |
+| 13 | Issue #57, accessibility: **a deliberate exception.** The side menu no longer aims for WCAG AA text contrast (4.5:1). Calculated contrast on `#0499ae`: full white 3.40:1, white at 70% 2.40:1. Active item (white on `cyan.800`) 8.50:1. The white focus ring (`border.focus-on-accent`, decision #46) is 3.40:1 on the new background (was 5.36:1 on cyan-700): it stays white and still meets the 3:1 of WCAG 1.4.11. | Matching tome's look is the goal of F09. Ratios are calculated from the hex values (WCAG relative luminance), not yet measured in the browser. |
 
 ## 9. Checked while building, and still to check by hand
 

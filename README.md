@@ -12,6 +12,7 @@ The design system for the Toto PWA portfolio: one look, one set of components, s
 | `packages/toto-design-audit` | CLI that scans a repo for colors, sizes and spacing, and reports drift from the tokens. |
 | `packages/toto-react` | The shared library (API clients, voice, chat), published to npm from here. Will build on `toto-design` (F10). |
 | `apps/ds-site` | Next.js site to browse the tokens and components. |
+| `templates/next-app` | The template of a new Toto web app: Next.js on `toto-design`, with Google sign-in, the side menu and Cloud Run deployment. See its `TEMPLATE.md`. |
 
 ## Docs
 

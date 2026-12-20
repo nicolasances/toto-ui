@@ -14,8 +14,10 @@ toto-ui/
 │   │   └── dist/                  generated: styles.css, tailwind-preset, JS
 │   ├── toto-design-audit/     CLI: scan a repo, report values and drift
 │   └── toto-react/            existing shared library, moved in here
-└── apps/
-    └── ds-site/               Next.js docs site
+├── apps/
+│   └── ds-site/               Next.js docs site
+└── templates/
+    └── next-app/              template of a new Toto web app (#51)
 ```
 
 ## How the parts depend on each other

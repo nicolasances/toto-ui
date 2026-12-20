@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "templates/*"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",

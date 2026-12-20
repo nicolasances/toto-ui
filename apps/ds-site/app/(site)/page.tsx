@@ -28,9 +28,9 @@ export default function HomePage() {
     return (
         <Screen>
             <Stack gap="6">
-                <PageTitle title="Toto Design System">
+                <PageTitle title="Toto Design System" icon={{src: "/logos/fire-monkey.svg", size: "xl"}}>
                     <div className='flex flex-col items-start'>
-                        <span>The tokens and React components every Toto app is built from. </span>
+                        <span>Tokens and React Components for apps in the Toto Ecosystem.</span>
                         <div className='flex mt-2 bg-surface-accent rounded rounded-full text-sm px-4 py-1'>toto-design v.{totoDesignVersion()}</div>
                     </div>
                 </PageTitle>

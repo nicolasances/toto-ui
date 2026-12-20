@@ -5,7 +5,7 @@ import { TextColorToken, textColorVar } from '../../internal/colors'
 /** Props of Icon. */
 export interface IconProps {
     src: string                     // The URL of the SVG file. Its shape is used as a mask, so its own colors do not matter.
-    size?: 's' | 'm' | 'l' | 'xl'   // Size from the icon size tokens: 's' is 16px, 'm' is 24px. Without it, the icon takes the size set by its container (a Button sets it), or 'm'.
+    size?: 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl'   // Size from the icon size tokens: 's' is 16px, 'm' is 24px. Without it, the icon takes the size set by its container (a Button sets it), or 'm'.
     color?: TextColorToken          // A semantic text color. Without it, the icon takes the current text color, so inside a Button it follows the button.
     label?: string                  // What the icon means. Without it, the icon is decorative and hidden from assistive technology.
     backgroundSrc?: string          // The URL of an SVG drawn behind the icon, in the same color.

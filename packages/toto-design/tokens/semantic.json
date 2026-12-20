@@ -154,6 +154,8 @@
     "icon-m": { "$value": "{size.24}" },
     "icon-l": { "$value": "{size.32}" },
     "icon-xl": { "$value": "{size.48}" },
+    "icon-2xl": { "$value": "{size.56}" },
+    "icon-3xl": { "$value": "{size.82}" },
     "border-thick": { "$value": "{size.2}" },
     "border-thin": { "$value": "{size.1}" }
   },

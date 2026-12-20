@@ -1,0 +1,32 @@
+# Toto Next.js app template
+
+The starting point of a new Toto web app: Next.js, built on toto-design, with the side menu, a home page, a settings page, error pages and the PWA manifest.
+
+## Start a new app
+
+1. Copy this folder out of toto-ui, into the new app's repo:
+
+   ```sh
+   npx degit nicolasances/toto-ui/templates/next-app my-app
+   cd my-app
+   ```
+
+2. Rename the placeholders:
+
+   | Where | What |
+   |---|---|
+   | `package.json` | `name`: the app's package name. Reset `version` to `0.1.0`. |
+   | `config/app.ts` | `APP_NAME`, `APP_SHORT_NAME`, `APP_DESCRIPTION`, `APP_VERSION`. |
+   | `public/app-icon.svg` | The app's icon. |
+   | `CLAUDE.md` | The first line: what the app is. |
+
+3. Delete this file, then install and run:
+
+   ```sh
+   npm install
+   npm run dev
+   ```
+
+## Keeping it working
+
+The template is a workspace of toto-ui (`templates/*` in the root `package.json`). In toto-ui it builds against the current code of toto-design and toto-react, and CI builds, typechecks and tests it on every pull request. Copied out, the same `package.json` installs the published packages from npm.

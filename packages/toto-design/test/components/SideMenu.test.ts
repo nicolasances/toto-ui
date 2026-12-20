@@ -88,11 +88,25 @@ describe('SideMenuGroup', () => {
     it('is a group named by its visible label', () => {
 
         const html = renderToStaticMarkup(createElement(SideMenuGroup, { label: 'Components', children: createElement('i', { id: 'child' }) }))
-        const id = /<span id="([^"]+)" class="tds-side-menu-group__label">Components<\/span>/.exec(html)?.[1]
+        const id = /<span id="([^"]+)" class="tds-side-menu-item__label">Components<\/span>/.exec(html)?.[1]
 
         assert.ok(id)
         assert.match(html, new RegExp(`^<div role="group" aria-labelledby="${id}" class="tds-side-menu-group">`))
         assert.match(html, /<div class="tds-side-menu-group__items"><i id="child"><\/i><\/div>/)
+    })
+
+    it('shows its label as a row like an item, with an empty icon slot when there is no icon', () => {
+
+        const html = renderToStaticMarkup(createElement(SideMenuGroup, { label: 'Components' }))
+
+        assert.match(html, /<div class="tds-side-menu-item"><span class="tds-side-menu-item__icon"><\/span><span id="[^"]+" class="tds-side-menu-item__label">Components<\/span><\/div>/)
+    })
+
+    it('shows its icon before the label, hidden from screen readers', () => {
+
+        const html = renderToStaticMarkup(createElement(SideMenuGroup, { label: 'Components', icon: '/icons/puzzle.svg' }))
+
+        assert.match(html, /<span class="tds-side-menu-item__icon"><span class="tds-icon" aria-hidden="true"><span class="tds-icon__glyph" style="mask-image:url\(&quot;\/icons\/puzzle\.svg&quot;\)/)
     })
 })
 

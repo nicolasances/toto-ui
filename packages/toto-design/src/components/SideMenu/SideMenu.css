@@ -97,18 +97,11 @@
     color: var(--tds-color-text-brand);
 }
 
-/* A group: a small label, then its items indented. */
+/* A group: its label as a row styled like an item (.tds-side-menu-item), then its items indented. */
 .tds-side-menu-group {
     display: flex;
     flex-direction: column;
     gap: var(--tds-spacing-1);
-}
-
-.tds-side-menu-group__label {
-    padding: var(--tds-spacing-2) var(--tds-spacing-3-5) 0;
-    color: var(--tds-color-text-on-accent);
-    font-size: var(--tds-font-size-lg);
-    font-weight: var(--tds-font-weight-bold);
 }
 
 .tds-side-menu-group__items {

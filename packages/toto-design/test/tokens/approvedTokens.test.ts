@@ -111,6 +111,15 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.ok((hi + 0.05) / (lo + 0.05) >= 3)
     })
 
+    it('give the sidebar the lighter, opaque tome blend and dim its inactive text', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticReference(set, 'color.surface.sidebar'), 'color.cyan-sidebar')
+        assert.equal(primitiveValue(set, 'color.cyan-sidebar'), '#0499ae')
+        assert.equal(semanticReference(set, 'color.text.on-sidebar-dim'), 'color.white-a70')
+        assert.equal(primitiveValue(set, 'color.white-a70'), 'rgb(255 255 255 / 0.7)')
+    })
+
     it('carry the tome header and footer heights', () => {
         const set = buildApprovedTokens()
 
@@ -199,10 +208,10 @@ describe('approved color palette (#40)', () => {
         assert.equal(semanticReference(set, 'color.surface.page'), 'color.brand')
     })
 
-    it('has black and white alpha scales of 5, 10, 20, 40, 60 and 80%, and no other alpha primitive', () => {
+    it('has black and white alpha scales of 5, 10, 20, 40, 60 and 80%, plus white at 70% for the sidebar, and no other alpha primitive', () => {
         const set = buildApprovedTokens()
         const alphas = set.primitives.filter(token => token.name.startsWith('color.') && /-a\d+$/.test(token.name)).map(token => token.name).sort()
-        const expected = ['black', 'white'].flatMap(base => ['5', '10', '20', '40', '60', '80'].map(a => `color.${base}-a${a}`)).sort()
+        const expected = [...['black', 'white'].flatMap(base => ['5', '10', '20', '40', '60', '80'].map(a => `color.${base}-a${a}`)), 'color.white-a70'].sort()
 
         assert.deepEqual(alphas, expected)
         assert.equal(primitiveValue(set, 'color.black-a40'), 'rgb(0 0 0 / 0.4)')
@@ -289,6 +298,9 @@ describe('semantic color tokens named by role (#41)', () => {
 
 describe('color token migration (tokens/migration.json)', () => {
 
+    // Tokens added after the migration (#41): there was no old token to map from.
+    const ADDED_AFTER_MIGRATION = ['color.text.on-sidebar-dim']
+
     const migration = JSON.parse(readFileSync(fileURLToPath(new URL('../../tokens/migration.json', import.meta.url)), 'utf8')) as { color: { from: string, to: string }[] }
 
     it('only points to tokens that exist', () => {
@@ -307,7 +319,7 @@ describe('color token migration (tokens/migration.json)', () => {
     it('leaves no token of the new set unreachable', () => {
         const set = buildApprovedTokens()
         const targets = new Set(migration.color.map(rule => rule.to))
-        const unreachable = set.semantic.filter(token => token.path[0] === 'color' && token.path[1] !== 'feedback' && token.path[1] !== 'state').map(token => token.name).filter(name => !targets.has(name))
+        const unreachable = set.semantic.filter(token => token.path[0] === 'color' && token.path[1] !== 'feedback' && token.path[1] !== 'state').map(token => token.name).filter(name => !targets.has(name) && !ADDED_AFTER_MIGRATION.includes(name))
 
         assert.deepEqual(unreachable, [])
     })

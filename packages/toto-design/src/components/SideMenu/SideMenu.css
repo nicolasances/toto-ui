@@ -38,9 +38,9 @@
     border: 0;
     border-radius: var(--tds-radius-lg);
     background: var(--tds-color-surface-transparent);
-    color: inherit;
+    color: var(--tds-color-text-on-sidebar-dim);
     font: inherit;
-    font-size: var(--tds-font-size-lg);
+    font-size: var(--tds-font-size-base);
     font-weight: var(--tds-font-weight-semibold);
     text-align: left;
     text-decoration: none;
@@ -53,7 +53,7 @@
     background: var(--tds-color-state-hover-inverse);
 }
 
-/* Items sit on surface.sidebar (cyan-700), where border.focus is only 2.5:1: use the inverse ring (WCAG 1.4.11). */
+/* Items sit on surface.sidebar (cyan-550), where border.focus is low-contrast: use the inverse ring (WCAG 1.4.11). */
 .tds-side-menu-item:focus-visible {
     outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus-on-accent);
     outline-offset: var(--tds-size-border-thin);
@@ -63,6 +63,7 @@
 .tds-side-menu-item--active,
 .tds-side-menu-item--active:hover {
     background: var(--tds-color-surface-accent);
+    color: var(--tds-color-text-on-accent);
     font-weight: var(--tds-font-weight-bold);
 }
 

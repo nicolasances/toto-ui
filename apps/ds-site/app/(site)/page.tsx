@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Screen, Stack } from 'toto-design'
+import { Button, Screen, Stack } from 'toto-design'
 import { CodeBlock } from '../../components/CodeBlock'
 import { PageTitle } from '../../components/PageTitle'
 import { Panel } from '../../components/Panel'
@@ -50,8 +50,10 @@ export default function HomePage() {
                     <ul className="flex flex-col gap-3 text-lg">
                         {PAGES.map(page => (
                             <li key={page.href}>
-                                <Link href={page.href} className="text-xl font-semibold underline">{page.label}</Link>
-                                <p>{page.description}</p>
+                                <div className='flex items-center'>
+                                    <Link href={page.href}><Button label={page.label} /></Link>
+                                    <p className="ml-4">{page.description}</p>
+                                </div>
                             </li>
                         ))}
                     </ul>

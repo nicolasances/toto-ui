@@ -11,7 +11,6 @@
     width: var(--tds-size-sidebar-width);
     min-height: 100%;
     padding: var(--tds-spacing-6) var(--tds-spacing-4);
-    border-right: var(--tds-size-border-thin) solid var(--tds-color-border-default);
     background: var(--tds-color-surface-sidebar);
 }
 

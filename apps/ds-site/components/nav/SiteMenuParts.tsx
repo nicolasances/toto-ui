@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { SideMenuGroup, SideMenuItem } from 'toto-design'
+import { Icon, SideMenuGroup, SideMenuItem } from 'toto-design'
 import { isCurrentLink, type SiteNav } from '../../lib/siteNav'
 
 /**
@@ -15,7 +15,7 @@ export function SiteMenuParts({ nav }: { nav: SiteNav }) {
 
     return (
         <>
-            {nav.sections.map(section => <SideMenuItem key={section.href} label={section.label} href={section.href} as={Link} active={isCurrentLink(section.href, pathname)} />)}
+            {nav.sections.map(section => <SideMenuItem icon={<Icon src={section.icon ?? ""}/>} key={section.href} label={section.label} href={section.href} as={Link} active={isCurrentLink(section.href, pathname)} />)}
             <SideMenuGroup label="Components">
                 <SideMenuItem label={nav.componentsOverview.label} href={nav.componentsOverview.href} as={Link} active={pathname === nav.componentsOverview.href} />
                 {nav.components.map(component => <SideMenuItem key={component.href} label={component.label} href={component.href} as={Link} active={isCurrentLink(component.href, pathname)} />)}

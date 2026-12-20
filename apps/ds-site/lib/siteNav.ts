@@ -2,6 +2,7 @@
 export interface NavLinkItem {
     label: string       // The text of the link.
     href: string        // The path the link goes to.
+    icon?: string       // Icon to show, if one
 }
 
 /** The navigation of the site: the site name (the link home), the sections, and the Components group. */
@@ -18,8 +19,8 @@ const HOME: NavLinkItem = { label: 'Toto Design System', href: '/' }
 
 /** The sections, in the order they are shown. */
 const SECTIONS: NavLinkItem[] = [
-    { label: 'Tokens', href: '/tokens' },
-    { label: 'Layout', href: '/layout' },
+    { label: 'Tokens', href: '/tokens', icon: "/icons/token.svg" },
+    { label: 'Layout', href: '/layout', icon: "/icons/layout.svg" },
 ]
 
 /** The sections shown after the Components group. */

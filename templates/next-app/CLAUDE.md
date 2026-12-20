@@ -15,6 +15,7 @@ UI must use toto-design. Read `node_modules/toto-design/AGENTS.md` before buildi
 | Where | What |
 |---|---|
 | `app/` | The pages (Next App Router). `layout.tsx` wraps every page in the frame. |
+| `app/api/health/` | The health check of the GKE probes and load balancer (see `DEPLOY.md`). Public, and calls nothing downstream. |
 | `auth/` | Sign-in with Google and toto-ms-auth: `AuthProvider`, `useAuth`, `AuthGuard`, the login screen. Import only from `auth/index.ts`: this folder is planned to move to toto-react. |
 | `components/frame/` | The frame: `AppShell` with the side menu (sidebar on wide screens, header and overlay on phones). |
 | `nav/appNav.ts` | The items of the side menu. Each item's label is also the page title in the header on phones. |

@@ -68,6 +68,7 @@ Sources today: `toto-react`'s `SideMenu` (with `ToggleableMenuItem` for on/off s
 | 8 | New token `color.surface.backdrop` (black at 50%) | The dimmed page behind the overlay, as `toto-react`'s `bg-black/50`. |
 | 9 | Items in a `SideMenuGroup` are denser than top-level items; overlay dialogs scroll | Long groups (every component in `ds-site`) stay easy to scan, and every item is reachable on a phone. |
 | 10 | `ds-site` uses `SideMenu`: a sidebar on desktop, and a menu `Button` plus the overlay on phones, with the same items; Components is a group opened by an Overview link | First real use of `SideMenu`. Replaces #23's plain links. |
+| 11 | A `SideMenuGroup`'s label is a row styled like an item (`tds-side-menu-item`), with an optional icon; it is not clickable | The group reads as part of the menu, aligned with the items around it (634a838). The test checks this markup and the group's accessible name (#53). |
 
 ## 9. Checked while building, and still to check by hand
 

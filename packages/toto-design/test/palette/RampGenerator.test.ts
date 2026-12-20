@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { Oklch } from '../../scripts/palette/Oklch.js'
-import { RampGenerator, RAMP_STEPS } from '../../scripts/palette/RampGenerator.js'
+import { RampGenerator, RAMP_STEPS, type RampStep } from '../../scripts/palette/RampGenerator.js'
 
 describe('RampGenerator', () => {
 
@@ -28,7 +28,7 @@ describe('RampGenerator', () => {
         const ramp = new RampGenerator().generate({ anchor: { step: '500', hex: '#00acc1' } })
         const hue = Oklch.fromHex('#00acc1').h
 
-        for (const step of ['100', '300', '700', '900']) assert.ok(Math.abs(Oklch.fromHex(ramp[step]).h - hue) < 8, `step ${step} drifts in hue`)
+        for (const step of ['100', '300', '700', '900'] as RampStep[]) assert.ok(Math.abs(Oklch.fromHex(ramp[step]).h - hue) < 8, `step ${step} drifts in hue`)
     })
 
     it('keeps a neutral ramp neutral', () => {

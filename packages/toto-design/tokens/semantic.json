@@ -10,6 +10,7 @@
       "accent": { "$value": "{color.cyan.200}" },
       "highlight": { "$value": "{color.lime.200}" },
       "on-accent": { "$value": "{color.white}" },
+      "on-sidebar-dim": { "$value": "{color.white-a70}" },
       "danger": { "$value": "{color.red.950}" }
     },
     "surface": {
@@ -18,7 +19,7 @@
       "sunken": { "$value": "{color.cyan.600}" },
       "overlay": { "$value": "{color.black-a60}" },
       "accent": { "$value": "{color.cyan.800}" },
-      "sidebar": { "$value": "{color.cyan.700}" },
+      "sidebar": { "$value": "{color.cyan-sidebar}" },
       "highlight": { "$value": "{color.lime.200}" },
       "transparent": { "$value": "{color.transparent}" }
     },

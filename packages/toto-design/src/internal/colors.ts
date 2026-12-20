@@ -1,5 +1,5 @@
 /** The semantic text colors, named like tokens/semantic.json (color.text.*). A test keeps this list in step with the file. */
-export const TEXT_COLOR_TOKENS = ['primary', 'secondary', 'disabled', 'brand', 'accent', 'highlight', 'on-accent', 'danger'] as const
+export const TEXT_COLOR_TOKENS = ['primary', 'secondary', 'disabled', 'brand', 'accent', 'highlight', 'on-accent', 'on-sidebar-dim', 'danger'] as const
 
 /** A semantic text color token name. The only colors an Icon accepts. */
 export type TextColorToken = typeof TEXT_COLOR_TOKENS[number]

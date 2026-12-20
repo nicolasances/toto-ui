@@ -6,6 +6,7 @@
     "black": { "$value": "#000000" },
     "transparent": { "$value": "transparent" },
     "brand": { "$value": "{color.cyan.500}" },
+    "cyan-sidebar": { "$value": "#0499ae" },
     "cyan": {
       "50": { "$value": "#edfafd" },
       "100": { "$value": "#d8f4f9" },
@@ -95,6 +96,7 @@
     "white-a20": { "$value": "rgb(255 255 255 / 0.2)" },
     "white-a40": { "$value": "rgb(255 255 255 / 0.4)" },
     "white-a60": { "$value": "rgb(255 255 255 / 0.6)" },
+    "white-a70": { "$value": "rgb(255 255 255 / 0.7)" },
     "white-a80": { "$value": "rgb(255 255 255 / 0.8)" }
   },
   "fontFamily": {

@@ -30,4 +30,7 @@ jobs:
       - run: npm --version
       - run: npm ci
       - run: npm run build
+      # Nothing is published unless every workspace typechecks and passes its tests: code pushed straight to main skips ci.yml.
+      - run: npm run typecheck
+      - run: npm test
       - run: ./scripts/publish-packages.sh

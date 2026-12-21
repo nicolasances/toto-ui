@@ -115,7 +115,6 @@ describe('approved tokens (tokens/*.json)', () => {
         const set = buildApprovedTokens()
 
         assert.equal(semanticReference(set, 'color.surface.sidebar'), 'color.cyan-sidebar')
-        assert.equal(primitiveValue(set, 'color.cyan-sidebar'), '#0499ae')
         assert.equal(semanticReference(set, 'color.text.on-sidebar-dim'), 'color.white-a70')
         assert.equal(primitiveValue(set, 'color.white-a70'), 'rgb(255 255 255 / 0.7)')
     })

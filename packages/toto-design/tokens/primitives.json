@@ -6,7 +6,7 @@
     "black": { "$value": "#000000" },
     "transparent": { "$value": "transparent" },
     "brand": { "$value": "{color.cyan.500}" },
-    "cyan-sidebar": { "$value": "#0499ae" },
+    "cyan-sidebar": { "$value": "#006371" },
     "cyan": {
       "50": { "$value": "#edfafd" },
       "100": { "$value": "#d8f4f9" },

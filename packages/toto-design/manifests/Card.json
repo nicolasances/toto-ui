@@ -12,7 +12,7 @@
   ],
   "props": [
     { "name": "children", "type": "ReactNode", "required": false, "description": "The content: usually a CardHeader first, then anything laid out with Stack and Row." },
-    { "name": "variant", "type": "'subtle' | 'filled' | 'outlined'", "required": false, "default": "'subtle'", "description": "A faint fill with a faint border, a stronger fill, or a border only." },
+    { "name": "variant", "type": "'subtle' | 'filled' | 'outlined' | 'raised'", "required": false, "default": "'subtle'", "description": "A faint fill with a faint border, a stronger fill, a border only, or a surface lighter than the page." },
     { "name": "padding", "type": "'4' | '6'", "required": false, "default": "'4'", "description": "Inner space, a spacing token. '6' for roomier cards." },
     { "name": "onClick", "type": "() => void", "required": false, "description": "Makes the whole card a real button (Enter, Space, focus ring, pressed feedback)." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
@@ -20,17 +20,20 @@
   "variants": [
     { "name": "subtle", "description": "Faint translucent fill and faint border. The default." },
     { "name": "filled", "description": "Stronger translucent fill, no border, light text. For the block that matters most." },
-    { "name": "outlined", "description": "Transparent with a light border. The lightest." }
+    { "name": "outlined", "description": "Transparent with a light border. The lightest." },
+    { "name": "raised", "description": "Filled with the raised surface, lighter than the page, dark text. Its lists get faint dividers that reach a little beyond the text. Clickable hover is a light darkening." }
   ],
   "dos": [
     "Put a CardHeader first, and lay out the rest with Stack and Row.",
     "Keep the radius and padding of the card: change padding with the padding prop only.",
-    "Pass onClick in a client component: Card itself works in server components."
+    "Pass onClick in a client component: Card itself works in server components.",
+    "Use raised for a card that holds a list or a table, with a band CardHeader: see the Card style 2 example."
   ],
   "donts": [
     "Do not put a Button, a link or an input inside a clickable card: a button cannot contain another one. Use a non-clickable card with a Button instead.",
     "Do not rely on a heading inside a clickable card for navigation: the button reads its whole content as one label.",
-    "Do not add a shadow or a custom radius through className."
+    "Do not add a shadow or a custom radius through className.",
+    "Do not use raised for the block that matters most: that is filled."
   ],
   "migration": [
     { "from": "`div` with `bg-cyan-700/20 border border-cyan-500/30 rounded-xl p-4`", "to": "`<Card>`" },
@@ -42,6 +45,7 @@
   ],
   "examples": [
     { "title": "Variants and padding", "file": "CardVariants.tsx" },
+    { "title": "Card style 2: raised card, band header and list", "file": "CardStyle2.tsx" },
     { "title": "Header with icon and action", "file": "CardWithHeader.tsx" },
     { "title": "Clickable", "file": "CardClickable.tsx" }
   ]

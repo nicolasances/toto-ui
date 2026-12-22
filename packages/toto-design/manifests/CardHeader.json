@@ -1,7 +1,7 @@
 {
   "name": "CardHeader",
   "family": "Containers",
-  "purpose": "The header of a Card: an optional icon, the title as a heading, and optional trailing content.",
+  "purpose": "The header of a Card: an optional icon, the title as a heading, an optional subtitle, and optional trailing content. It can be a tinted band.",
   "whenToUse": [
     "A Card has a title."
   ],
@@ -10,6 +10,8 @@
   ],
   "props": [
     { "name": "title", "type": "string", "required": true, "description": "The title of the card." },
+    { "name": "subtitle", "type": "string", "required": false, "description": "Shown on the same line after the title, e.g. '3 issues', in regular weight and the secondary color. The component draws the '·', hidden from screen readers. When space is tight the title is cut and the subtitle stays whole." },
+    { "name": "band", "type": "boolean", "required": false, "default": "false", "description": "A tinted background that stretches over the card's padding to its top and side edges, with top corners that follow the card's radius. Works with every variant and both paddings." },
     { "name": "as", "type": "'h2' | 'h3' | 'h4'", "required": false, "default": "'h2'", "description": "The heading level of the title, to fit the outline of the page." },
     { "name": "icon", "type": "ReactNode", "required": false, "description": "Shown before the title, usually an Icon." },
     { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown at the end of the header, e.g. a count or a Button." }
@@ -17,13 +19,21 @@
   "variants": [],
   "dos": [
     "Put it first in the Card.",
-    "Pick the heading level that fits the page: h2 under the page title, h3 inside a titled Section."
+    "Pick the heading level that fits the page: h2 under the page title, h3 inside a titled Section.",
+    "Use band when the card is a panel whose header should read as a separate strip, typically on a raised card with a List.",
+    "Use subtitle for a short count or qualifier, not for a sentence."
   ],
   "donts": [
-    "Do not put a Button in trailing when the Card itself is clickable."
+    "Do not put a Button in trailing when the Card itself is clickable.",
+    "Do not put the subtitle in title: it would become part of the heading.",
+    "Do not use band on every card of a screen: keep it for cards that hold a list."
   ],
   "migration": [
     { "from": "A hand-written card title row (icon, title, count)", "to": "`<CardHeader title=\"…\" icon={<Icon … />} trailing={…} />`" }
   ],
-  "examples": [{ "title": "Header with icon and action", "file": "CardWithHeader.tsx" }]
+  "examples": [
+    { "title": "Header with icon and action", "file": "CardWithHeader.tsx" },
+    { "title": "Card style 2: raised card, band header and list", "file": "CardStyle2.tsx" },
+    { "title": "Band header and subtitle on plain content", "file": "CardHeaderBand.tsx" }
+  ]
 }

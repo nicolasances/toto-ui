@@ -22,7 +22,8 @@
   "dos": [
     "Map your data to ListItems: <List>{items.map(item => <ListItem key={item.id} … />)}</List>.",
     "Pass loading while fetching, and empty for the no-data case, in the language of the app.",
-    "Give every ListItem a stable key."
+    "Give every ListItem a stable key.",
+    "Inside a raised Card, use dividers: they become faint and reach a little beyond the text."
   ],
   "donts": [
     "Do not show a spinner instead of the list: use loading, which shows skeleton rows.",
@@ -36,6 +37,7 @@
   "examples": [
     { "title": "Clickable rows from data", "file": "ListBasic.tsx" },
     { "title": "Loading and empty", "file": "ListStates.tsx" },
-    { "title": "Custom rows and dividers", "file": "ListCustomRows.tsx" }
+    { "title": "Custom rows and dividers", "file": "ListCustomRows.tsx" },
+    { "title": "Card style 2: raised card, band header and list", "file": "CardStyle2.tsx" }
   ]
 }

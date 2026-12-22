@@ -20,6 +20,10 @@ describe('Card', () => {
         assert.match(render({ variant: 'outlined', padding: '6', children: 'Body' }), /class="tds-card tds-card--outlined tds-card--padding-6"/)
     })
 
+    it('has a raised variant', () => {
+        assert.match(render({ variant: 'raised', children: 'Body' }), /class="tds-card tds-card--raised tds-card--padding-4"/)
+    })
+
     it('is a real button when it is clickable, so the keyboard works without extra code', () => {
         assert.match(render({ onClick: () => {}, children: 'Body' }), /^<button type="button" class="tds-card tds-card--subtle tds-card--padding-4 tds-card--clickable">Body<\/button>$/)
     })
@@ -44,5 +48,20 @@ describe('CardHeader', () => {
         const html = renderToStaticMarkup(createElement(CardHeader, { title: 'Grammar', icon: createElement('i', { id: 'icon' }), trailing: createElement('b', { id: 'count' }) }))
 
         assert.match(html, /<span class="tds-card-header__icon"><i id="icon"><\/i><\/span><h2[^>]*>Grammar<\/h2><span class="tds-card-header__trailing"><b id="count"><\/b><\/span>/)
+    })
+
+    it('is not a band by default', () => {
+        assert.doesNotMatch(renderToStaticMarkup(createElement(CardHeader, { title: 'Grammar' })), /band/)
+    })
+
+    it('can be a band', () => {
+        assert.match(renderToStaticMarkup(createElement(CardHeader, { title: 'Grammar', band: true })), /^<div class="tds-card-header tds-card-header--band">/)
+    })
+
+    it('shows a subtitle after the title, outside the heading, with a separator hidden from screen readers', () => {
+
+        const html = renderToStaticMarkup(createElement(CardHeader, { title: 'Grammar', subtitle: '3 issues' }))
+
+        assert.match(html, /<h2 class="tds-card-header__title">Grammar<\/h2><span class="tds-card-header__subtitle"><span aria-hidden="true">·<\/span> 3 issues<\/span>/)
     })
 })

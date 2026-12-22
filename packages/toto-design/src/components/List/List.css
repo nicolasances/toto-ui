@@ -13,7 +13,7 @@
 }
 
 .tds-list--dividers > .tds-list-item + .tds-list-item {
-    border-top: var(--tds-size-border-thin) solid var(--tds-color-border-strong);
+    border-top: var(--tds-size-border-thin) solid var(--tds-list-divider-color, var(--tds-color-border-strong));
 }
 
 .tds-list--dividers > .tds-list-item > .tds-list-item__row {
@@ -25,8 +25,10 @@
     color: var(--tds-color-text-secondary);
 }
 
+/* A card can set --tds-list-bleed: the divider and the hover background then reach that far beyond the text on each side, while the text stays in place. */
 .tds-list-item {
     min-width: 0;
+    margin-inline: calc(-1 * var(--tds-list-bleed, 0px));
 }
 
 .tds-list-item__row {
@@ -36,13 +38,14 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    padding-inline: var(--tds-list-bleed, 0px);
     color: var(--tds-color-text-brand);
 }
 
 /* A clickable row is a button: reset the button look, keep the row look. */
 .tds-list-item__row--clickable {
     margin: 0;
-    padding: var(--tds-spacing-1);
+    padding: var(--tds-spacing-1) calc(var(--tds-spacing-1) + var(--tds-list-bleed, 0px));
     border: 0;
     border-radius: var(--tds-radius-lg);
     background: var(--tds-color-surface-transparent);
@@ -85,6 +88,11 @@
     align-items: center;
 }
 
+/* So that titles line up, whatever the width of what comes before them. */
+.tds-list-item__leading {
+    min-width: var(--tds-spacing-10);
+}
+
 .tds-list-item__text {
     display: flex;
     flex: 1;
@@ -100,6 +108,12 @@
     line-height: var(--tds-line-height-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.tds-list-item__title--wrap {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
 }
 
 .tds-list-item__subtitle {

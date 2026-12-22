@@ -11,10 +11,18 @@
     border-radius: var(--tds-radius-xl);
     background: var(--tds-color-surface-transparent);
     color: var(--tds-color-text-brand);
+    --tds-card-padding: var(--tds-spacing-4);
 }
 
 .tds-card--subtle {
     background: var(--tds-color-surface-sunken);
+}
+
+/* Lighter than the page. Its lists get faint dividers that reach a little beyond the text (Card style 2). */
+.tds-card--raised {
+    background: var(--tds-color-surface-raised);
+    --tds-list-divider-color: var(--tds-color-border-faint);
+    --tds-list-bleed: var(--tds-spacing-2-5);
 }
 
 /* The fill is dark, so its text is light, as in tome's filled cards. */
@@ -29,10 +37,12 @@
 
 .tds-card--padding-4 {
     padding: var(--tds-spacing-4);
+    --tds-card-padding: var(--tds-spacing-4);
 }
 
 .tds-card--padding-6 {
     padding: var(--tds-spacing-6);
+    --tds-card-padding: var(--tds-spacing-6);
 }
 
 /* A clickable card is a button: reset the button look, keep the card look. */
@@ -47,6 +57,11 @@
 .tds-card--clickable.tds-card--subtle:hover,
 .tds-card--clickable.tds-card--outlined:hover {
     background: var(--tds-color-surface-accent);
+}
+
+/* The raised fill is light and its text dark: a dark hover fill would hide the text. */
+.tds-card--clickable.tds-card--raised:hover {
+    background: var(--tds-color-state-hover);
 }
 
 .tds-card--clickable.tds-card--filled:hover {
@@ -85,10 +100,39 @@
 }
 
 .tds-card-header__title {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
     margin: 0;
+    overflow: hidden;
     font-size: var(--tds-font-size-xl);
     font-weight: var(--tds-font-weight-semibold);
     line-height: var(--tds-line-height-tight);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* The subtitle stays whole while the title is cut. It is not a heading, so it keeps the regular weight. */
+.tds-card-header__subtitle {
+    flex: none;
+    font-size: var(--tds-font-size-xl);
+    line-height: var(--tds-line-height-tight);
+    color: var(--tds-color-text-secondary);
+}
+
+/* On the dark fill the secondary text color would be unreadable. */
+.tds-card--filled .tds-card-header__subtitle {
+    color: var(--tds-color-text-on-accent);
+}
+
+/* Pushes the trailing content to the end, after the title and the subtitle. */
+.tds-card-header__trailing {
+    margin-inline-start: auto;
+}
+
+/* A band stretches over the card's padding to the top and side edges, and follows the card's rounded top corners (inside its border). */
+.tds-card-header--band {
+    margin: calc(-1 * var(--tds-card-padding)) calc(-1 * var(--tds-card-padding)) 0;
+    padding: var(--tds-card-padding);
+    border-radius: calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) 0 0;
+    background: var(--tds-color-surface-band);
 }

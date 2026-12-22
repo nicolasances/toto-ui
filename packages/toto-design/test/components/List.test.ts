@@ -62,6 +62,14 @@ describe('ListItem', () => {
         )
     })
 
+    it('cuts its title on one line by default', () => {
+        assert.doesNotMatch(renderToStaticMarkup(createElement(ListItem, { title: 'A long title' })), /--wrap/)
+    })
+
+    it('lets its title wrap on several lines when asked', () => {
+        assert.match(renderToStaticMarkup(createElement(ListItem, { title: 'A long title', wrap: true })), /<span class="tds-list-item__title tds-list-item__title--wrap">A long title<\/span>/)
+    })
+
     it('shows its icon in a round frame', () => {
         assert.match(renderToStaticMarkup(createElement(ListItem, { title: 'DR Nyheder', icon: createElement('i', { id: 'icon' }) })), /<span class="tds-list-item__icon"><i id="icon"><\/i><\/span><span class="tds-list-item__text">/)
     })

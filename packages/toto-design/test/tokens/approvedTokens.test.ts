@@ -58,6 +58,13 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.equal(semanticReference(set, 'color.text.disabled'), 'color.cyan.600')
     })
 
+    it('provide the band surface and the faint border of Card style 2, both on black-a10', () => {
+        const set = buildApprovedTokens()
+
+        assert.equal(semanticReference(set, 'color.surface.band'), 'color.black-a10')
+        assert.equal(semanticReference(set, 'color.border.faint'), 'color.black-a10')
+    })
+
     it('keep the tome type scale, with 12px as the base size', () => {
         const set = buildApprovedTokens()
 
@@ -298,7 +305,7 @@ describe('semantic color tokens named by role (#41)', () => {
 describe('color token migration (tokens/migration.json)', () => {
 
     // Tokens added after the migration (#41): there was no old token to map from.
-    const ADDED_AFTER_MIGRATION = ['color.text.on-sidebar-dim']
+    const ADDED_AFTER_MIGRATION = ['color.text.on-sidebar-dim', 'color.surface.band', 'color.border.faint']
 
     const migration = JSON.parse(readFileSync(fileURLToPath(new URL('../../tokens/migration.json', import.meta.url)), 'utf8')) as { color: { from: string, to: string }[] }
 

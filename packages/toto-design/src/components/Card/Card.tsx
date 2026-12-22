@@ -4,7 +4,7 @@ import { classNames } from '../../internal/classNames'
 /** Props of Card. */
 export interface CardProps {
     children?: ReactNode                            // The content: usually a CardHeader first, then anything laid out with Stack and Row.
-    variant?: 'subtle' | 'filled' | 'outlined'      // A faint fill with a faint border, a stronger fill, or a border only. Defaults to 'subtle'.
+    variant?: 'subtle' | 'filled' | 'outlined' | 'raised'   // A faint fill, a stronger fill, a border only, or a surface lighter than the page. Defaults to 'subtle'.
     padding?: '4' | '6'                             // Inner space, a spacing token. Defaults to '4'.
     onClick?: () => void                            // Makes the whole card a button. It must then contain no other interactive element.
     className?: string                              // Extra class names.

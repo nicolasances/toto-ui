@@ -18,6 +18,7 @@
       "raised": { "$value": "{color.cyan.400}" },
       "band": { "$value": "{color.black-a10}" },
       "sunken": { "$value": "{color.cyan.600}" },
+      "field": { "$value": "{color.cyan.700}" },
       "overlay": { "$value": "{color.black-a60}" },
       "accent": { "$value": "{color.cyan.800}" },
       "sidebar": { "$value": "{color.cyan-sidebar}" },

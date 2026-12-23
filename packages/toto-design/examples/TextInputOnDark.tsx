@@ -4,7 +4,7 @@ import { Stack, TextArea, TextInput } from 'toto-design'
 export default function TextInputOnDark() {
 
     return (
-        <div className="bg-surface-accent p-6">
+        <div className="bg-surface-accent p-4 rounded-lg">
             <Stack gap="6">
                 <TextInput tone="on-dark" label="Base branch" placeholder="main" helperText="The branch the task starts from." />
                 <TextInput tone="on-dark" label="Repository" required defaultValue="toto-ui/" error="Enter the name of a repository, like toto-ui." />

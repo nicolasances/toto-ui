@@ -18,7 +18,7 @@ Moving `toto-react` first is deliberate: it's the riskiest structural change (pu
 - Any tokens or components (F03 onwards)
 - Making `toto-react` depend on `toto-design`, re-exports, restyling (F10)
 - The audit CLI package contents (F02)
-- Deploying `ds-site` (decided in F04 at the earliest, see open questions)
+- Deploying `ds-site`: done after this feature, see [docs site, Hosting](../06-docs-site.md) (#61)
 
 ## 2. Key Interfaces
 

@@ -42,6 +42,7 @@ interface FieldProps {
     disabled?: boolean              // Fades the control.
     leadingIcon?: ReactNode         // Shown before the input.
     trailing?: ReactNode            // Shown after the input, e.g. a Button.
+    tone?: 'default' | 'on-dark'    // What the field sits on. 'on-dark' makes every part readable on a dark background.
     className?: string              // Extra class names, on the field.
     children: ReactNode             // The native input or textarea.
 }
@@ -49,13 +50,13 @@ interface FieldProps {
 /**
  * The frame shared by TextInput and TextArea: label above, control with its border, icons and actions, message below.
  */
-export function Field({ wiring, label, required, variant, disabled, leadingIcon, trailing, className, children }: FieldProps) {
+export function Field({ wiring, label, required, variant, disabled, leadingIcon, trailing, tone = 'default', className, children }: FieldProps) {
 
     const { inputId, message } = wiring
 
     return (
-        <div className={classNames('tds-field', className)}>
-            {label && <Label htmlFor={inputId} required={required}>{label}</Label>}
+        <div className={classNames('tds-field', tone === 'on-dark' && 'tds-field--on-dark', className)}>
+            {label && <Label htmlFor={inputId} required={required} tone={tone}>{label}</Label>}
             <div className={classNames('tds-field__control', `tds-field__control--${variant}`, message?.isError && 'tds-field__control--invalid', disabled && 'tds-field__control--disabled')}>
                 {leadingIcon && <span className="tds-field__leading">{leadingIcon}</span>}
                 {children}

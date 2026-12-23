@@ -37,4 +37,16 @@ describe('TextArea', () => {
     it('passes native textarea props through', () => {
         assert.match(render({ name: 'answer', placeholder: 'Type here', defaultValue: 'Hej' }), /<textarea[^>]* name="answer"[^>]* placeholder="Type here"[^>]*>Hej<\/textarea>/)
     })
+
+    it('has the default tone unless told otherwise', () => {
+        assert.doesNotMatch(render({ label: 'Base branch' }), /on-dark/)
+    })
+
+    it('can be read on a dark background, and its label follows', () => {
+
+        const html = render({ label: 'Base branch', required: true, tone: 'on-dark' })
+
+        assert.match(html, /<div class="tds-field tds-field--on-dark"/)
+        assert.match(html, /<label class="tds-label tds-label--on-dark"/)
+    })
 })

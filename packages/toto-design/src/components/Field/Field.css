@@ -88,3 +88,42 @@
     font-weight: var(--tds-font-weight-semibold);
     color: var(--tds-color-text-danger);
 }
+
+/* On a dark background (surface.accent or an overlay). Border and focus colors are unchanged. Disabled is unchanged too. */
+.tds-field--on-dark .tds-field__control {
+    color: var(--tds-color-text-accent);
+}
+
+.tds-field--on-dark .tds-field__control--invalid {
+    border-color: var(--tds-color-feedback-danger-on-accent);
+}
+
+/* Same selector weight as the invalid rule above and later in the file, so focus still wins. */
+.tds-field--on-dark .tds-field__control:focus-within {
+    border-color: var(--tds-color-border-highlight);
+}
+
+.tds-field--on-dark .tds-field__control--disabled {
+    border-color: var(--tds-color-border-strong);
+    color: var(--tds-color-text-disabled);
+}
+
+.tds-field--on-dark .tds-field__input {
+    color: var(--tds-color-text-on-accent);
+}
+
+.tds-field--on-dark .tds-field__input::placeholder {
+    color: var(--tds-color-text-on-sidebar-dim);
+}
+
+.tds-field--on-dark .tds-field__input:disabled {
+    color: var(--tds-color-text-disabled);
+}
+
+.tds-field--on-dark .tds-field__message {
+    color: var(--tds-color-text-on-sidebar-dim);
+}
+
+.tds-field--on-dark .tds-field__message--error {
+    color: var(--tds-color-feedback-danger-on-accent);
+}

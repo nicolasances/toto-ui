@@ -2,7 +2,7 @@
 
 ![Status](https://img.shields.io/badge/status-implemented-brightgreen?style=flat-square)
 
-> **Status:** Implemented (#25), `toto-design` 0.3.0. Still to check by hand: side-by-side with `tome`, keyboard and screen reader use (section 6).
+> **Status:** Implemented (#25), `toto-design` 0.3.0. `SelectButton` added in #63. Still to check by hand: side-by-side with `tome`, keyboard and screen reader use (section 6).
 
 ## 1. Purpose & Scope
 Deliver `Button` and `Icon` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
@@ -23,8 +23,9 @@ These replace the most duplicated UI in the Toto apps:
 |----------------|------|-------------|
 | Component | `Button` | One button component covering round icon buttons and text buttons. |
 | Component | `Icon` | Renders an SVG icon tinted with a token color. |
-| Manifests | `Button`, `Icon` | |
-| Site pages | Button, Icon | Generated (F04 pipeline). |
+| Component | `SelectButton` | A small outlined button for picking an option that stays selected (issue #63). |
+| Manifests | `Button`, `Icon`, `SelectButton` | |
+| Site pages | Button, Icon, SelectButton | Generated (F04 pipeline). |
 
 ### Interface: `Button`
 **Description:** Covers what the existing buttons do today:
@@ -36,6 +37,18 @@ These replace the most duplicated UI in the Toto apps:
 - Accessible: a real button element, an accessible label required for icon-only buttons, visible focus.
 
 **Expected Use Case:** Every clickable action in a Toto app. An agent never builds a custom button.
+
+### Interface: `SelectButton`
+**Description:** A small outlined button, with an optional icon before a label, for picking an option that then stays selected, such as a repository in a row of recent repositories.
+- **Controlled and standalone:** the app owns the selection and passes `selected`. A click only calls `onClick`, also when the button is already selected; the app decides whether that deselects it.
+- **One look, two states:** not selected is a transparent background with a thin `border.strong` border; selected is a `surface.highlight` (lime) background with a `border.highlight` border. Label and icon are `text.brand` in both, `font-size.base`, weight `medium`, icon `size.icon-s`, corners `radius.lg`. The border is the same width in both states, so nothing shifts on selection.
+- **Accessible:** a real `<button type="button">`. `selected` drives both the look and `aria-pressed`, which is always set (`true` or `false`). Visible focus.
+- **No state or hooks:** hover, pressed, focus-visible and disabled are CSS only, so it works in server components like `Button`.
+- **Props:** `label` (required), `selected`, `onClick`, `icon`, `disabled`, `aria-label`, `className`.
+
+**Expected Use Case:** A choice that stays selected. `Button` stays the one button for actions.
+
+**Out of scope:** a group component that manages the selection (single choice, arrow-key navigation), icon-only buttons, more sizes, a loading state, re-exporting from `toto-react`.
 
 ### Interface: `Icon`
 **Description:** Renders an SVG file as a mask, so it takes any token color (as `MaskedSvgIcon` does). Sizes from a token scale. Supports an optional background image with opacity, as `MaskedSvgIcon` does today. Decorative by default; meaningful when given a label.
@@ -54,6 +67,7 @@ These replace the most duplicated UI in the Toto apps:
 | 1 | One `Button` instead of `RoundButton` + `TextButton` | Fewer components for agents to choose between; the differences are variants. |
 | 2 | Keep the mask-based rendering of `MaskedSvgIcon` | Lets any SVG take a token color without editing the SVG. |
 | 3 | Real `button` element | Today's `TextButton` is a clickable `div`, which isn't keyboard-accessible. |
+| 4 | `SelectButton` is a second button component (issue #63), which refines decision 1. `Button` stays the one button for actions; `SelectButton` is for choices that stay selected. | With a label `Button` is always a bold, round pill with a thick lime border, so a row of options looked like a row of main actions competing with the real one. It also has no selected state: the app swapped `variant` between `primary` and `filled` and set `aria-pressed` by hand, so look and `aria-pressed` could drift apart. A `variant` for this would have meant a different shape, border, weight and radius, which no longer fits "the differences are variants", and apps were being pushed to build their own button. The two manifests say when to use which. |
 
 ## 6. Success Criteria
 

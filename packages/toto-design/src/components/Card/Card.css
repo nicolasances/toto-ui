@@ -131,7 +131,7 @@
 
 /* A band stretches over the card's padding to the top and side edges, and follows the card's rounded top corners (inside its border). */
 .tds-card-header--band {
-    margin: calc(-1 * var(--tds-card-padding)) calc(-1 * var(--tds-card-padding)) 0;
+    margin: calc(-1 * var(--tds-card-padding) - var(--tds-size-border-thin)) calc(-1 * var(--tds-card-padding) - var(--tds-size-border-thin)) 0;
     padding: var(--tds-card-padding);
     border-radius: calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) 0 0;
     background: var(--tds-color-surface-band);

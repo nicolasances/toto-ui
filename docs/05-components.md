@@ -27,6 +27,7 @@ Candidates, based on what exists in `tome` and `toto-react` today. The audit con
 | `Button` | `RoundButton` (`tome`'s own, `app/ui/buttons`), `RoundButton` (toto-react), `TextButton` (`tome`), shadcn `button` (`tome`) |
 | `Icon` | `MaskedSvgIcon` (toto-react), the SVG icon components in `tome` (`app/ui/graphics/icons`) |
 | `TextInput`, `TextArea`, `Label` | shadcn `input` and `label`, `AnswerTextArea`, `TranslationInput` (`tome`) |
+| `SearchInput` | `RepoSearch` (`ape-ui`): `TextInput`, an icon and a `<kbd>`, with its own `/` shortcut |
 | `Card` | `Card` (`tome`), shadcn `card` |
 | `ProgressBar` | `ProgressBar`, `SessionProgressBar`, `TopicProgressBar` (`tome`), shadcn `progress` |
 | `List`, `ListItem` | `TotoList` (toto-react) |

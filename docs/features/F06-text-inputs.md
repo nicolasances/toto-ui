@@ -5,7 +5,7 @@
 > **Status:** Implemented (#27), `toto-design` 0.4.0. Still to check by hand: no zoom on a real iPhone, screen reader announcements (section 6).
 
 ## 1. Purpose & Scope
-Deliver `TextInput`, `TextArea` and `Label` in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
+Deliver `TextInput`, `TextArea`, `Label` and `SearchInput` (#66) in `toto-design`, end-to-end: component, styles from tokens, manifest, site page, `AGENTS.md` entry.
 
 Sources today: shadcn's `input` and `label` in `tome`'s `components/ui`, `tome`'s `AnswerTextArea` and `TranslationInput`.
 
@@ -21,14 +21,18 @@ Sources today: shadcn's `input` and `label` in `tome`'s `components/ui`, `tome`'
 | Component | `TextInput` | Single-line text input. |
 | Component | `TextArea` | Multi-line input, optionally growing with its content. |
 | Component | `Label` | Label for an input, linked to it. |
-| Manifests | `TextInput`, `TextArea`, `Label` | |
-| Site pages | TextInput, TextArea, Label | Generated (F04 pipeline). |
+| Component | `SearchInput` | Compact filled search field with a built-in magnifier, a "/" hint and a "/" shortcut that focuses it (issue #66). |
+| Manifests | `TextInput`, `TextArea`, `Label`, `SearchInput` | |
+| Site pages | TextInput, TextArea, Label, SearchInput | Generated (F04 pipeline). |
 
 ### Interface: `TextInput`
 **Description:** Single-line input with placeholder, disabled and invalid states, an optional helper or error message, and optional leading / trailing icon (using `Icon` from F05 when available). Supports the standard input types (text, email, password, number, search). Works controlled and uncontrolled.
 
 ### Interface: `TextArea`
 **Description:** Same states as `TextInput`. Option to grow with the content up to a maximum height.
+
+### Interface: `SearchInput`
+**Description:** A real `<input type="search">`, controlled or not, with `aria-label` (required, there is no visible label), `placeholder` (default "Search"), `shortcut` (default true), `disabled`, `className` (on the outer element) and every other native input prop except `type`; the `ref` goes to the input. Pressing `/` anywhere on the page focuses it without typing the slash, except while typing in an input, textarea, select or contenteditable element, with Ctrl, Cmd or Alt held, while a text is composed, or while a modal is open (`aria-modal="true"` or an open modal `<dialog>`, such as the `SideMenu` overlay). `shortcut={false}` and `disabled` turn off the shortcut and the hint. The hint is a `/` in a small box (`aria-hidden`), shown only while the field is empty and not focused and never on touch devices (CSS: `placeholder-shown`, `hover: hover` and `pointer: fine`); the field announces the shortcut with `aria-keyshortcuts="/"`. Look: `surface.field` fill, `text.on-accent` text, placeholder, icon and hint, no visible border (a transparent one of the same size, `border.highlight` on focus), 16px text, 32px high, `radius.lg` like `SelectButton`, and a faded look when disabled. Suggestions, a clear button, other shortcut keys, a label and more sizes are out of scope.
 
 ### Interface: `Label`
 **Description:** Text label tied to an input, so clicking it focuses the input and screen readers announce it.
@@ -77,3 +81,4 @@ Sources today: shadcn's `input` and `label` in `tome`'s `components/ui`, `tome`'
 | 8 | `TextArea` is a client component, exported through a separate `client` entry | Bundling drops module-level `'use client'`. `src/client.ts` is built as its own entry so `dist/client.*` keeps the directive, and the main entry imports the built file. `TextInput` and `Label` stay server-compatible. Future client components go through `src/client.ts` too. |
 | 9 | The height rule (`textAreaHeight`) is a pure function | Unit tested; the growth was also checked in headless Chrome (3 → 10 rows, then scroll). |
 | 10 | Issue #65: `tone?: 'default' \| 'on-dark'` on `TextInput`, `TextArea` and `Label`. `TextInput` and `TextArea` pass it to `Field`, which passes it to its `Label`. With `on-dark`: label and leading icon `text.accent` (6.3:1 on `surface.accent`), typed text `text.on-accent` (8.5:1), placeholder and helper text `text.on-sidebar-dim` (white 70%, 5.0:1), error message, invalid border and required marker the new `feedback.danger.on-accent` (red-300, 4.7:1). Border, focus (lime, still wins over the error) and disabled do not change. Also at least 7.4:1 (text) on an 82% black overlay. | A `className` on the field never reached the label, text, placeholder or messages, and a color override for the label alone would have left the rest unreadable (known case: "Base branch" in `ape-ui`'s task dialog). The caller says what the field sits on, and the component picks the colors. `text.on-sidebar-dim` is used as is, not renamed: it is the same white 70%, and a second token with the same value would break the one-name-per-role rule of F03. Setting an exact color, detecting the background (also inside a filled `Card`) and `Button` on dark backgrounds are out of scope. |
+| 11 | Issue #66: `SearchInput` is a second single-line component next to `TextInput`, not a variant of it. It is a client component, exported through `src/client.ts` (decision 8). The shortcut rules are a pure function (`isSearchShortcut`), unit tested without a DOM; the component adds one `keydown` listener on the document while the shortcut is active. The fill is the new token `surface.field` (F03 decision 20). Its manifest and `TextInput`'s say when to use which: `SearchInput` for a compact search, `TextInput type="search"` when it needs a visible label, helper text or an error. | `TextInput type="search"` is a transparent box with a thick border, with no hint and no shortcut. Without a shared component each app built its own look and its own `/` handler, and could show a hint that did nothing. The hint and the shortcut are one piece of code, so they cannot drift apart. The hint is CSS only, so it follows controlled and uncontrolled use without state. A disabled field fades (opacity) because `text.disabled` (cyan-600) is hard to see on the field fill. Still to check by hand: no zoom on a real iPhone. |

@@ -3,11 +3,13 @@
   "family": "Inputs",
   "purpose": "A single-line text input with its label, helper text and error.",
   "whenToUse": [
-    "The user types one line: a name, an email, a URL, a search, a short answer.",
-    "You need a labelled input with a hint or a validation error."
+    "The user types one line: a name, an email, a URL, a short answer.",
+    "You need a labelled input with a hint or a validation error.",
+    "A search field that needs a visible label, helper text or an error: use type=\"search\"."
   ],
   "whenNotToUse": [
     { "when": "The text can span several lines.", "useInstead": "TextArea" },
+    { "when": "A compact search field with no visible label, filled, with a \"/\" hint that focuses it from anywhere on the page.", "useInstead": "SearchInput" },
     { "when": "The user picks from fixed options.", "useInstead": "a select or buttons (no toto-design component yet)" }
   ],
   "props": [

@@ -41,7 +41,7 @@ Every part of the concept is owned by a feature:
 | Agent proposal + approval of tokens and component candidates ([04](../04-extraction-audit.md) steps 2–3) | F03 (tokens), each component feature (component candidates) |
 | Drift detection ([04](../04-extraction-audit.md)) | F11 |
 | Plain-CSS styling rules ([05](../05-components.md)) | F04 (establishes), F05–F09 (follow) |
-| Primitives ([05](../05-components.md)) | F05 Button, Icon · F06 TextInput, TextArea, Label · F07 Card, List · F08 ProgressBar, Loader · F09 SideMenu |
+| Primitives ([05](../05-components.md)) | F05 Button, Icon · F06 TextInput, TextArea, Label, SearchInput · F07 Card, List · F08 ProgressBar, Loader · F09 SideMenu |
 | Layout: `AppShell`, `Stack`/`Row`, `Screen`/`Section` ([05](../05-components.md)) | F04 |
 | Component manifests ([05](../05-components.md)) | F04 (schema), F05–F09 (one per component) |
 | Docs site: Tokens, Components, Component, Layout, Drift pages ([06](../06-docs-site.md)) | F01 (app), F03 (Tokens), F04 (Components, Component, Layout), F11 (Drift) |

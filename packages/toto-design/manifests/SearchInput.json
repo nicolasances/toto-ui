@@ -1,0 +1,42 @@
+{
+  "name": "SearchInput",
+  "family": "Inputs",
+  "purpose": "A compact, filled search field with a magnifier and a \"/\" hint. Pressing \"/\" anywhere on the page focuses it.",
+  "whenToUse": [
+    "A search or filter field on a screen: a repository, a list, a set of results.",
+    "A compact field without a visible label, helper text or error."
+  ],
+  "whenNotToUse": [
+    { "when": "The search field needs a visible label, helper text or an error message.", "useInstead": "TextInput with type=\"search\"" },
+    { "when": "The user types text that is not a search: a name, an email, a URL.", "useInstead": "TextInput" },
+    { "when": "The text can span several lines.", "useInstead": "TextArea" },
+    { "when": "You need suggestions, a clear button or other shortcut keys such as Cmd+K.", "useInstead": "nothing yet: SearchInput is only the field, suggestions and results stay in the app" }
+  ],
+  "props": [
+    { "name": "aria-label", "type": "string", "required": true, "description": "What the field searches, e.g. \"Find a repository\". There is no visible label, so this is what a screen reader reads." },
+    { "name": "placeholder", "type": "string", "required": false, "default": "\"Search\"", "description": "The text shown while the field is empty." },
+    { "name": "shortcut", "type": "boolean", "required": false, "default": "true", "description": "Whether \"/\" focuses the field and the hint is shown. Use false for a second search field on the same page." },
+    { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the field and blocks typing. While disabled, the shortcut does nothing and the hint is hidden." },
+    { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the outer element. Use it for the width: the field fills its container." },
+    { "name": "...input props", "type": "InputHTMLAttributes", "required": false, "description": "Every other native input prop (value, onChange, defaultValue, name, onKeyDown, role, aria-expanded, aria-controls...) goes to the input, except type, which is always \"search\". The ref goes to the input too. This is how an app adds its own suggestions." }
+  ],
+  "variants": [],
+  "dos": [
+    "Always give an aria-label that says what is searched.",
+    "Let the container decide the width: the field fills it.",
+    "Set shortcut={false} on every search field of a page but one: \"/\" can only focus one.",
+    "Keep suggestions, results and clearing in the app, on top of the input props.",
+    "Use it in a client component when you pass onChange or a value: SearchInput itself is a client component, exported for use from server components."
+  ],
+  "donts": [
+    "Do not use it for a field that needs a label, helper text or an error: use TextInput.",
+    "Do not draw your own \"/\" hint or add your own key listener: the hint and the shortcut are one piece in the component.",
+    "Do not set a smaller font size: below 16px iOS Safari zooms the page on focus.",
+    "Do not pass a color, height or radius through className."
+  ],
+  "examples": [
+    { "title": "Controlled, with a filtered list", "file": "SearchInputBasic.tsx" },
+    { "title": "States and the shortcut", "file": "SearchInputStates.tsx" },
+    { "title": "Next to SelectButton chips, with suggestions", "file": "SearchInputWithSuggestions.tsx" }
+  ]
+}

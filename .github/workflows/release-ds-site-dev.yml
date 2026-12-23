@@ -1,0 +1,25 @@
+name: ds-site Dev Release
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - dev
+    paths:
+      - 'apps/ds-site/**'
+      - 'packages/toto-design/**'
+      - 'packages/toto-react/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.dockerignore'
+      - '.github/workflows/deploy-ds-site.yml'
+      - '.github/workflows/release-ds-site-dev.yml'
+      - '.github/workflows/release-ds-site-prod.yml'
+      - '!**.md'
+
+jobs:
+  release-dev:
+    uses: ./.github/workflows/deploy-ds-site.yml
+    with:
+      environment: dev
+    secrets: inherit

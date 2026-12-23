@@ -3,10 +3,14 @@
   "family": "Actions",
   "purpose": "The one button of Toto apps: round with an icon only, or a pill with a label.",
   "whenToUse": [
-    "Any clickable action: next, save, play, close, add.",
+    "Any clickable action: next, save, play, close, add. For a choice that stays selected, use SelectButton.",
     "A toggle that is on or off: use variant 'filled' when it is on, with aria-pressed."
   ],
   "whenNotToUse": [
+    {
+      "when": "Picking an option that then stays selected, such as one repository in a row of recent ones.",
+      "useInstead": "SelectButton"
+    },
     {
       "when": "Clicking goes to another page.",
       "useInstead": "a link (Button cannot render as a link yet)"

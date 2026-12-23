@@ -1,0 +1,90 @@
+{
+  "name": "SelectButton",
+  "family": "Actions",
+  "purpose": "A small outlined button for picking an option that then stays selected, such as a repository in a row of recent ones.",
+  "whenToUse": [
+    "A choice that stays selected after the click: a repository, a filter, a category.",
+    "A row of options where the app keeps track of which one is selected."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "Clicking runs an action: next, save, add, close.",
+      "useInstead": "Button"
+    },
+    {
+      "when": "A toggle with an icon only, or a switch that is on or off.",
+      "useInstead": "Button with variant 'filled' and aria-pressed"
+    },
+    {
+      "when": "You need the selection managed for you (single choice, arrow-key navigation).",
+      "useInstead": "nothing yet: SelectButton has no group component, the app keeps the selection"
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The text of the button."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether it is selected. Drives the lime fill and aria-pressed, which is always set."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Called on click, also when it is already selected: the app decides whether that deselects it. Not called while disabled."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown before the label, usually an Icon."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Fades the button and blocks clicks."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Only when the label alone does not say what the button does."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
+  ],
+  "variants": [],
+  "dos": [
+    "Keep the selection in the app and pass selected to every button of the row.",
+    "Put the onClick in a client component: SelectButton itself works in server components.",
+    "Line up the options in a Row with a small gap, wrapping on narrow screens."
+  ],
+  "donts": [
+    "Do not use it for the main action of a screen: use Button.",
+    "Do not swap Button's variant between primary and filled to fake a selection: use SelectButton.",
+    "Do not pass a size or color through className."
+  ],
+  "examples": [
+    {
+      "title": "A row of options, one selected",
+      "file": "SelectButtonRow.tsx"
+    },
+    {
+      "title": "States",
+      "file": "SelectButtonStates.tsx"
+    }
+  ]
+}

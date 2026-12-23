@@ -107,6 +107,22 @@ describe('approved tokens (tokens/*.json)', () => {
         assert.ok(ratio('color.border.focus') >= 3, `color.border.focus is ${ratio('color.border.focus').toFixed(2)}:1`)
     })
 
+    it('give the white text of a SearchInput at least 4.5:1 on its field fill, and keep the focus border visible on it (#66)', () => {
+        const set = buildApprovedTokens()
+        const lum = (hex: string): number => {
+            const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+        }
+        const contrast = (a: string, b: string): number => {
+            const [hi, lo] = [lum(semanticValue(set, a)!), lum(semanticValue(set, b)!)].sort((x, y) => y - x)
+            return (hi + 0.05) / (lo + 0.05)
+        }
+
+        assert.equal(semanticReference(set, 'color.surface.field'), 'color.cyan.700')
+        assert.ok(contrast('color.text.on-accent', 'color.surface.field') >= 4.5, `white on surface.field is ${contrast('color.text.on-accent', 'color.surface.field').toFixed(2)}:1`)
+        assert.ok(contrast('color.border.highlight', 'color.surface.field') >= 3, `border.highlight on surface.field is ${contrast('color.border.highlight', 'color.surface.field').toFixed(2)}:1`)
+    })
+
     it('keep the focus ring on the dark sidebar visible (WCAG 1.4.11)', () => {
         const set = buildApprovedTokens()
         const lum = (hex: string): number => {
@@ -298,14 +314,14 @@ describe('semantic color tokens named by role (#41)', () => {
     it('keeps the number of color tokens within reach of a reader', () => {
         const set = buildApprovedTokens()
 
-        assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 41)
+        assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 42)
     })
 })
 
 describe('color token migration (tokens/migration.json)', () => {
 
     // Tokens added after the migration (#41): there was no old token to map from.
-    const ADDED_AFTER_MIGRATION = ['color.text.on-sidebar-dim', 'color.surface.band', 'color.border.faint']
+    const ADDED_AFTER_MIGRATION = ['color.text.on-sidebar-dim', 'color.surface.band', 'color.border.faint', 'color.surface.field']
 
     const migration = JSON.parse(readFileSync(fileURLToPath(new URL('../../tokens/migration.json', import.meta.url)), 'utf8')) as { color: { from: string, to: string }[] }
 

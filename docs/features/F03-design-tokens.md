@@ -90,3 +90,4 @@ This covers steps 2 and 3 of the hybrid extraction (agent proposal, user approva
 | # | Question | Notes |
 |---|----------|-------|
 | 5 | Where does the `propose-tokens` skill live: in `toto-ui` or in a skills repo? | Resolved (decision 12): in `toto-ui`, `.claude/skills/propose-tokens/`, with its helper checks in `packages/toto-design/scripts/propose/`. |
+| 6 | Issue #65: new semantic token `feedback.danger.on-accent` (`red.300`): the error message, invalid border and required marker of a field with `tone="on-dark"` (F06 decision 10). `text.on-sidebar-dim` is reused for the placeholder and helper text there. The cap of color tokens goes from 40 to 41. | The dark red of `feedback.danger.*` cannot be read on a dark background (red-300 is 4.7:1 on `surface.accent`, 7.5:1 on a dark overlay). One token serves text and border, as `feedback.danger.border` already serves both on the light side. It has no old name, so it is not in `tokens/migration.json`. |

@@ -12,12 +12,14 @@
     { "name": "htmlFor", "type": "string", "required": true, "description": "The id of the input it labels." },
     { "name": "children", "type": "ReactNode", "required": true, "description": "The text of the label." },
     { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Shows a required marker. Mark the input required too: the marker is not read out." },
+    { "name": "tone", "type": "'default' | 'on-dark'", "required": false, "default": "'default'", "description": "What the label sits on. Use 'on-dark' on a dark background. TextInput and TextArea pass their own tone to their label." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
   ],
   "variants": [],
   "dos": [
     "Point htmlFor at the id of the input.",
-    "Give the other inputs of a group their own aria-label."
+    "Give the other inputs of a group their own aria-label.",
+    "Set tone=\"on-dark\" when the label sits on a dark background."
   ],
   "donts": [
     "Do not use a plain text element as a label: it is not tied to the input."
@@ -25,5 +27,6 @@
   "migration": [
     { "from": "shadcn `Label` (`components/ui/label`)", "to": "`Label`, or better the `label` prop of `TextInput` / `TextArea`" }
   ],
-  "examples": [{ "title": "One label for a group of inputs", "file": "LabelCustomLayout.tsx" }]
+  "examples": [{ "title": "One label for a group of inputs", "file": "LabelCustomLayout.tsx" },
+    { "title": "On a dark background", "file": "TextInputOnDark.tsx" }]
 }

@@ -22,6 +22,7 @@
     { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Marks the textarea required and shows a marker on the label." },
     { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the textarea and blocks typing." },
     { "name": "id", "type": "string", "required": false, "description": "The id of the textarea. Generated when not given." },
+    { "name": "tone", "type": "'default' | 'on-dark'", "required": false, "default": "'default'", "description": "What the field sits on. Use 'on-dark' on a dark background (a dark dialog or card): the label, leading icon, text, placeholder, helper text, error and required marker become readable, border and focus do not change. Not detected automatically, also not inside a filled Card." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the field around the textarea." },
     { "name": "...textarea props", "type": "TextareaHTMLAttributes", "required": false, "description": "Every native textarea prop (value, onChange, defaultValue, name, placeholder, onKeyDown...) goes to the textarea. The ref goes to the textarea too." }
   ],
@@ -32,7 +33,8 @@
   "dos": [
     "Set rows and maxRows in rows, not pixels: the height follows the font tokens.",
     "Put a send Button in trailing, and write Enter-to-send in onKeyDown in the app.",
-    "TextArea is a client component: you can use it from server components, but onChange and onKeyDown handlers live in a client component."
+    "TextArea is a client component: you can use it from server components, but onChange and onKeyDown handlers live in a client component.",
+    "Set tone=\"on-dark\" when the field sits on a dark background, instead of overriding colors with className: className goes on the field and does not reach the label, text or placeholder."
   ],
   "donts": [
     "Do not write your own auto-grow code: use TextArea.",
@@ -47,6 +49,7 @@
   ],
   "examples": [
     { "title": "Growing, fixed height and error", "file": "TextAreaBasic.tsx" },
-    { "title": "With a send button", "file": "TextAreaWithSend.tsx" }
+    { "title": "With a send button", "file": "TextAreaWithSend.tsx" },
+    { "title": "On a dark background", "file": "TextInputOnDark.tsx" }
   ]
 }

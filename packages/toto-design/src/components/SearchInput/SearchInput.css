@@ -1,0 +1,94 @@
+/* A filled field, 32px high: 2px border + 4px padding + 20px line. The border is always there (transparent), so focus changes its color, not the size. */
+.tds-search-input {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-2);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--tds-spacing-1) var(--tds-spacing-3);
+    border: var(--tds-size-border-thick) solid var(--tds-color-surface-transparent);
+    border-radius: var(--tds-radius-lg);
+    background: var(--tds-color-surface-field);
+    color: var(--tds-color-text-on-accent);
+    --tds-icon-size: var(--tds-size-icon-s);
+    transition: border-color var(--tds-motion-fast) ease-out;
+}
+
+.tds-search-input:focus-within {
+    border-color: var(--tds-color-border-highlight);
+}
+
+.tds-search-input__icon {
+    flex: none;
+    width: var(--tds-icon-size);
+    height: var(--tds-icon-size);
+}
+
+/* 16px text: iOS Safari zooms the page on focus below that. */
+.tds-search-input__input {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    border-radius: 0;
+    background: var(--tds-color-surface-transparent);
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--tds-font-size-xl);
+    line-height: var(--tds-line-height-tight);
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+}
+
+.tds-search-input__input::placeholder {
+    color: var(--tds-color-text-on-accent);
+    opacity: 1;
+}
+
+/* The browser's own clear button is hidden: clearing stays in the app. */
+.tds-search-input__input::-webkit-search-cancel-button,
+.tds-search-input__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+/* The "/" hint: only while the field is empty (the placeholder shows) and not focused, and never on touch devices. */
+.tds-search-input__hint {
+    display: none;
+    flex: none;
+    box-sizing: border-box;
+    padding: 0 var(--tds-spacing-1-5);
+    border: var(--tds-size-border-thin) solid var(--tds-color-border-on-accent);
+    border-radius: var(--tds-radius-sm);
+    font-family: inherit;
+    font-size: var(--tds-font-size-base);
+    line-height: var(--tds-line-height-snug);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .tds-search-input__input:placeholder-shown:not(:focus) ~ .tds-search-input__hint {
+        display: inline-block;
+    }
+}
+
+/* text.disabled is hard to see on the field fill, so a disabled field fades instead. */
+.tds-search-input--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tds-search-input__input:disabled {
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-search-input {
+        transition: none;
+    }
+}

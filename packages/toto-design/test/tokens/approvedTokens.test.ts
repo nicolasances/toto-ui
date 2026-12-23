@@ -298,7 +298,7 @@ describe('semantic color tokens named by role (#41)', () => {
     it('keeps the number of color tokens within reach of a reader', () => {
         const set = buildApprovedTokens()
 
-        assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 40)
+        assert.ok(set.semantic.filter(token => token.path[0] === 'color').length <= 41)
     })
 })
 

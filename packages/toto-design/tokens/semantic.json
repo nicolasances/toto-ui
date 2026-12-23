@@ -37,7 +37,8 @@
       "danger": {
         "fg": { "$value": "{color.red.800}" },
         "bg": { "$value": "{color.red.100}" },
-        "border": { "$value": "{color.red.800}" }
+        "border": { "$value": "{color.red.800}" },
+        "on-accent": { "$value": "{color.red.300}" }
       },
       "success": {
         "fg": { "$value": "{color.green.800}" },

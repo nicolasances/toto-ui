@@ -17,6 +17,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
     error?: string                      // The error under the textarea. When set, the textarea is invalid.
     leadingIcon?: ReactNode             // Shown before the textarea, usually an Icon.
     trailing?: ReactNode                // Shown after the textarea, e.g. a send Button.
+    tone?: 'default' | 'on-dark'       // What the field sits on. 'on-dark' makes the label, text, placeholder, messages and error readable on a dark background. Defaults to 'default'.
     className?: string                  // Extra class names, on the field around the textarea.
 }
 
@@ -24,7 +25,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
  * A multi-line text input with its label, helper text and error, that grows with its content between rows and maxRows.
  * Text is 16px, so iOS Safari does not zoom on focus. A client component: growing needs JavaScript.
  */
-export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ rows = 1, maxRows = 6, autoGrow = true, variant = 'box', label, helperText, error, leadingIcon, trailing, className, id, required, disabled, onInput, ...textareaProps }, ref) {
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ rows = 1, maxRows = 6, autoGrow = true, variant = 'box', label, helperText, error, leadingIcon, trailing, tone, className, id, required, disabled, onInput, ...textareaProps }, ref) {
 
     const wiring = useFieldWiring({ id, helperText, error })
     const element = useRef<HTMLTextAreaElement | null>(null)
@@ -46,7 +47,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
     useBrowserLayoutEffect(resize, [resize, textareaProps.value])
 
     return (
-        <Field wiring={wiring} label={label} required={required} variant={variant} disabled={disabled} leadingIcon={leadingIcon} trailing={trailing} className={className}>
+        <Field wiring={wiring} label={label} required={required} variant={variant} disabled={disabled} leadingIcon={leadingIcon} trailing={trailing} tone={tone} className={className}>
             <textarea ref={mergeRefs(element, ref)} id={wiring.inputId} rows={rows} className={classNames('tds-field__input', 'tds-field__textarea', autoGrow && 'tds-field__textarea--grow')} required={required} disabled={disabled} onInput={event => { resize(); onInput?.(event) }} {...wiring.inputAria} {...textareaProps} />
         </Field>
     )

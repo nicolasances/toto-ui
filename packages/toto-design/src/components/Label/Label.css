@@ -9,3 +9,12 @@
     margin-left: var(--tds-spacing-0-5);
     color: var(--tds-color-feedback-danger-border);
 }
+
+/* On a dark background (surface.accent or an overlay). */
+.tds-label--on-dark {
+    color: var(--tds-color-text-accent);
+}
+
+.tds-label--on-dark .tds-label__required {
+    color: var(--tds-color-feedback-danger-on-accent);
+}

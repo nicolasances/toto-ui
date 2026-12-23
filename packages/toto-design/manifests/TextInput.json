@@ -21,6 +21,7 @@
     { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Marks the input required and shows a marker on the label." },
     { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the input and blocks typing." },
     { "name": "id", "type": "string", "required": false, "description": "The id of the input. Generated when not given." },
+    { "name": "tone", "type": "'default' | 'on-dark'", "required": false, "default": "'default'", "description": "What the field sits on. Use 'on-dark' on a dark background (a dark dialog or card): the label, leading icon, text, placeholder, helper text, error and required marker become readable, border and focus do not change. Not detected automatically, also not inside a filled Card." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the field around the input." },
     { "name": "...input props", "type": "InputHTMLAttributes", "required": false, "description": "Every native input prop (value, onChange, defaultValue, name, placeholder, autoComplete, onKeyDown...) goes to the input. The ref goes to the input too." }
   ],
@@ -31,7 +32,8 @@
   "dos": [
     "Give every input a label, or an aria-label when the layout has its own label.",
     "Pass the validation message as error: the component shows and announces it.",
-    "Use the type that matches the content, so mobile users get the right keyboard."
+    "Use the type that matches the content, so mobile users get the right keyboard.",
+    "Set tone=\"on-dark\" when the field sits on a dark background, instead of overriding colors with className: className goes on the field and does not reach the label, text or placeholder."
   ],
   "donts": [
     "Do not set a smaller font size: below 16px iOS Safari zooms the page on focus.",
@@ -49,6 +51,7 @@
   "examples": [
     { "title": "Label, helper text and underline", "file": "TextInputBasic.tsx" },
     { "title": "Error, required and disabled", "file": "TextInputStates.tsx" },
-    { "title": "Icon and action", "file": "TextInputWithIconAndAction.tsx" }
+    { "title": "Icon and action", "file": "TextInputWithIconAndAction.tsx" },
+    { "title": "On a dark background", "file": "TextInputOnDark.tsx" }
   ]
 }

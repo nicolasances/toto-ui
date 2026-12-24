@@ -59,7 +59,11 @@
 
 .tds-button--primary {
     border-color: var(--tds-color-border-highlight);
-    color: var(--tds-color-text-brand);
+    color: var(--tds-color-text-highlight);
+}
+.tds-button--secondary {
+    border-color: var(--tds-color-border-accent);
+    color: var(--tds-color-text-secondary);
 }
 
 .tds-button--filled {

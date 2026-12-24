@@ -29,6 +29,7 @@
       "default": { "$value": "{color.cyan.300}" },
       "strong": { "$value": "{color.cyan.600}" },
       "faint": { "$value": "{color.black-a10}" },
+      "accent": { "$value": "{color.cyan.800}" },
       "highlight": { "$value": "{color.lime.200}" },
       "on-accent": { "$value": "{color.white-a40}" },
       "focus": { "$value": "{color.cyan.950}" },

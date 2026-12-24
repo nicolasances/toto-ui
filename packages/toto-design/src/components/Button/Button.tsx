@@ -4,7 +4,7 @@ import { classNames } from '../../internal/classNames'
 /** Props shared by every Button. */
 interface ButtonBaseProps {
     onClick?: () => void                            // Called when the button is clicked. Not called while disabled or loading.
-    variant?: 'primary' | 'filled' | 'ghost'        // Emphasis: lime outline, lime fill (also for a selected state), or no border. Defaults to 'primary'.
+    variant?: 'primary' | 'filled' | 'ghost' | 'secondary'        // Emphasis: lime outline, lime fill (also for a selected state), or no border. Defaults to 'primary'.
     size?: 's' | 'm'                                // Size of the icon and the label. Defaults to 'm'.
     disabled?: boolean                              // Whether the button can be used.
     loading?: boolean                               // Shows a ring around the button and blocks clicks. The button keeps its size.

@@ -1,7 +1,7 @@
 {
   "name": "AppShell",
   "family": "Layout",
-  "purpose": "The frame of every Toto screen: header, scrolling content, optional footer and optional sidebar.",
+  "purpose": "The frame of every Toto screen: header, scrolling content, optional footer, optional sidebar and optional notification.",
   "whenToUse": [
     "Every screen of every Toto app starts from AppShell.",
     "You need a header, a footer or a sidebar that stays in place while the content scrolls."
@@ -14,6 +14,7 @@
     { "name": "header", "type": "ReactNode", "required": false, "description": "The header, 56px high plus the top safe area. With a sidebar it is hidden from the lg breakpoint up." },
     { "name": "footer", "type": "ReactNode", "required": false, "description": "The footer, 82px high plus the bottom safe area. When set, content fades out above it." },
     { "name": "sidebar", "type": "ReactNode", "required": false, "description": "The sidebar. From the lg breakpoint up it is a full-height left column and replaces the header. Below lg it is hidden." },
+    { "name": "notification", "type": "ReactNode", "required": false, "description": "A Notification. It sits at the top of the main area, centered (so right of the sidebar on desktop), above the header and the content, without pushing them down. It respects the safe areas and lets clicks through around it. AppShell always renders the polite live region around it, so a notification added later is announced." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names." }
   ],
   "variants": [
@@ -26,10 +27,12 @@
   ],
   "donts": [
     "Do not nest AppShells.",
+    "Do not render your own live region around a notification: the notification slot already is one.",
     "Do not make the content scroll with a second scroll container: AppShell already scrolls it."
   ],
   "examples": [
     { "title": "Header and footer", "file": "AppShellBasic.tsx" },
-    { "title": "With a sidebar", "file": "AppShellWithSidebar.tsx" }
+    { "title": "With a sidebar", "file": "AppShellWithSidebar.tsx" },
+    { "title": "With a notification", "file": "NotificationBasic.tsx" }
   ]
 }

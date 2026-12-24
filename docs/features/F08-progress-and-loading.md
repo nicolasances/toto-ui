@@ -20,11 +20,15 @@ Sources today in `tome`: `ProgressBar` (drawn with d3), `SessionProgressBar`, `T
 |----------------|------|-------------|
 | Component | `ProgressBar` | Shows progress of a known amount (current of max). |
 | Component | `Loader` | Shows indeterminate loading, with an optional label. |
-| Manifests | `ProgressBar`, `Loader` | |
+| Component | `Notification` | A short, temporary message at the top of the screen (#69). It joins the Feedback family. |
+| Manifests | `ProgressBar`, `Loader`, `Notification` | |
 | Site pages | ProgressBar, Loader | Generated (F04 pipeline). |
 
 ### Interface: `ProgressBar`
 **Description:** Takes a current value and a maximum. Sizes `s` and `m` (as `tome` has today). Option to show or hide the number. Animates when the value changes. Accessible as a progress indicator, with its value announced.
+
+### Interface: `Notification`
+**Description:** A short, temporary message (title, optional detail, optional icon, one action, a close button), taken from `ape-ui`. Variants `neutral`, `success`, `danger`, `warning`. Declarative: the app renders it and stops in `onClose`. It closes after `duration` (6000 ms by default, `null` for never), pauses while hovered or focused, slides and fades in and out, and calls `onClose` once. With reduced motion there is no animation. It is positioned by the `notification` slot of `AppShell` (F04), which is a polite live region. One at a time. Important information must also be available elsewhere. Out of scope: a `notify()` provider, queues, several actions, swipe to dismiss, other positions, push notifications, history.
 
 ### Interface: `Loader`
 **Description:** Indeterminate loading indicator with an optional label ("Loading…" by default, as `tome` has), and an option to hide the label. At least a bar form (as `LoadingBar`). Used inside `Button`'s loading state and `List`'s loading state if the forms fit.

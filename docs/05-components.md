@@ -32,6 +32,7 @@ Candidates, based on what exists in `tome` and `toto-react` today. The audit con
 | `ProgressBar` | `ProgressBar`, `SessionProgressBar`, `TopicProgressBar` (`tome`), shadcn `progress` |
 | `List`, `ListItem` | `TotoList` (toto-react) |
 | `Loader` | `Loading` (`tome`) |
+| `Notification` | The notification of `ape-ui` (a lime-bordered pill at the top of the screen) |
 | `SideMenu` | `SideMenu` (toto-react), `DesktopSidebar` (`tome`) |
 
 Where two or more versions exist, they're merged into one. `RoundButton` is the clearest case: `tome` uses its own version in 14 files and `toto-react`'s in about 18.
@@ -39,7 +40,7 @@ Where two or more versions exist, they're merged into one. `RoundButton` is the 
 ### Layout (in `toto-design`)
 | Component | What it does |
 |-----------|--------------|
-| `AppShell` | Full-height PWA frame: safe-area insets (notch, home bar), a header slot, a scrollable content area, a footer slot with the bottom fade. Based on `tome`'s `Header`, `Footer`, `BottomFade` and the `.app-header` / `.app-content` / `.app-footer` classes. |
+| `AppShell` | Full-height PWA frame: safe-area insets (notch, home bar), a header slot, a scrollable content area, a footer slot with the bottom fade, a notification slot. Based on `tome`'s `Header`, `Footer`, `BottomFade` and the `.app-header` / `.app-content` / `.app-footer` classes. |
 | `Stack`, `Row` | Vertical / horizontal flex with `gap` from the spacing scale. |
 | `Screen` / `Section` | Content width and padding that respond to breakpoints. |
 

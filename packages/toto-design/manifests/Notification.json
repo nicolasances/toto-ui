@@ -1,0 +1,123 @@
+{
+  "name": "Notification",
+  "family": "Feedback",
+  "purpose": "A short, temporary message, such as \"Task started\" or \"Couldn't refresh\": a pill at the top of the screen that closes by itself.",
+  "whenToUse": [
+    "Confirm that something started, finished or failed, without interrupting the user.",
+    "A message that may disappear: the same information is available somewhere else."
+  ],
+  "whenNotToUse": [
+    {
+      "when": "The information must stay: an error that blocks the user, a form validation message.",
+      "useInstead": "Text in the page itself, next to what it is about"
+    },
+    {
+      "when": "You show how far something is.",
+      "useInstead": "ProgressBar"
+    },
+    {
+      "when": "You show that something is loading.",
+      "useInstead": "Loader or Skeleton"
+    },
+    {
+      "when": "You need several messages at once, a queue or a history.",
+      "useInstead": "nothing yet: Notification shows one message at a time"
+    }
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The message, in bold."
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "required": false,
+      "description": "Extra text next to the title (under it below md), for example what it is about."
+    },
+    {
+      "name": "variant",
+      "type": "'neutral' | 'success' | 'danger' | 'warning'",
+      "required": false,
+      "default": "'neutral'",
+      "description": "The color of the badge, and the default icon: none for neutral, a check for success, an exclamation mark for danger and warning."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replaces the default icon, usually an Icon. Without an icon the neutral variant has no badge. The icon is decorative: the meaning must be in the text."
+    },
+    {
+      "name": "action",
+      "type": "{ label, href, as?, onClick? } | { label, onClick }",
+      "required": false,
+      "description": "One action. With href it is a link (with as for the app's link component), with only onClick a button. Running it also closes the notification."
+    },
+    {
+      "name": "duration",
+      "type": "number | null",
+      "required": false,
+      "default": "6000",
+      "description": "Milliseconds until it closes by itself. null turns the timeout off. The timer pauses while the notification is hovered or has keyboard focus."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Called once, when it has closed: by the timeout, the close button or the action, after the exit animation (at once with reduced motion). The app then stops rendering it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class names."
+    }
+  ],
+  "variants": [
+    {
+      "name": "neutral",
+      "description": "The default. A badge only when an icon is given."
+    },
+    {
+      "name": "success",
+      "description": "Green badge with a check."
+    },
+    {
+      "name": "danger",
+      "description": "Red badge with an exclamation mark."
+    },
+    {
+      "name": "warning",
+      "description": "Amber badge with an exclamation mark."
+    }
+  ],
+  "dos": [
+    "Render it in the notification slot of AppShell: the slot positions it and is the live region that screen readers announce.",
+    "Stop rendering it in onClose.",
+    "Put important information somewhere else too: a notification disappears and can be replaced by the next one.",
+    "Put the meaning in the text, not only in the color or the icon.",
+    "Change the key to show the same message twice in a row. A new message replaces the current one and restarts the timer.",
+    "Pass duration={null} for an error that should stay until the user closes it.",
+    "Use it from a client component: Notification is a client component."
+  ],
+  "donts": [
+    "Do not use it as the only place where an error or a result is shown.",
+    "Do not render it outside the AppShell slot without your own polite live region (role=\"status\").",
+    "Do not show several at once: it is one at a time.",
+    "Do not add a second action or your own close button.",
+    "Do not pass a color, radius or position through className."
+  ],
+  "examples": [
+    {
+      "title": "Shown from the notification slot of AppShell",
+      "file": "NotificationBasic.tsx"
+    },
+    {
+      "title": "The four variants",
+      "file": "NotificationVariants.tsx"
+    }
+  ]
+}

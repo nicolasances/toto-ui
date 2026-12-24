@@ -23,7 +23,7 @@ Deliver the first `toto-design` components, **`AppShell`** and the layout primit
 
 | Interface type | Name | Description |
 |----------------|------|-------------|
-| Component | `AppShell` | Full-height PWA frame with header, scrollable content and footer slots. |
+| Component | `AppShell` | Full-height PWA frame with header, scrollable content, footer and notification slots. |
 | Component | `Stack`, `Row` | Vertical / horizontal layout with gap from the spacing scale. |
 | Component | `Screen`, `Section` | Content width and padding that respond to breakpoints. |
 | Manifest format | `manifests/<Component>.json` | Schema for component manifests, validated at build time. |

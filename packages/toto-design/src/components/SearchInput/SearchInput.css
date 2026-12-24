@@ -36,7 +36,7 @@
     background: var(--tds-color-surface-transparent);
     color: inherit;
     font-family: inherit;
-    font-size: var(--tds-font-size-xl);
+    font-size: var(--tds-font-size-base);
     line-height: var(--tds-line-height-tight);
     -webkit-appearance: none;
     appearance: none;

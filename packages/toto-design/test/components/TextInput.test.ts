@@ -111,4 +111,51 @@ describe('TextInput', () => {
         assert.match(html, /<div class="tds-field tds-field--on-dark"/)
         assert.match(html, /<label class="tds-label tds-label--on-dark"/)
     })
+
+    describe('subtle variant', () => {
+
+        it('is a subtle control, and the other variants stay as they are', () => {
+            assert.match(render({ variant: 'subtle' }), /tds-field__control tds-field__control--subtle/)
+            assert.match(render({}), /tds-field__control--box/)
+        })
+
+        it('is tied to its label and helper text like the other variants', () => {
+
+            const html = render({ variant: 'subtle', label: 'Base branch', helperText: 'The default branch.' })
+            const describedBy = attribute(html, 'input', 'aria-describedby')
+
+            assert.equal(attribute(html, 'label', 'for'), attribute(html, 'input', 'id'))
+            assert.match(html, new RegExp(`<p id="${describedBy}" class="tds-field__message">The default branch.</p>`))
+        })
+
+        it('shows an error instead of the helper text, and is invalid', () => {
+
+            const html = render({ variant: 'subtle', helperText: 'The default branch.', error: 'Branch not found' })
+
+            assert.equal(attribute(html, 'input', 'aria-invalid'), 'true')
+            assert.match(html, /tds-field__control--subtle tds-field__control--invalid/)
+            assert.match(html, /tds-field__message--error">Branch not found/)
+            assert.doesNotMatch(html, /The default branch/)
+        })
+
+        it('can be disabled', () => {
+
+            const html = render({ variant: 'subtle', disabled: true })
+
+            assert.match(html, /tds-field__control--subtle tds-field__control--disabled/)
+            assert.match(html, /<input[^>]* disabled=""/)
+        })
+
+        it('supports the on-dark tone', () => {
+
+            const html = render({ variant: 'subtle', label: 'Base branch', tone: 'on-dark', error: 'Branch not found' })
+
+            assert.match(html, /<div class="tds-field tds-field--on-dark"/)
+            assert.match(html, /tds-field__control--subtle tds-field__control--invalid/)
+        })
+
+        it('shows a leading icon', () => {
+            assert.match(render({ variant: 'subtle', leadingIcon: createElement('i', { id: 'lead' }) }), /<span class="tds-field__leading"><i id="lead"><\/i><\/span><input/)
+        })
+    })
 })

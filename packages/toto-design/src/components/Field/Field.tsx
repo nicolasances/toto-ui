@@ -38,7 +38,7 @@ interface FieldProps {
     wiring: FieldWiring             // How the input is tied to its label and message.
     label?: string                  // The label above the input.
     required?: boolean              // Shows the required marker on the label.
-    variant: 'box' | 'underline'    // The look of the control: a rounded border, or a bottom border only.
+    variant: 'box' | 'underline' | 'subtle'    // The look of the control: a rounded border, a bottom border only, or a compact filled box.
     disabled?: boolean              // Fades the control.
     leadingIcon?: ReactNode         // Shown before the input.
     trailing?: ReactNode            // Shown after the input, e.g. a Button.

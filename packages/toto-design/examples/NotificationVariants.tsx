@@ -1,3 +1,5 @@
+'use client'
+
 import { Icon, Notification, Stack } from 'toto-design'
 
 /** The four variants. They stay on screen here (duration null) so they can be compared. In an app, only one is shown at a time. */

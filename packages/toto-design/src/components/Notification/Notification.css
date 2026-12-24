@@ -1,0 +1,140 @@
+/* A pill on an accent background. Its own animation plays on mount and, with --closing, on exit. */
+.tds-notification {
+    display: flex;
+    align-items: center;
+    gap: var(--tds-spacing-3);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: var(--tds-spacing-2) var(--tds-spacing-3) var(--tds-spacing-2) var(--tds-spacing-2);
+    border: var(--tds-size-border-thin) solid var(--tds-color-border-highlight);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-accent);
+    box-shadow: var(--tds-shadow-lg);
+    color: var(--tds-color-text-on-accent);
+    font-size: var(--tds-font-size-lg);
+    line-height: var(--tds-line-height-snug);
+    --tds-icon-size: var(--tds-size-icon-s);
+    animation: tds-notification-in var(--tds-motion-medium) ease-out both;
+}
+
+.tds-notification--closing {
+    animation: tds-notification-out var(--tds-motion-medium) ease-in both;
+}
+
+.tds-notification__badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--tds-size-icon-l);
+    height: var(--tds-size-icon-l);
+    border-radius: var(--tds-radius-full);
+    background: var(--tds-color-surface-highlight);
+    color: var(--tds-color-text-brand);
+}
+
+.tds-notification--success .tds-notification__badge {
+    background: var(--tds-color-feedback-success-bg);
+    color: var(--tds-color-feedback-success-fg);
+}
+
+.tds-notification--danger .tds-notification__badge {
+    background: var(--tds-color-feedback-danger-bg);
+    color: var(--tds-color-feedback-danger-fg);
+}
+
+.tds-notification--warning .tds-notification__badge {
+    background: var(--tds-color-feedback-warning-bg);
+    color: var(--tds-color-feedback-warning-fg);
+}
+
+.tds-notification__glyph {
+    flex: none;
+    width: var(--tds-icon-size);
+    height: var(--tds-icon-size);
+}
+
+/* Below md the detail sits under the title; from md up both are on one line. Long text wraps, and the action and close button keep their size. */
+.tds-notification__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tds-notification__title {
+    font-weight: var(--tds-font-weight-bold);
+}
+
+.tds-notification__detail {
+    color: var(--tds-color-text-accent);
+}
+
+.tds-notification__action {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tds-color-text-highlight);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.tds-notification__close {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--tds-spacing-1);
+    border: 0;
+    border-radius: var(--tds-radius-full);
+    background: none;
+    color: var(--tds-color-text-on-accent);
+    cursor: pointer;
+    --tds-icon-size: var(--tds-size-icon-s);
+}
+
+.tds-notification__action:focus-visible,
+.tds-notification__close:focus-visible {
+    outline: var(--tds-size-border-thick) solid var(--tds-color-border-focus-on-accent);
+    outline-offset: var(--tds-size-border-thick);
+}
+
+@keyframes tds-notification-in {
+    from {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--tds-spacing-4)));
+    }
+}
+
+@keyframes tds-notification-out {
+    to {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--tds-spacing-4)));
+    }
+}
+
+@media (min-width: token(breakpoint.md)) {
+
+    .tds-notification {
+        width: fit-content;
+    }
+
+    .tds-notification__text {
+        flex-direction: row;
+        align-items: baseline;
+        gap: var(--tds-spacing-2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tds-notification,
+    .tds-notification--closing {
+        animation: none;
+    }
+}

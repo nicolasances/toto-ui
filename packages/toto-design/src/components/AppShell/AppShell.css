@@ -94,3 +94,22 @@
         display: none;
     }
 }
+
+/* A live region that is always rendered, so a notification added later is announced. It floats above the header and content, and lets clicks through around the notification. */
+.tds-app-shell__notification {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + var(--tds-spacing-3));
+    left: 0;
+    right: 0;
+    z-index: var(--tds-z-index-overlay);
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-left: calc(env(safe-area-inset-left) + var(--tds-spacing-3));
+    padding-right: calc(env(safe-area-inset-right) + var(--tds-spacing-3));
+    pointer-events: none;
+}
+
+.tds-app-shell__notification > * {
+    pointer-events: auto;
+}

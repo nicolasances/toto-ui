@@ -19,6 +19,7 @@ export default function NotificationBasic() {
                     onClose={() => setStarted(false)}
                 />
             )}
+            className='p-4'
         >
             <Button label="Start task" onClick={() => setStarted(true)} />
         </AppShell>

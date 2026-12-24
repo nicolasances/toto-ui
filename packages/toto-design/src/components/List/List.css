@@ -5,6 +5,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: var(--tds-font-size-base);
 }
 
 /* With dividers, rows sit on a line instead of a gap. */
@@ -103,7 +104,6 @@
 
 .tds-list-item__title {
     overflow: hidden;
-    font-size: var(--tds-font-size-lg);
     font-weight: var(--tds-font-weight-semibold);
     line-height: var(--tds-line-height-tight);
     text-overflow: ellipsis;

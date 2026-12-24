@@ -29,6 +29,15 @@
     border-bottom: var(--tds-size-border-thick) solid var(--tds-color-border-default);
 }
 
+/* Filled like SearchInput, ~27px high: 2px border + 4px padding + 15px line. The border is always there (transparent), so focus and errors change its color, not the size. */
+.tds-field__control--subtle {
+    padding: var(--tds-spacing-1) var(--tds-spacing-3);
+    border: var(--tds-size-border-thick) solid var(--tds-color-surface-transparent);
+    border-radius: var(--tds-radius-lg);
+    background: var(--tds-color-surface-field);
+    --tds-icon-size: var(--tds-size-icon-s);
+}
+
 .tds-field__control--invalid {
     border-color: var(--tds-color-feedback-danger-border);
 }
@@ -44,7 +53,7 @@
     cursor: not-allowed;
 }
 
-/* 16px text at every size: iOS Safari zooms the page on focus below that. */
+/* 16px text at every size: iOS Safari zooms the page on focus below that. The subtle variant is the exception, see below. */
 .tds-field__input {
     flex: 1;
     min-width: 0;
@@ -126,4 +135,36 @@
 
 .tds-field--on-dark .tds-field__message--error {
     color: var(--tds-color-feedback-danger-on-accent);
+}
+
+/*
+ * The subtle variant. Its fill is the same on any tone, so these rules come last and are at least as specific as the on-dark rules above:
+ * the colors do not follow the tone. The invalid and focus borders are not set here, so they keep the rules above (focus wins over the error).
+ */
+.tds-field .tds-field__control--subtle {
+    color: var(--tds-color-text-on-accent);
+}
+
+.tds-field .tds-field__control--subtle .tds-field__input {
+    font-size: var(--tds-font-size-base);
+    line-height: var(--tds-line-height-tight);
+    font-weight: var(--tds-font-weight-semibold);
+    color: var(--tds-color-text-on-accent);
+}
+
+/* There is no token for regular weight. */
+.tds-field .tds-field__control--subtle .tds-field__input::placeholder {
+    font-weight: normal;
+    color: var(--tds-color-text-on-accent);
+}
+
+/* text.disabled is hard to see on the field fill, so a disabled field fades instead, like SearchInput. */
+.tds-field .tds-field__control--subtle.tds-field__control--disabled {
+    border-color: var(--tds-color-surface-transparent);
+    color: var(--tds-color-text-on-accent);
+    opacity: 0.5;
+}
+
+.tds-field .tds-field__control--subtle .tds-field__input:disabled {
+    color: var(--tds-color-text-on-accent);
 }

@@ -49,4 +49,12 @@ describe('TextArea', () => {
         assert.match(html, /<div class="tds-field tds-field--on-dark"/)
         assert.match(html, /<label class="tds-label tds-label--on-dark"/)
     })
+
+    it('does not accept the subtle variant, which is only for TextInput', () => {
+
+        // @ts-expect-error 'subtle' is not a TextArea variant: the typecheck fails if it becomes one.
+        const props: TextAreaProps = { variant: 'subtle' }
+
+        assert.ok(props)
+    })
 })

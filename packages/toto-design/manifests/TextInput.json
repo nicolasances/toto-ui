@@ -5,40 +5,44 @@
   "whenToUse": [
     "The user types one line: a name, an email, a URL, a short answer.",
     "You need a labelled input with a hint or a validation error.",
-    "A search field that needs a visible label, helper text or an error: use type=\"search\"."
+    "A search field that needs a visible label, helper text or an error: use type=\"search\".",
+    "A field prefilled with a value that is usually right and only changed now and then, like a base branch: use variant=\"subtle\"."
   ],
   "whenNotToUse": [
     { "when": "The text can span several lines.", "useInstead": "TextArea" },
     { "when": "A compact search field with no visible label, filled, with a \"/\" hint that focuses it from anywhere on the page.", "useInstead": "SearchInput" },
+    { "when": "The user is expected to type the value, or edits it often. The 12px text of subtle makes iOS Safari zoom on focus.", "useInstead": "TextInput with the default box variant" },
     { "when": "The user picks from fixed options.", "useInstead": "a select or buttons (no toto-design component yet)" }
   ],
   "props": [
     { "name": "label", "type": "string", "required": false, "description": "The label above the input, tied to it. Give either a label or an aria-label." },
     { "name": "helperText", "type": "string", "required": false, "description": "A hint under the input, shown when there is no error." },
     { "name": "error", "type": "string", "required": false, "description": "The error under the input. When set, the input is invalid: red border, aria-invalid, and the message is announced." },
-    { "name": "variant", "type": "'box' | 'underline'", "required": false, "default": "'box'", "description": "A rounded border, or a bottom border only (for answers inside text)." },
+    { "name": "variant", "type": "'box' | 'underline' | 'subtle'", "required": false, "default": "'box'", "description": "A rounded border, a bottom border only (for answers inside text), or a compact filled box with 12px text for a value that is usually right." },
     { "name": "type", "type": "'text' | 'email' | 'password' | 'number' | 'search' | 'url' | 'tel'", "required": false, "default": "'text'", "description": "The input type. It also picks the mobile keyboard." },
     { "name": "leadingIcon", "type": "ReactNode", "required": false, "description": "Shown before the input, usually an Icon." },
     { "name": "trailing", "type": "ReactNode", "required": false, "description": "Shown after the input, inside the border, e.g. a Button." },
     { "name": "required", "type": "boolean", "required": false, "default": "false", "description": "Marks the input required and shows a marker on the label." },
     { "name": "disabled", "type": "boolean", "required": false, "default": "false", "description": "Fades the input and blocks typing." },
     { "name": "id", "type": "string", "required": false, "description": "The id of the input. Generated when not given." },
-    { "name": "tone", "type": "'default' | 'on-dark'", "required": false, "default": "'default'", "description": "What the field sits on. Use 'on-dark' on a dark background (a dark dialog or card): the label, leading icon, text, placeholder, helper text, error and required marker become readable, border and focus do not change. Not detected automatically, also not inside a filled Card." },
+    { "name": "tone", "type": "'default' | 'on-dark'", "required": false, "default": "'default'", "description": "What the field sits on. Use 'on-dark' on a dark background (a dark dialog or card): the label, leading icon, text, placeholder, helper text, error and required marker become readable, border and focus do not change. In the subtle variant the fill, value, placeholder and icon do not change either. Not detected automatically, also not inside a filled Card." },
     { "name": "className", "type": "string", "required": false, "description": "Extra class names, on the field around the input." },
     { "name": "...input props", "type": "InputHTMLAttributes", "required": false, "description": "Every native input prop (value, onChange, defaultValue, name, placeholder, autoComplete, onKeyDown...) goes to the input. The ref goes to the input too." }
   ],
   "variants": [
     { "name": "box", "description": "Rounded border that turns lime on focus. The default." },
-    { "name": "underline", "description": "Bottom border only, lime on focus. For short answers inside a sentence or a card." }
+    { "name": "underline", "description": "Bottom border only, lime on focus. For short answers inside a sentence or a card." },
+    { "name": "subtle", "description": "A filled, rounded box (surface.field, like SearchInput) with white 12px text, about 27px high, full width, and a leading icon. For a field that holds a value that is already right most of the time, such as \"Base branch\" prefilled with the default branch, so it draws less attention than the fields the user has to fill in. The value is semibold and the placeholder regular, both white (at least 4.5:1 on the fill). Focus is a lime border and wins over the error; an error is a red border and replaces the helper text; disabled fades to 50%. It is the exception to the 16px rule: iOS Safari zooms the page on focus, which is accepted because the field is rarely edited. TextArea has no subtle variant." }
   ],
   "dos": [
     "Give every input a label, or an aria-label when the layout has its own label.",
     "Pass the validation message as error: the component shows and announces it.",
     "Use the type that matches the content, so mobile users get the right keyboard.",
+    "In the subtle variant, prefill the value when the app knows it. Use a placeholder only when leaving the field empty means \"use the default\", and say so in helperText.",
     "Set tone=\"on-dark\" when the field sits on a dark background, instead of overriding colors with className: className goes on the field and does not reach the label, text or placeholder."
   ],
   "donts": [
-    "Do not set a smaller font size: below 16px iOS Safari zooms the page on focus.",
+    "Do not set a smaller font size: below 16px iOS Safari zooms the page on focus. The subtle variant is the only exception, and it is 12px by design.",
     "Do not show an error with a red border only: pass error, so the message is shown and read out.",
     "Do not put the label in the placeholder: it disappears as soon as the user types."
   ],
@@ -48,12 +52,13 @@
     { "from": "A raw `<input>` with `border-b-2 border-cyan-600 focus:border-lime-200`", "to": "`TextInput variant=\"underline\"`" },
     { "from": "shadcn `Label` next to an `Input`", "to": "The `label` prop of `TextInput`" },
     { "from": "A red border or red text added by hand for an invalid value", "to": "`error=\"…\"`" },
-    { "from": "`text-base md:text-lg` on an input", "to": "Nothing: inputs are always 16px" }
+    { "from": "`text-base md:text-lg` on an input", "to": "Nothing: inputs are always 16px, except `variant=\"subtle\"` (12px)" }
   ],
   "examples": [
     { "title": "Label, helper text and underline", "file": "TextInputBasic.tsx" },
     { "title": "Error, required and disabled", "file": "TextInputStates.tsx" },
     { "title": "Icon and action", "file": "TextInputWithIconAndAction.tsx" },
-    { "title": "On a dark background", "file": "TextInputOnDark.tsx" }
+    { "title": "On a dark background", "file": "TextInputOnDark.tsx" },
+    { "title": "Subtle variant", "file": "TextInputSubtle.tsx" }
   ]
 }

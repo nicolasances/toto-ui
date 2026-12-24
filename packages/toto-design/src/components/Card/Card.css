@@ -12,7 +12,7 @@
     background: var(--tds-color-surface-transparent);
     color: var(--tds-color-text-brand);
     --tds-card-padding: var(--tds-spacing-4);
-    --tds-card-padding-compressed: var(--tds-spacing-2);
+    --tds-card-padding-compressed: var(--tds-spacing-2-5);
 }
 
 .tds-card--subtle {
@@ -139,7 +139,7 @@
 }
 
 .tds-card--style__compressed .tds-card-header--band {
-    padding: var(--tds-card-padding-compressed);
+    padding: var(--tds-card-padding-compressed) var(--tds-card-padding);
     font-size: var(--tds-font-size-base);
 }
 
@@ -149,6 +149,6 @@
 .tds-card-header-as__h3 {
     font-size: var(--tds-font-size-lg);
 }
-.tds-card-header-as__h3 {
+.tds-card-header-as__h2 {
     font-size: var(--tds-font-size-xl);
 }

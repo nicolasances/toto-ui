@@ -13,7 +13,7 @@ export default function CardStyle2() {
         <Card variant="raised" style='compressed'>
             <CardHeader
                 band
-                as="h4"
+                as="h3"
                 title="ape-ui"
                 subtitle="3 issues"
                 icon={<Icon src="/icons/book.svg" size='s' />}

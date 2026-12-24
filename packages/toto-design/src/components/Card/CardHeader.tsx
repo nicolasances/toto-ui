@@ -18,10 +18,10 @@ export function CardHeader({ title, subtitle, band = false, as: Heading = 'h2', 
 
     return (
         <div className={classNames('tds-card-header', band && 'tds-card-header--band')}>
-            {icon && <span className="tds-card-header__icon">{icon}</span>}
-            <Heading className="tds-card-header__title">{title}</Heading>
-            {subtitle && <span className="tds-card-header__subtitle"><span aria-hidden="true">·</span> {subtitle}</span>}
-            {trailing && <span className="tds-card-header__trailing">{trailing}</span>}
+            {icon && <span className={`tds-card-header__icon tds-card-header-as__${Heading}`}>{icon}</span>}
+            <Heading className={`tds-card-header__title tds-card-header-as__${Heading}`}>{title}</Heading>
+            {subtitle && <span className={`tds-card-header__subtitle tds-card-header-as__${Heading}`}><span aria-hidden="true">·</span> {subtitle}</span>}
+            {trailing && <span className={`tds-card-header__trailing tds-card-header-as__${Heading}`}>{trailing}</span>}
         </div>
     )
 }

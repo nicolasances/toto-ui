@@ -12,6 +12,7 @@
     background: var(--tds-color-surface-transparent);
     color: var(--tds-color-text-brand);
     --tds-card-padding: var(--tds-spacing-4);
+    --tds-card-padding-compressed: var(--tds-spacing-2);
 }
 
 .tds-card--subtle {
@@ -135,4 +136,19 @@
     padding: var(--tds-card-padding);
     border-radius: calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) calc(var(--tds-radius-xl) - var(--tds-size-border-thin)) 0 0;
     background: var(--tds-color-surface-band);
+}
+
+.tds-card--style__compressed .tds-card-header--band {
+    padding: var(--tds-card-padding-compressed);
+    font-size: var(--tds-font-size-base);
+}
+
+.tds-card-header-as__h4 {
+    font-size: var(--tds-font-size-base);
+}
+.tds-card-header-as__h3 {
+    font-size: var(--tds-font-size-lg);
+}
+.tds-card-header-as__h3 {
+    font-size: var(--tds-font-size-xl);
 }

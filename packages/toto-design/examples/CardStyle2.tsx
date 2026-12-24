@@ -10,13 +10,14 @@ const issues = [
 export default function CardStyle2() {
 
     return (
-        <Card variant="raised">
+        <Card variant="raised" style='compressed'>
             <CardHeader
                 band
+                as="h4"
                 title="ape-ui"
                 subtitle="3 issues"
-                icon={<Icon src="/icons/book.svg" />}
-                trailing={<a href="https://github.com/nicolasances/ape-ui" aria-label="Open ape-ui on GitHub"><Icon src="/icons/external-link.svg" /></a>}
+                icon={<Icon src="/icons/book.svg" size='s' />}
+                trailing={<a href="https://github.com/nicolasances/ape-ui" aria-label="Open ape-ui on GitHub"><Icon src="/icons/external-link.svg" size='s' /></a>}
             />
             <List dividers>
                 {issues.map(issue => <ListItem key={issue.number} wrap leading={`#${issue.number}`} title={issue.title} trailing={issue.age} />)}
